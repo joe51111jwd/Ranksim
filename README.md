@@ -26,11 +26,13 @@ python -m aeo.ranksim serve
 
 Open http://127.0.0.1:8765/ . It listens on this computer only. `--port` changes the port, `--projects-dir` the folder projects are kept in (default `data/projects`). No API key is needed for anything below.
 
-The workspace has three screens, with the project and query carried across them:
+The workspace has the following screens. They share the project and query selection.
 
 1. **Setup** (`/p/<slug>`). Create or pick a project: your site, competitor domains, and observed positions from a `query,url,position` CSV (Search Console's `Query,Page,Position` works too). The CSV is checked line by line before anything is saved, and problems are listed by line. **Load synthetic demo** builds a six-query project from invented `.example` sites with no keys and no network; every page of it is marked SYNTHETIC. On a loopback run, **Load historical SmartCrew export** loads `smartcrew/serp.csv` (pull date not recorded) with only the HTML saved in this repository. The coverage table shows, per query, how many candidates have stored HTML and which are missing. **Fetch pages and build** fetches the candidate pages (robots.txt respected) and trains the model.
 2. **Comparisons** (`/p/<slug>/comparisons?q=`). One query: a table of the candidates with the observed position and the PREDICTED position side by side, a shift column, stored-HTML date, and a detail panel with the signals the model reads and the limitations. PREDICTED ranks only order the candidates with stored HTML; missing pages show `n/a`; close calls show `UNSURE`.
 3. **Draft test** (`/p/<slug>/draft?q=`). Paste a draft (HTML or plain text), pick the query and the candidate set (all observed candidates, or named competitors only), and keep the original (the stored copy, a pasted original, or none). The result shows original and draft PREDICTED positions among the same candidates, both PREDICTED orders, a fact-by-fact diff, the on-topic check, and the limits of the claim. Each run is saved with its original and draft under `data/projects/<slug>/drafts/`. AI notes are offered only when an LLM key is set; otherwise the page says they are unavailable.
+
+4. **Pre-index simulator** (`/p/<slug>/preindex`, local workspace). Upload the built website as a ZIP, paste one page, or enter a reachable preview URL. The board selects a page for every tracked search, keeps all observed organic results in Google's recorded order, and shows which rivals scored above or below that page. Where the capture includes them, you can inspect ads, questions, places, videos and other result features with their original fields. Each search shows its source, date and coverage.
 
 The full older project page (pull log, keys, page tester, results boards, versions, AI engines) is at `/p/<slug>/advanced`.
 
@@ -41,6 +43,28 @@ The steps below describe the advanced page.
 1. **New project.** A name, your site (for example `www.smartcrewhq.com`), and your key searches, one per line.
 2. **Pull now** on the project page. A progress bar per step shows Google, AI engines, crawl, train and save. Without a Google key the Google step says `not run`, and the pull uses REAL results you imported (the **Import Google positions from a CSV** box takes `query,url,position`) or that another project here already holds for the same searches, each with its original source and date.
 3. **Test a page.** Upload an `.html` file, paste the HTML, or give a preview URL, and say where the page lives or will live. The result leads with one sentence and four tiles (PREDICTED on topic, PREDICTED top 3, REAL this URL, REAL your site), then "What to change first", "How sure is this?", your versions, the AI engines, a table of every search, and one card per search.
+
+### Try an unpublished website
+
+This example runs offline. It imports a dated search capture already in the repository and tests six proposed SmartCrew pages. It requires no provider key, indexing request, or prior ranking for the submitted pages. Install the package as shown above, then run these commands from the repository root.
+
+```bash
+python -m aeo.ranksim project create "Preindex example" --site www.smartcrewhq.com --searches "hcss vs b2w"
+python -m aeo.ranksim project import-capture preindex-example evals/claude/serp/2026-11-19/pull-a/chunk-01.json.gz
+python -m aeo.ranksim project preindex preindex-example smartcrew/pr8_v3 --html-out smartcrew-board.html
+```
+
+Open `smartcrew-board.html` in a browser. For additional searches in the same capture, add `--add-searches` to the import. The [eight-query SmartCrew example](examples/preindex/) includes a completed report. For your own project, use the searches, intended host and named competitors from Setup. The capture importer accepts Serper, SerpAPI and DataForSEO Google web results. The existing project pull also saves the provider's search features. If you import a positions CSV, only its observed positions and URLs are available. Keep locale, device and capture dates consistent when comparing results.
+
+The CLI accepts a static site directory, ZIP, single HTML file with `--url`, or a publicly reachable preview URL. It uses launch URLs declared in a `manifest.csv` with `url,file` columns, or canonical links and static file paths. For JavaScript sites, supply the build with the page text rendered in the HTML. A preview reads up to 20 pages by default. Use `--json` to export every query, rival, page choice, captured feature and missing observation.
+
+**How to read it.** The captured Google position is an observation. The conditional content slot counts how many captured rivals have stronger text scores. Missing rival pages and tied scores widen that range. With only a provider capture, the independent title-and-description comparison still works, and each row identifies the excerpts it could score. Google rewrites excerpts. Either content comparison can be wrong about future rank, and neither estimates whether a new page will enter the results.
+
+A separate site-history comparison hides the submitted domain and the query being scored. Where enough domains and queries are available, it checks how far its estimate misses against a midpoint guess on the project's own recorded results. It only displays a conditional site-history position when that comparison supports an improvement. This is a historical test on pages already in the field.
+
+**Why the observed order can change.** Google identifies location, language, device, personalization and the timing of data-center updates as sources of differences. The weight of freshness varies by query. Google also uses signals about other sites' references and aggregated user interactions. A page upload supplies only some of these inputs. A capture with a known location and date therefore makes a better comparison than a single universal rank. [Google Search Help](https://support.google.com/websearch/answer/12412910) · [How Google ranks results](https://www.google.com/search/howsearchworks/how-search-works/ranking-results/)
+
+**Measured accuracy.** On 12 held-out flight boards the shipped lexical comparison got 42 of 86 answered rival pairs right, with 106 eligible pairs. A separate fitted flight model reached 61.3% on 13,618 held-out pairs, versus 53.1% for the lexical baseline. It lost to a simple midpoint on slot error. Both experiments use pages that already appeared in the results. Fresh-domain entry and precise launch-time ranking remain unverified. [Evidence by strategy](evals/preindex_strategies.json) · [Flight benchmark](evals/preindex_benchmark/README.md) · [Candidate entry studies](evals/preindex_candidates/README.md) · [Earlier strategy catalog](https://github.com/joe51111jwd/Ranksim/pull/11)
 
 ### Quickstart: command line
 

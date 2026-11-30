@@ -32,6 +32,7 @@ from aeo.ranksim import workspace as ws
 NONE_SMALL = '<span class="muted small">none</span>'
 CURRENT = ' aria-current="true"'
 TABS = (("setup", "Setup", ""), ("comparisons", "Comparisons", "/comparisons"), ("draft", "Draft test", "/draft"))
+PREINDEX_TAB = ("preindex", "Pre-index", "/preindex")
 MAX_DRAFT_BYTES = 2 * 1024 * 1024
 
 
@@ -119,8 +120,9 @@ def shell(
     tabs = ""
     if project is not None:
         links = []
-        for number, (key, label, suffix) in enumerate(TABS, start=1):
-            href = f"/p/{e(project.slug)}{suffix}" + (e(_q({"q": query})) if query else "")
+        screens = TABS if ui.public_demo else (*TABS, PREINDEX_TAB)
+        for number, (key, label, suffix) in enumerate(screens, start=1):
+            href = f"/p/{e(project.slug)}{suffix}" + (e(_q({"q": query})) if query and key != "preindex" else "")
             here = ' aria-current="page"' if key == tab else ""
             links.append(f'<a class="tab" href="{href}"{here}><span class="tab-n" aria-hidden="true">{number}</span>{label}</a>')
         tabs = '<nav class="tabs" aria-label="Screens">' + "".join(links) + "</nav>"

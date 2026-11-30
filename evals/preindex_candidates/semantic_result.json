@@ -1,0 +1,150 @@
+{
+  "sources": {
+    "index": "f4e493e38cf901bbf325cd68cae60cd9d9da21a1095e5e6f6736899bdf5987ca",
+    "features": "54b17bcfa0fc163f03a99b4b416e76bca352dab8f7f4778bbbf58a938a94aae5",
+    "popularity": "899aedb8aa3725a594fcb85c86922ddc41535b40ba2a2c0421f3f6d5b062c374"
+  },
+  "design_sha256": "ffe2818e11daad57b982f4bb2ffae6d90d7bf95b6b9be332cfd1aaf9099fd549",
+  "coverage": {
+    "archive_rows": 172017,
+    "archive_queries": 3000,
+    "complete_triples": 2820,
+    "queries_with_disjoint_rivals": 2820,
+    "candidate_query_sites": 20359,
+    "scorable_query_sites": 12155,
+    "google_query_sites_except_source": 18946,
+    "google_query_sites_in_pool": 4140
+  },
+  "training": {
+    "query_sites": 5097,
+    "queries": 1784,
+    "sites": 1411,
+    "observed_top10": 1044,
+    "prevalence": 0.20482636845203062
+  },
+  "test": {
+    "query_sites": 1491,
+    "queries": 773,
+    "sites": 422,
+    "observed_top10": 393,
+    "prevalence": 0.2635814889336016
+  },
+  "crossed_cells_excluded": 5567,
+  "training_prevalence_model": {
+    "brier": 0.19755845180795117,
+    "log_loss": 0.5867161507586748,
+    "auc": 0.5,
+    "average_precision": 0.2635814889336016
+  },
+  "rival_context_model": {
+    "brier": 0.1983344547740621,
+    "log_loss": 0.59036721782581,
+    "auc": 0.5133854289779706,
+    "average_precision": 0.29244418766359426
+  },
+  "rival_and_native_semantics_model": {
+    "brier": 0.1938719213228881,
+    "log_loss": 0.5795640082633209,
+    "auc": 0.6153821196994766,
+    "average_precision": 0.3808764457819319
+  },
+  "comparisons": {
+    "rival_minus_prior": {
+      "mean_brier_gain": -0.0007760029661109388,
+      "query_bootstrap_95": [
+        -0.0021458100723231416,
+        0.0005321322200243436
+      ],
+      "site_bootstrap_95": [
+        -0.0037334197293039145,
+        0.002372858552225798
+      ]
+    },
+    "semantic_minus_rival": {
+      "mean_brier_gain": 0.004462533451173991,
+      "query_bootstrap_95": [
+        0.0029985005235387825,
+        0.005933873511430569
+      ],
+      "site_bootstrap_95": [
+        -0.002218075204083193,
+        0.011890998508767516
+      ]
+    },
+    "semantic_minus_prior": {
+      "mean_brier_gain": 0.0036865304850630517,
+      "query_bootstrap_95": [
+        0.0016333778094542862,
+        0.005673892915172352
+      ],
+      "site_bootstrap_95": [
+        -0.0031229364700652885,
+        0.009338785202997935
+      ]
+    }
+  },
+  "rival_calibration": [
+    {
+      "interval": "(-0.001, 0.2]",
+      "n": 554,
+      "mean_forecast": 0.17795905519768423,
+      "observed_rate": 0.27075812274368233
+    },
+    {
+      "interval": "(0.2, 0.4]",
+      "n": 937,
+      "mean_forecast": 0.21991659249537862,
+      "observed_rate": 0.25933831376734257
+    },
+    {
+      "interval": "(0.4, 0.6]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    },
+    {
+      "interval": "(0.6, 0.8]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    },
+    {
+      "interval": "(0.8, 1.0]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    }
+  ],
+  "semantic_calibration": [
+    {
+      "interval": "(-0.001, 0.2]",
+      "n": 630,
+      "mean_forecast": 0.1665114409091544,
+      "observed_rate": 0.18888888888888888
+    },
+    {
+      "interval": "(0.2, 0.4]",
+      "n": 861,
+      "mean_forecast": 0.233752606897481,
+      "observed_rate": 0.31823461091753774
+    },
+    {
+      "interval": "(0.4, 0.6]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    },
+    {
+      "interval": "(0.6, 0.8]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    },
+    {
+      "interval": "(0.8, 1.0]",
+      "n": 0,
+      "mean_forecast": null,
+      "observed_rate": null
+    }
+  ]
+}

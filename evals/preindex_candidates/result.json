@@ -1,0 +1,83 @@
+{
+  "source_sha256": "b5aa22da5d4fb19cbf42dfebe275e6d26320d0c12cf91926fd875e3643e278bc",
+  "design_sha256": "eb12f39e1aa377623fe162e5520cf5c4cccfa13637ae0595bfee50a142827d1f",
+  "population": "German trend searches, sites selected by other engines, contemporaneous Google top ten",
+  "scoring_mode": "lexical, value_from=page, native title and meta only",
+  "coverage": {
+    "archive_rows": 87201,
+    "archive_queries": 1518,
+    "complete_queries": 681,
+    "candidate_query_sites": 7571,
+    "scorable_query_sites": 7419,
+    "observed_google_query_sites": 5788,
+    "google_query_sites_in_candidate_pool": 2848
+  },
+  "train": {
+    "query_sites": 3298,
+    "queries": 448,
+    "sites": 905,
+    "observed_top10": 1392,
+    "prevalence": 0.4220739842328684
+  },
+  "test": {
+    "query_sites": 793,
+    "queries": 221,
+    "sites": 337,
+    "observed_top10": 249,
+    "prevalence": 0.31399747793190413
+  },
+  "crossed_cells_excluded": 3328,
+  "prior": {
+    "brier": 0.22708359299852984,
+    "log_loss": 0.6469879127094648,
+    "auc": 0.5,
+    "average_precision": 0.31399747793190413
+  },
+  "candidate_content": {
+    "brier": 0.22711413613836523,
+    "log_loss": 0.6470488696489906,
+    "auc": 0.4726257973068745,
+    "average_precision": 0.306446098392142
+  },
+  "mean_brier_gain": -3.054313983538554e-05,
+  "brier_gain_query_bootstrap_95": [
+    -0.0002841789494690996,
+    0.00021630368755198515
+  ],
+  "brier_gain_site_bootstrap_95": [
+    -0.0003535357098070251,
+    0.00026787593588354085
+  ],
+  "calibration": [
+    {
+      "probability_interval": "(-0.001, 0.2]",
+      "n": 0,
+      "mean_prediction": null,
+      "observed_rate": null
+    },
+    {
+      "probability_interval": "(0.2, 0.4]",
+      "n": 0,
+      "mean_prediction": null,
+      "observed_rate": null
+    },
+    {
+      "probability_interval": "(0.4, 0.6]",
+      "n": 793,
+      "mean_prediction": 0.42206938350812273,
+      "observed_rate": 0.31399747793190413
+    },
+    {
+      "probability_interval": "(0.6, 0.8]",
+      "n": 0,
+      "mean_prediction": null,
+      "observed_rate": null
+    },
+    {
+      "probability_interval": "(0.8, 1.0]",
+      "n": 0,
+      "mean_prediction": null,
+      "observed_rate": null
+    }
+  ]
+}

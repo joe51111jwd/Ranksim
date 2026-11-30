@@ -570,6 +570,20 @@ def _add_project_parser(sub) -> None:
     imp.add_argument("--source", default=None, help="Source label. Default names the file and says when it was pulled.")
     imp.add_argument("--add-searches", action="store_true", help="Add searches in the file that the project does not have")
 
+    capture = psub.add_parser("import-capture", parents=[common], help="Import a saved Google provider JSON response, including result features")
+    capture.add_argument("name")
+    capture.add_argument("file", help="A Serper, SerpAPI or DataForSEO capture (.json or .json.gz)")
+    capture.add_argument("--captured-at", help="Capture date or timestamp when missing from the provider file")
+    capture.add_argument("--add-searches", action="store_true", help="Include queries in the file that the project does not yet track")
+
+    preindex = psub.add_parser("preindex", parents=[common], help="Compare an unpublished site with every tracked search")
+    preindex.add_argument("name")
+    preindex.add_argument("source", help="Static site directory, ZIP, single HTML file or publicly reachable preview URL")
+    preindex.add_argument("--url", help="Launch URL for a single HTML file")
+    preindex.add_argument("--max-pages", type=int, default=20, help="Page limit for a preview URL (default 20)")
+    preindex.add_argument("--json", action="store_true", help="Print the complete report as JSON")
+    preindex.add_argument("--html-out", help="Write a standalone HTML results board")
+
     pull_cmd = psub.add_parser("pull", parents=[common], help="Pull REAL Google results, crawl the pages, train the mini engine")
     pull_cmd.add_argument("name")
     pull_cmd.add_argument("--skip-google", action="store_true", help="Reuse the REAL results already saved")
@@ -661,6 +675,70 @@ def _project(settings, database: str, args) -> int:
         for search in updated.searches:
             print(f"  {search} ({updated.intents.get(search, '')})")
         print("New searches get REAL results on the next project pull.")
+        return 0
+    if command == "import-capture":
+        import gzip
+
+        from aeo.ranksim.preindex_serp import import_serp_capture
+
+        source = Path(args.file)
+        opener = gzip.open if source.suffix.lower() == ".gz" else open
+        try:
+            with opener(source, "rb") as stream:
+                raw = stream.read(32 * 1024 * 1024 + 1)
+            if len(raw) > 32 * 1024 * 1024:
+                raise ValueError("Capture exceeds 32 MiB.")
+            payload = json.loads(raw)
+        except (OSError, EOFError, RecursionError, UnicodeError, ValueError) as exc:
+            raise ValueError(f"Could not read capture {source}. {exc}") from exc
+        report = import_serp_capture(project, payload, captured_at=args.captured_at, add_searches=args.add_searches)
+        print(f"Imported {report.rows} organic results across {len(report.searches_imported)} searches in {report.pull_id}.")
+        if report.searches_missing:
+            print("Searches missing from this capture: " + ", ".join(report.searches_missing))
+        return 0
+    if command == "preindex":
+        from aeo.ranksim.preindex import run_preindex
+        from aeo.ranksim.preindex_bundle import read_site_path, read_site_preview
+        from aeo.ranksim.preindex_ui import render_preindex_report
+
+        notices = []
+        if args.source.startswith(("http://", "https://")):
+            if args.url:
+                raise ValueError("--url applies to a local HTML file.")
+            pages, notices = read_site_preview(args.source, project.site, settings, max_pages=args.max_pages)
+        else:
+            pages = read_site_path(args.source, project.site, url=args.url)
+        board = run_preindex(project, pages, settings=settings, database=database)
+        board["preview_notices"] = notices
+        if args.html_out:
+            try:
+                Path(args.html_out).write_text(render_preindex_report(board), encoding="utf-8")
+            except OSError as exc:
+                raise ValueError(f"Could not write the HTML report. {exc}") from exc
+        if args.json:
+            print(json.dumps(board, indent=2))
+        else:
+            print(f"{project.name} | {len(pages)} pages | {len(board['queries'])} searches | {board['method']}")
+            print(board["limitation"])
+            for notice in notices:
+                print(notice)
+            for row in board["queries"]:
+                slot = (f"{row['slot_low']}–{row['slot_high']}" if row["slot_low"] is not None else "unknown")
+                print(f"\n{row['query']} | {row['best_url'] or 'no eligible page'} | conditional slot {slot}")
+                print(f"  {row['reason']} Source: {row['source'] or 'no capture'}.")
+                history = row.get("cold_site_prior")
+                if history:
+                    print(f"  Site-history estimate if the page enters: {history['position']} of {history['of']}.")
+                excerpt = row.get("snippet_comparison")
+                if excerpt:
+                    print(f"  Title and description match: {excerpt['slot_low']} to {excerpt['slot_high']} "
+                          f"among {excerpt['scored_count']} rival excerpts, using {excerpt['url']}.")
+                for rival in row["observed"]:
+                    print(f"  {rival['position']:>3}  {rival['role']}  {rival['url']}  "
+                          f"[page: {rival['comparison']}, excerpt: {rival.get('snippet_comparison', 'unknown')}]")
+                absent = [r["domain"] for r in row["competitors"] if r["observed_position"] is None]
+                if absent:
+                    print("  Named rivals outside this capture: " + ", ".join(absent))
         return 0
     if command == "import-serp":
         report = proj.import_serp_csv(project, args.file, args.snapshot_date, args.source, add_searches=args.add_searches)

@@ -720,6 +720,10 @@ def create_app(
             return await call_next(request)
 
     workspace_ui.register(app, ui)
+    if not ui.public_demo:
+        from aeo.ranksim import preindex_ui
+
+        preindex_ui.register(app, ui)
     if ui.public_demo:
         # Every public instance builds its own copy of the synthetic demo, so any instance can serve it.
         from aeo.ranksim import workspace as ws
@@ -2694,10 +2698,13 @@ details.card.search[open]>summary::before{content:"-"}
 .qp-select select{flex:1 1 220px;width:auto}
 .tabs{margin-left:0;order:3;width:100%;border-top:1px solid var(--line)}
 .tab{flex:1 1 0;justify-content:center;padding:10px 6px}
+.preindex-board td,.preindex-board th{overflow-wrap:anywhere}
 .appbar-row{gap:10px 14px;padding-top:8px}
 .switcher{margin-left:auto}
 }
 @media (max-width:760px){
+.tabs:has(a[href$="/preindex"]) .tab-n{display:none}
+.tabs:has(a[href$="/preindex"]){flex-wrap:wrap}
 .page{padding:0 16px}
 .grid-2,.form-grid,.ord-two{grid-template-columns:minmax(0,1fr)}
 .summary{grid-template-columns:minmax(0,1fr)}

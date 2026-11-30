@@ -166,6 +166,55 @@ def _rival_summary(board: dict) -> str:
             f'<p class="hint">PREDICTED comparison using {basis}.{detail}</p><ul class="urls">{items}</ul></details>')
 
 
+def _capture_history(board: dict) -> str:
+    history = board.get("capture_history")
+    if not history:
+        return ""
+    rows = []
+    moved = 0
+    crossed = 0
+    for item in history["rows"]:
+        if item["low"] is None:
+            span = "Unknown"
+        elif item["low"] == item["high"]:
+            span = f'#{item["low"]}'
+        else:
+            span = f'#{item["low"]} to #{item["high"]}'
+            moved += 1
+        if item["seen"] and item["absent"]:
+            crossed += 1
+        rows.append(
+            f'<tr><th scope="row" class="break">{ext_link(item["url"])}</th>'
+            f'<td>{e(span)}</td><td>{e(item["seen"])}</td><td>{e(item["absent"])}</td><td>{e(item["unknown"])}</td></tr>'
+        )
+    dates = ", ".join(str(d) for d in history["captured_at"])
+    return (
+        '<details class="mini"><summary>Observed movement across repeated captures</summary>'
+        f'<p><span class="tag tag-obs">REAL</span> {e(history["capture_count"])} comparable {e(history["provider"])} '
+        f'captures at depth {e(history["depth"])}. {moved} {"URL" if moved == 1 else "URLs"} changed position while present. '
+        f'{crossed} appeared in some captures and were absent from others.</p>'
+        f'<p class="hint">{e(history["note"])}</p><p class="small break">Capture dates: {e(dates)}.</p>'
+        f'<div class="table-wrap" tabindex="0" role="region" aria-label="Observed movement for {e(board["query"])}">'
+        '<table class="table table-mini"><caption class="sr-only">Observed positions and coverage across repeated captures</caption>'
+        '<thead><tr><th scope="col">Organic URL</th><th scope="col">Seen positions</th>'
+        '<th scope="col">Present</th><th scope="col">Absent</th><th scope="col">Unknown</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div></details>'
+    )
+
+
+def _accuracy_note(report: dict) -> str:
+    source = ("https://github.com/joe51111jwd/Ranksim/blob/a55bd9591d1f52ca60f32f6331844020a7196adf/"
+              "evals/preindex_benchmark/product_results.json")
+    if report.get("backend") == "lexical" and report.get("model") == "bm25f-v1":
+        note = ("On 12 archived Google Custom Search flight results pages, this model scored 86 of 106 eligible "
+                "rival comparisons. It earned 42 out of 86 points for ordering the pages, counting ties as half a point.")
+    else:
+        note = ("The archived flight replay measured the lexical model. This scoring configuration has no matching "
+                "product replay on those searches.")
+    return (f'<p class="small"><strong>Measured accuracy.</strong> {note} Accuracy for a newly launched site '
+            f'remains unmeasured. {ext_link(source, "Product replay results")}</p>')
+
+
 def _board(board: dict, index: int, synthetic: bool) -> str:
     query = e(board["query"])
     observed_label = "SYNTHETIC" if synthetic else "REAL"
@@ -259,7 +308,7 @@ def _board(board: dict, index: int, synthetic: bool) -> str:
         f'<span class="chip chip-unsure">{e(board["confidence"])}</span></p>{best}<p>{e(board["reason"])}</p>'
         f'{evaluations}{snippet_summary}{history}{_rival_summary(board)}<p class="small"><span class="tag {tag_class}">{observed_label if board.get("source") else "NO CAPTURE"}</span> {e(source)} · {e(date)}</p>{current}'
         f'<p class="small">{e(board["candidate_count"])} comparison candidates · {e(board["scored_count"])} scored · '
-        f'{e(board["missing_count"])} lack scorable content · {e(board.get("unobserved_slots", 0))} unobserved slots</p>{observed}{_surface(board)}</div></section>'
+        f'{e(board["missing_count"])} lack scorable content · {e(board.get("unobserved_slots", 0))} unobserved slots</p>{observed}{_surface(board)}{_capture_history(board)}</div></section>'
     )
 
 
@@ -291,7 +340,7 @@ def _results(report: dict, *, project_slug="", notices=()) -> str:
     return (
         '<div class="page-head"><div><h1>Pre-index results</h1>'
         f'<p class="sub">Compared {len(submitted)} submitted {"page" if len(submitted) == 1 else "pages"} across {len(queries)} project {"search" if len(queries) == 1 else "searches"}.</p></div>{again}</div>{notice}'
-        f'<p class="scope">{e(report["limitation"])}</p><p class="hint">Scoring method: {e(report["method"])}.</p>'
+        f'<p class="scope">{e(report["limitation"])}</p><p class="hint">Scoring method: {e(report["method"])}.</p>{_accuracy_note(report)}'
         '<section class="panel"><div class="panel-head"><h2>Results by search</h2></div><div class="panel-body">'
         f'<nav aria-label="Results by search"><ul class="urls">{links}</ul></nav>'
         f'<details class="mini"><summary>Submitted pages</summary><ul class="urls">{pages}</ul></details>{backtest}</div></section>'

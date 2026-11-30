@@ -417,6 +417,7 @@ def _cold_site_reference(project, entries, boards, *, synthetic):
 def run_preindex(project: Project, pages, *, settings=None, database=None) -> dict:
     """Build a read-only board from a site submission and the project's newest snapshot."""
     from aeo.ranksim.preindex_bundle import validate_pages
+    from aeo.ranksim.preindex_history import capture_histories
 
     submitted = [_parsed(url, html, submitted=True) for url, html in validate_pages(pages, project.site)]
     meta = load_meta(project)
@@ -434,6 +435,9 @@ def run_preindex(project: Project, pages, *, settings=None, database=None) -> di
         dataset = "observed"
     boards = [_query_board(project, meta, q, entries.get(q), submitted, stored, scorer) for q in project.searches]
     validation = _cold_site_reference(project, entries, boards, synthetic=synthetic)
+    histories = capture_histories(project, snapshot, private=dataset == "observed")
+    for board in boards:
+        board["capture_history"] = histories.get(board["query"])
     return {
         "project": project.slug, "site": project.site, "dataset": dataset, "dataset_label": meta.dataset_label,
         "submitted_pages": [{"url": p.doc.url, "title": p.doc.title or p.doc.h1, "word_count": p.doc.word_count,

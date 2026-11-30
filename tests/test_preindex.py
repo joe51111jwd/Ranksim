@@ -219,3 +219,59 @@ def test_latest_capture_reuses_newest_prior_extraction_per_matched_rival(workspa
     first, second = board["observed"]
     assert first["content_source"].endswith(recent) and first["stored_at"] == "2020-01-02T09:15:00+00:00"
     assert second["content_source"].endswith(old) and second["stored_at"] == "2020-01-02T08:00:00+00:00"
+
+
+def test_capture_history_matches_request_and_separates_absence_from_unknown(workspace):
+    from aeo.ranksim.preindex_serp import import_serp_capture
+    from aeo.ranksim.project import _new_pull_id, _write_json, latest_google
+
+    project, database, _ = workspace
+    save_meta(project, WorkspaceMeta(dataset="observed", competitors=["rival.example"]))
+
+    def save(day, ranks, *, location="Austin", device="desktop", size=3):
+        raw = {"searchParameters": {"q": KILN, "gl": "us", "hl": "en", "location": location,
+                                    "device": device, "num": size},
+               "organic": [{"position": n, "link": url} for n, url in ranks]}
+        import_serp_capture(project, raw, captured_at=day)
+    first = [(1, RIVAL), (2, TIED), (3, MISSING)]
+    save("2020-11-01", first)
+    one = preindex.run_preindex(project, [(PAGE, html(KILN))], database=database)["queries"][0]
+    assert one["capture_history"] is None
+    save("2020-11-02", first)  # same file, even though its supplied date changed
+    save("2020-11-03", [(1, RIVAL)], location="Dallas")
+    save("2020-11-04", [(2, RIVAL)], device="mobile")
+    save("2020-11-05", [(1, "https://new.example/")], size=1)
+    save("2020-11-06", [(1, TIED)])  # incomplete: can't conclude RIVAL or MISSING absent
+    save("2020-11-07", [(1, TIED), (2, RIVAL), (3, "https://new.example/")])
+    original = latest_google(project)
+    carry_id = _new_pull_id(project, None)
+    _write_json(project.dir / "pulls" / carry_id / "google.json",
+                {**original.to_dict(), "kind": "carried", "pull_id": carry_id, "carried_from": original.pull_id})
+    board = preindex.run_preindex(project, [(PAGE, html(KILN))], database=database)["queries"][0]
+    h = board["capture_history"]
+    assert h["capture_count"] == 3 and h["captured_at"] == ["2020-11-01", "2020-11-06", "2020-11-07"]
+    rows = {r["url"]: r for r in h["rows"]}
+    vanished = rows[MISSING]
+    assert vanished["seen"] == vanished["absent"] == vanished["unknown"] == 1
+    assert [r["status"] for r in vanished["observations"]] == ["seen", "unknown", "absent"]
+    assert rows[RIVAL]["low"] == 1 and rows[RIVAL]["high"] == 2
+
+
+def test_native_capture_times_keep_genuine_stability_and_response_stats_out_of_scope(workspace):
+    from aeo.ranksim.preindex_serp import import_serp_capture
+
+    project, database, _ = workspace
+    save_meta(project, WorkspaceMeta(dataset="observed"))
+    for day, latency in [(1, 0.25), (2, 0.50), (3, 0.50)]:
+        payload = {"search_parameters": {"q": KILN, "engine": "google", "gl": "us", "hl": "en", "num": 2},
+                   "search_metadata": {"created_at": f"2020-11-0{day} 12:00:00 UTC"},
+                   "search_information": {"time_taken_displayed": latency},
+                   "organic_results": [{"position": 1, "link": RIVAL}, {"position": 2, "link": TIED}]}
+        import_serp_capture(project, payload)
+    # Re-importing the same dated capture does not add a fourth observation.
+    import_serp_capture(project, payload)
+    result = preindex.run_preindex(project, [(PAGE, html(KILN))], database=database)["queries"][0]
+    assert result["surface"]["capture_time_basis"] == "provider"
+    history = result["capture_history"]
+    assert history["capture_count"] == 3 and "search_information" not in history["context"]
+    assert next(r for r in history["rows"] if r["url"] == RIVAL)["positions"] == [1, 1, 1]

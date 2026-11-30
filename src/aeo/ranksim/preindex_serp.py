@@ -107,7 +107,7 @@ def _observed_input(item):
         raise pr.ProjectError("Synthetic, predicted and non-Google data cannot be imported as observed Google results.")
 
 
-def _entry(provider, context, organic, panels, captured_at, *, imported):
+def _entry(provider, context, organic, panels, captured_at, *, imported, time_basis):
     query = context.get("q") or context.get("keyword") or context.get("query")
     if not isinstance(query, str) or not query.strip():
         raise pr.ProjectError("Each capture needs the original search query.")
@@ -165,11 +165,13 @@ def _entry(provider, context, organic, panels, captured_at, *, imported):
         language=language, surface={
             "context": context, "organic": organic, "panels": _clip_credentials(panels),
             "position_basis": "first_page_organic_order" if ordered_only else "reported_positions",
+            "capture_time_basis": time_basis if captured_at else "unknown",
         },
     )
 
 
-def _parse_response(provider, payload, request, captured_at, imported):
+def _parse_response(provider, payload, request, captured_at, imported, *, time_basis=None):
+    time_basis = time_basis or ("supplied" if imported else "live_request")
     _observed_input(payload)
     if payload.get("provider") not in (None, provider):
         raise pr.ProjectError("The response identifies a different provider.")
@@ -198,7 +200,8 @@ def _parse_response(provider, payload, request, captured_at, imported):
                         organic.append(item)
                     else:
                         panels.setdefault(item["type"], []).append(item)
-                entries.append(_entry(provider, context, organic, panels, result.get("datetime") or captured_at, imported=imported))
+                entries.append(_entry(provider, context, organic, panels, result.get("datetime") or captured_at,
+                                      imported=imported, time_basis="provider" if result.get("datetime") else time_basis))
         return entries
     if provider == "serper":
         params_key, organic_key = "searchParameters", "organic"
@@ -211,7 +214,7 @@ def _parse_response(provider, payload, request, captured_at, imported):
         if isinstance(payload.get(info), dict):
             params[info] = _clip_credentials(payload[info])
     panels = {k: v for k, v in payload.items() if k not in _METADATA and isinstance(v, (list, dict))}
-    return [_entry(provider, params, payload.get(organic_key), panels, captured_at, imported=imported)]
+    return [_entry(provider, params, payload.get(organic_key), panels, captured_at, imported=imported, time_basis=time_basis)]
 
 
 def live_search_results(provider, payload, request, query, captured_at):
@@ -253,7 +256,8 @@ def _captured_entries(payload, captured_at):
                 q = item.get("query") or item.get("q")
                 if not isinstance(q, str) or not q.strip():
                     raise pr.ProjectError("An archive record lacks its query.")
-                entry = _parse_response("serper", raw, {"q": q}, item.get("start") or block_time, imported=True)[0]
+                entry = _parse_response("serper", raw, {"q": q}, item.get("start") or block_time, imported=True,
+                                        time_basis="archive_start" if item.get("start") else "supplied")[0]
                 if pr._fold(entry.search) != pr._fold(q):
                     raise pr.ProjectError("The archive and provider disagree on the query.")
                 entry.surface["archive"] = {
@@ -267,7 +271,8 @@ def _captured_entries(payload, captured_at):
             meta = block.get("search_metadata") or {}
             if not isinstance(meta, dict):
                 raise pr.ProjectError("Invalid SerpAPI search metadata.")
-            yield from _parse_response("serpapi", block, {}, meta.get("created_at") or block_time, imported=True)
+            yield from _parse_response("serpapi", block, {}, meta.get("created_at") or block_time, imported=True,
+                                       time_basis="provider" if meta.get("created_at") else "supplied")
         elif "searchParameters" in block:
             yield from _parse_response("serper", block, {}, block_time, imported=True)
         else:

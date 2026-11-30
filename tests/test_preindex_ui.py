@@ -138,3 +138,54 @@ def test_portable_board_keeps_snippet_evidence_separate_from_page_placement():
     assert [[c.get_text() for c in row.select("td")[2:4]] for row in board.select("tbody tr")] == [
         ["Unknown", "Above your page"], ["Unknown", "Below your page"],
     ]
+
+
+def test_confidence_note_is_specific_to_the_replayed_backend():
+    from aeo.ranksim.preindex_ui import _accuracy_note
+
+    lexical = _accuracy_note({"backend": "lexical", "model": "bm25f-v1"})
+    neural = _accuracy_note({"backend": "cross_encoder", "model": "a-pinned-neural-model"})
+    assert "86 of 106" in lexical and "42 out of 86" in lexical and "half a point" in lexical
+    assert "42 out of 86" not in neural and "no matching product replay" in neural
+    assert all("newly launched site" in html and "61.33" not in html for html in (lexical, neural))
+
+
+def test_repeated_capture_section_is_conditional_and_labels_missing_observations():
+    from aeo.ranksim.preindex_ui import _capture_history
+
+    assert _capture_history({"query": "q"}) == ""
+    history = {
+        "capture_count": 3, "provider": "serper", "depth": 10,
+        "captured_at": ["2026-01-01", "2026-01-02", "2026-01-03"], "note": "Same location and language.",
+        "rows": [
+            {"url": "https://rival.example/a", "low": 1, "high": 3, "seen": 2, "absent": 0, "unknown": 1},
+            {"url": "https://rival.example/b", "low": 8, "high": 8, "seen": 1, "absent": 2, "unknown": 0},
+        ],
+    }
+    doc = BeautifulSoup(_capture_history({"query": "q", "capture_history": history}), "html.parser")
+    assert doc.details.has_attr("open") is False
+    assert "1 URL changed position" in doc.get_text()
+    assert [cell.get_text() for cell in doc.select("tbody tr")[0].select("td")] == ["#1 to #3", "2", "0", "1"]
+    assert [cell.get_text() for cell in doc.select("tbody tr")[1].select("td")] == ["#8", "1", "2", "0"]
+    assert "REAL" in doc.get_text() and "PREDICTED" not in doc.get_text()
+
+
+def test_two_matching_imports_reach_the_private_query_board(tmp_path):
+    client, route = _client(tmp_path)
+    params = {"q": SEARCHES[0], "gl": "us", "hl": "en", "device": "desktop", "location": "Austin", "num": 1}
+    for i, day in enumerate(("2026-01-01", "2026-01-02")):
+        capture = {"searchParameters": params, "organic": [{"position": 1, "link": f"https://rival.example/{i}"}]}
+        imported = client.post(route + "/serp", data={"csrf": "local-token", "captured_at": day},
+                               files={"capture": ("result.json", json.dumps(capture))}, follow_redirects=False)
+        assert imported.status_code == 303
+        ran = client.post(route, data={"csrf": "local-token", "url": f"https://{SITE}/", "html": ARTICLE})
+        assert ran.status_code == 200
+        doc = BeautifulSoup(ran.text, "html.parser")
+        detail = doc.find("summary", string="Observed movement across repeated captures")
+        if i == 0:
+            assert detail is None
+        else:
+            text = detail.parent.get_text(" ", strip=True)
+            assert "2 comparable serper captures" in text
+            assert "https://rival.example/0" in text and "https://rival.example/1" in text
+            assert "2026-01-01" in text and "2026-01-02" in text

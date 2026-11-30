@@ -196,12 +196,30 @@ def score():
                 slot != OUT and row["low"] <= slot <= row["high"]
             )
         totals[name] = dict(counts)
+    # Descriptive hindsight check only. A single fixed state for a URL/query
+    # can match at most the frequency of its mode in these observed readings.
+    mode_hits = measured_readings = repeated_cases = 0
+    for row in rows:
+        values = [
+            obs["observed"]
+            for obs in row["observations"].values()
+            if obs is not None and obs["observed"] is not None
+        ]
+        if len(values) == len(pulls) and len(values) >= 2:
+            mode_hits += max(Counter(values).values())
+            measured_readings += len(values)
+            repeated_cases += 1
     return {
         "day": DAY,
         "release_domain_count": 1,
         "urls": len({r["url"] for r in rows}),
         "planned_query_urls": len(rows),
         "pulls": totals,
+        "posthoc_best_single_answer_across_these_readings": {
+            "url_query_cases": repeated_cases,
+            "observations": measured_readings,
+            "maximum_matches": mode_hits,
+        },
         "rows": rows,
     }
 

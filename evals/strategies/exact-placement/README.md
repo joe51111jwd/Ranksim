@@ -13,6 +13,8 @@ For **trimble viewpoint alternative**, RankSim froze **#4** before release. Goog
 | 6 | SmartCrew |
 | 7 | Capterra |
 
+Across the four queries and three readings, even the best fixed answer chosen in hindsight for each query could match only 9/12 observations, counting OUT10. This is a local check on what one number can represent.
+
 Software Advice had previously occupied #6 and moved up to #5. Projul, the former #10, stayed #10. Treating the new page as an insertion that automatically shifts every lower result would predict the wrong exit. The data establishes who ended up above and below SmartCrew. Proving that SmartCrew caused a particular exit would require a credible comparison with what would have happened without its launch. [Exact URLs and early observations](smartcrew/results.json)
 
 ![Four prepublication forecasts and all ten rivals in three readings of the Trimble Viewpoint query](smartcrew/landings.png)

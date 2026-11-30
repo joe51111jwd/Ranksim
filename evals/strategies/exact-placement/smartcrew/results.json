@@ -41,6 +41,11 @@
       "entry_fn": 0
     }
   },
+  "posthoc_best_single_answer_across_these_readings": {
+    "url_query_cases": 4,
+    "observations": 12,
+    "maximum_matches": 9
+  },
   "rows": [
     {
       "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",

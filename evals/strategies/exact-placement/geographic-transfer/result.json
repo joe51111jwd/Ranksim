@@ -1,0 +1,134 @@
+{
+  "design_sha256": "96dacec9ca3c0d7d9acbcea9565eb56228d36725aabceafbe6598fc1824bdf72",
+  "predictions_sha256": "06a32f4d7d8c3089411a1b6544c63d788a79682a536e9347fb2a5773fcc86f4c",
+  "source": "https://doi.org/10.7910/DVN/YFAH9X",
+  "schedule": {
+    "train_inputs": [
+      "2022-07-10 PM",
+      "2022-07-11 PM"
+    ],
+    "train_outcome": "2022-07-12 PM",
+    "test_inputs": [
+      "2022-07-15 PM",
+      "2022-07-16 PM"
+    ],
+    "test_outcome": "2022-07-17 PM"
+  },
+  "train": {
+    "boards_predicted": 3553,
+    "boards_with_outcome": 3533,
+    "nominees_with_outcome": 9260,
+    "appeared": 265
+  },
+  "test": {
+    "eligible_boards_before_outcome": 3447,
+    "boards_with_outcome": 3444,
+    "nominees_before_outcome": 6994,
+    "nominees_with_outcome": 6990,
+    "appeared": 154,
+    "outside": 6836,
+    "queries_with_graded_nominees": 92,
+    "target_cities_with_graded_nominees": 20,
+    "slot_counts": [
+      6836,
+      23,
+      23,
+      17,
+      44,
+      47
+    ]
+  },
+  "methods": {
+    "outside": {
+      "exact_including_outside": 0.9779685264663805,
+      "entry_brier": 0.022031473533619457,
+      "entry_average_precision": 0.022031473533619457,
+      "entry_calls": 0,
+      "entry_correct_calls": 0,
+      "entry_precision": null,
+      "entry_recall": 0.0,
+      "exact_joint_rank_on_entrants": 0,
+      "exact_conditional_rank_on_entrants": null,
+      "conditional_rank_mae": null
+    },
+    "constant": {
+      "exact_including_outside": 0.9779685264663805,
+      "entry_brier": 0.021596601611741626,
+      "entry_average_precision": 0.022031473533619457,
+      "entry_calls": 0,
+      "entry_correct_calls": 0,
+      "entry_precision": null,
+      "entry_recall": 0.0,
+      "exact_joint_rank_on_entrants": 0,
+      "exact_conditional_rank_on_entrants": 44,
+      "conditional_rank_mae": 1.1623376623376624
+    },
+    "peer": {
+      "exact_including_outside": 0.9698140200286123,
+      "entry_brier": 0.08504900967895992,
+      "entry_average_precision": 0.4690664585783787,
+      "entry_calls": 350,
+      "entry_correct_calls": 98,
+      "entry_precision": 0.28,
+      "entry_recall": 0.6363636363636364,
+      "exact_joint_rank_on_entrants": 70,
+      "exact_conditional_rank_on_entrants": 122,
+      "conditional_rank_mae": 0.22077922077922077
+    },
+    "challenger": {
+      "exact_including_outside": 0.9695278969957082,
+      "entry_brier": 0.02242730846229728,
+      "entry_average_precision": 0.4378322975611902,
+      "entry_calls": 221,
+      "entry_correct_calls": 89,
+      "entry_precision": 0.40271493212669685,
+      "entry_recall": 0.577922077922078,
+      "exact_joint_rank_on_entrants": 65,
+      "exact_conditional_rank_on_entrants": 111,
+      "conditional_rank_mae": 0.4090909090909091
+    }
+  },
+  "displacement": {
+    "counts": {
+      "graded_boards": 3444,
+      "persistence_full_order_exact": 2959,
+      "persistence_identical_set": 3105,
+      "actual_locally_new": 168,
+      "nominated_locally_new": 154,
+      "single_replacements": 268,
+      "single_new_replacements": 82,
+      "single_new_nominated": 75,
+      "outgoing_peer_pick_correct": 69,
+      "outgoing_fifth_pick_correct": 56,
+      "single_new_with_any_nominee": 80
+    },
+    "methods": {
+      "peer": {
+        "incoming_correct": 66,
+        "incoming_and_rank_correct": 48,
+        "complete_incoming_rank_outgoing_correct": 41
+      },
+      "challenger": {
+        "incoming_correct": 62,
+        "incoming_and_rank_correct": 44,
+        "complete_incoming_rank_outgoing_correct": 39
+      }
+    }
+  },
+  "brier_gain": {
+    "constant": {
+      "absolute": -0.0008307068505556548,
+      "ci95_query": [
+        -0.008243444660322605,
+        0.006555502119842124
+      ]
+    },
+    "peer": {
+      "absolute": 0.06262170121666263,
+      "ci95_query": [
+        0.056200950595154335,
+        0.06915022348551325
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "RankensteinSEO": {
+    "dates": [
+      "2024-05-10",
+      "2024-05-13",
+      "2024-05-14"
+    ],
+    "first_top_five": [
+      "marmato.com",
+      "rankensteinseo.de",
+      "dm.de",
+      "tierpraeparator.de",
+      "position-one.de"
+    ],
+    "last_top_five": [
+      "rankenstein-seo.net",
+      "marmato.com",
+      "position-one.de",
+      "tierpraeparator.de",
+      "halbe-rahmen.de"
+    ],
+    "retained": 3,
+    "retained_hosts": [
+      "marmato.com",
+      "position-one.de",
+      "tierpraeparator.de"
+    ],
+    "entering": 2,
+    "entering_hosts": [
+      "halbe-rahmen.de",
+      "rankenstein-seo.net"
+    ],
+    "chart_series": 10,
+    "chart_x_axis_dates": 28,
+    "first_chart_day_top_five_slots_visible": [
+      2,
+      4
+    ]
+  },
+  "Keywordkönig": {
+    "dates": [
+      "2025-06-09",
+      "2025-06-10",
+      "2025-06-11"
+    ],
+    "first_top_five": [
+      "semtrix.de",
+      "optimerch.de",
+      "arise-onlinemarketing.de",
+      "keywordkoenig.org",
+      "fairrank.de"
+    ],
+    "last_top_five": [
+      "semtrix.de",
+      "keywordkoenig.org",
+      "arise-onlinemarketing.de",
+      "optimerch.de",
+      "fairrank.de"
+    ],
+    "retained": 5,
+    "retained_hosts": [
+      "arise-onlinemarketing.de",
+      "fairrank.de",
+      "keywordkoenig.org",
+      "optimerch.de",
+      "semtrix.de"
+    ],
+    "entering": 0,
+    "entering_hosts": [],
+    "chart_series": 10,
+    "chart_x_axis_dates": 28,
+    "first_chart_day_top_five_slots_visible": [
+      1,
+      2
+    ]
+  },
+  "quimbleshaw": {
+    "snapshots": 6,
+    "positive_snapshots": 5,
+    "observed_domains": [
+      "quimbleshaw.us"
+    ]
+  }
+}

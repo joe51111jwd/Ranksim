@@ -1,0 +1,28 @@
+{
+  "status": "PREDICTED, UNGRADED; transparent persistence baseline, not a RankSim model estimate",
+  "locked_at_utc": "2026-11-30T21:43:50+00:00",
+  "horizon": "2026-12-01 (first IndexChex/Advise snapshot shown with local date Dec 1 and local time at or after noon; if none, unavailable, no substitution)",
+  "keyword": "quimbleshaw",
+  "location": "New York, USA",
+  "device": "desktop",
+  "depth_checked": 100,
+  "known_host": {
+    "hostname": "quimbleshaw.us",
+    "url": "https://quimbleshaw.us/how-it-works/",
+    "predicted_google_organic_position": 2,
+    "basis": "Persistence from the Nov 30 published organic rank 2 at 1:01 pm on the tracker; the Nov 29 snapshot showed the same URL and rank. This is an already-ranking site.",
+    "rival": "https://quimbleshaw.meme/",
+    "head_to_head": "The incumbent quimbleshaw.us/how-it-works/ stays above the challenger game homepage.",
+    "entry_outcome": "Exact URL and exact position required for the URL hit. A documented independent full matching SERP with different position or absence through depth 100 is a miss. If using the registered-host-only scoreboard, no row is missing evidence unless eligibility and tracking are documented; if the tracker reports a different URL for the same host, score the predicted host-best URL separately and withhold an exact hit/miss for the unseen URL unless its own position is observed.",
+    "pair_outcome": "Score pair only if both full URLs independently observed for this query/context/date. An absent contestant or different URL is unresolved."
+  },
+  "candidate": {
+    "hostname": "quimbleshaw.meme",
+    "url": "https://quimbleshaw.meme/",
+    "input_code_commit": "00849e96d761b6c8952d915036b4aabed87a20f9",
+    "input_html_sha256": "d38a295a51d0ce466310595ec83361538b8c80d339ff88b9c4fdd41403b59adb",
+    "status": "November 21 immutable launch-era content and target are public. Formal registration, per-date tracking membership, first indexing date, and current prelaunch status unknown. Public repo and prior snapshots were available before this November 30 exercise, so no simulated upload-day prospective claim. No stand-alone numerical slot issued for this challenger."
+  },
+  "source": "https://advise.so/seo-contest/",
+  "new_measurements_made": false
+}

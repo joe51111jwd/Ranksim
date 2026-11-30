@@ -1,0 +1,101 @@
+{
+  "design_sha256": "7e1f74e549d5b2070fa584ed4d8e76f52a489c0b8e4016dc6f9d33c2d44dee34",
+  "source": "goker/comp-serp-data@6816c8512b00ed650a1a59c9eafb2e75384740b5",
+  "unique_seeds": 488,
+  "nominated": 125,
+  "missing_google": 0,
+  "all_complete": 467,
+  "results": {
+    "hits": 83,
+    "n": 125,
+    "rate": 0.664,
+    "wilson_95": [
+      0.5774044433006152,
+      0.7408161075630538
+    ],
+    "site_ci": [
+      0.5590427041214443,
+      0.768
+    ],
+    "slot2_hits": 10,
+    "target_absent": 2,
+    "slot_one_ties": 0,
+    "rival_wins": 835,
+    "rival_pairs": 969
+  },
+  "complete_ten": {
+    "hits": 83,
+    "n": 125,
+    "rate": 0.664,
+    "wilson_95": [
+      0.5774044433006152,
+      0.7408161075630538
+    ],
+    "site_ci": [
+      0.5590427041214443,
+      0.768
+    ],
+    "slot2_hits": 10,
+    "target_absent": 2,
+    "slot_one_ties": 0,
+    "rival_wins": 835,
+    "rival_pairs": 969
+  },
+  "examples": [
+    {
+      "query": "maisonette promo code",
+      "target": "maisonette.com",
+      "hit": true,
+      "hit2": false,
+      "seen": true,
+      "complete": true,
+      "n": 8,
+      "wins": 8,
+      "slot_one_tied": false
+    },
+    {
+      "query": "jomashop coupon",
+      "target": "jomashop.com",
+      "hit": true,
+      "hit2": false,
+      "seen": true,
+      "complete": true,
+      "n": 9,
+      "wins": 9,
+      "slot_one_tied": false
+    },
+    {
+      "query": "bakedeco coupon",
+      "target": "bakedeco.com",
+      "hit": true,
+      "hit2": false,
+      "seen": true,
+      "complete": true,
+      "n": 9,
+      "wins": 9,
+      "slot_one_tied": false
+    },
+    {
+      "query": "american trucks promo code",
+      "target": "americantrucks.com",
+      "hit": true,
+      "hit2": false,
+      "seen": true,
+      "complete": true,
+      "n": 7,
+      "wins": 7,
+      "slot_one_tied": false
+    },
+    {
+      "query": "coloured contacts promo code",
+      "target": "colouredcontacts.com",
+      "hit": false,
+      "hit2": false,
+      "seen": true,
+      "complete": true,
+      "n": 8,
+      "wins": 3,
+      "slot_one_tied": false
+    }
+  ]
+}

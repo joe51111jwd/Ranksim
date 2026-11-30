@@ -1,0 +1,49 @@
+version,query,path,candidate_slot,set_size,d7_count,d7_max_slot,d7_position,d7_status,d7_best_site,d14_count,d14_max_slot,d14_position,d14_status,d14_best_site
+v3_selected,hcss alternative,/compare/hcss-heavyjob-alternative,7,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,5
+v3_selected,best all-in-one dirtworks software,/blog/best-excavation-software-20-50-employees,1,13,9,9,,absent_from_capture,1,10,10,1,observed,1
+v3_selected,best heavy civil construction software,/all-in-one-heavy-civil-software,2,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v3_selected,hcss heavyjob alternative,/compare/hcss-heavyjob-alternative,1,12,10,10,,absent_from_capture,,10,10,5,observed,5
+v3_selected,dirt work contractor software,/blog/best-software-small-dirt-work-contractors,3,14,9,9,,absent_from_capture,,10,10,8,observed,8
+v3_selected,best heavy construction software,/blog/best-excavation-software-20-50-employees,3,13,9,9,,absent_from_capture,,10,10,,absent_from_capture,
+v3_selected,b2w alternative,/compare/hcss-heavyjob-alternative,4,12,10,10,,absent_from_capture,,10,10,,absent_from_capture,6
+v3_selected,excavation contractor software,/blog/best-software-small-dirt-work-contractors,5,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,9
+v3_selected,heavy civil field management software,/,5,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,10
+v3_selected,hcss heavybid alternative,/all-in-one-heavy-civil-software,2,11,10,10,,absent_from_capture,10,10,10,,absent_from_capture,8
+v3_selected,all in one heavy civil software,/,3,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,4
+v3_selected,all in one dirt work software,/blog/best-excavation-software-20-50-employees,3,13,10,10,,absent_from_capture,2,10,10,,absent_from_capture,8
+v3_selected,all-in-one heavy civil construction software,/blog/best-excavation-software-20-50-employees,3,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v3_selected,all in one dirtwork software,/blog/best-excavation-software-20-50-employees,4,12,9,9,,absent_from_capture,2,10,10,,absent_from_capture,1
+v3_selected,all in one excavation software,/,1,14,10,10,,absent_from_capture,,10,10,,absent_from_capture,3
+v3_selected,best all in one heavy civil software,/,1,14,10,10,,absent_from_capture,,10,10,,absent_from_capture,7
+v1_all_new_pages,hcss alternative,/all-in-one-heavy-civil-software,9,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,5
+v1_all_new_pages,hcss alternative,/all-in-one-dirt-work-software,11,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,5
+v1_all_new_pages,all in one heavy civil software,/all-in-one-dirt-work-software,8,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,4
+v1_all_new_pages,all in one heavy civil software,/all-in-one-heavy-civil-software,9,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,4
+v1_all_new_pages,all in one dirt work software,/all-in-one-heavy-civil-software,4,13,10,10,,absent_from_capture,2,10,10,,absent_from_capture,8
+v1_all_new_pages,all in one dirt work software,/all-in-one-dirt-work-software,7,13,10,10,,absent_from_capture,2,10,10,,absent_from_capture,8
+v1_all_new_pages,best all-in-one dirtworks software,/all-in-one-heavy-civil-software,3,13,9,9,,absent_from_capture,1,10,10,,absent_from_capture,1
+v1_all_new_pages,best all-in-one dirtworks software,/all-in-one-dirt-work-software,6,13,9,9,4,observed,1,10,10,,absent_from_capture,1
+v1_all_new_pages,best heavy civil construction software,/all-in-one-heavy-civil-software,2,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,best heavy civil construction software,/all-in-one-dirt-work-software,11,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,hcss heavyjob alternative,/all-in-one-dirt-work-software,9,12,10,10,,absent_from_capture,,10,10,,absent_from_capture,5
+v1_all_new_pages,hcss heavyjob alternative,/all-in-one-heavy-civil-software,11,12,10,10,,absent_from_capture,,10,10,,absent_from_capture,5
+v1_all_new_pages,dirt work contractor software,/all-in-one-dirt-work-software,6,14,9,9,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,dirt work contractor software,/all-in-one-heavy-civil-software,12,14,9,9,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,best heavy construction software,/all-in-one-heavy-civil-software,5,13,9,9,,absent_from_capture,,10,10,,absent_from_capture,
+v1_all_new_pages,best heavy construction software,/all-in-one-dirt-work-software,9,13,9,9,,absent_from_capture,,10,10,,absent_from_capture,
+v1_all_new_pages,b2w alternative,/all-in-one-heavy-civil-software,7,12,10,10,,absent_from_capture,,10,10,,absent_from_capture,6
+v1_all_new_pages,b2w alternative,/all-in-one-dirt-work-software,8,12,10,10,,absent_from_capture,,10,10,,absent_from_capture,6
+v1_all_new_pages,excavation contractor software,/all-in-one-dirt-work-software,6,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,9
+v1_all_new_pages,excavation contractor software,/all-in-one-heavy-civil-software,11,13,10,10,,absent_from_capture,,10,10,,absent_from_capture,9
+v1_all_new_pages,heavy civil field management software,/all-in-one-heavy-civil-software,8,15,10,10,,absent_from_capture,,10,10,10,observed,10
+v1_all_new_pages,heavy civil field management software,/all-in-one-dirt-work-software,13,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,10
+v1_all_new_pages,hcss heavybid alternative,/all-in-one-heavy-civil-software,2,11,10,10,,absent_from_capture,10,10,10,,absent_from_capture,8
+v1_all_new_pages,hcss heavybid alternative,/all-in-one-dirt-work-software,6,11,10,10,,absent_from_capture,10,10,10,,absent_from_capture,8
+v1_all_new_pages,all-in-one heavy civil construction software,/all-in-one-dirt-work-software,3,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,all-in-one heavy civil construction software,/all-in-one-heavy-civil-software,10,15,10,10,,absent_from_capture,,10,10,,absent_from_capture,8
+v1_all_new_pages,all in one dirtwork software,/all-in-one-dirt-work-software,5,12,9,9,,absent_from_capture,2,10,10,,absent_from_capture,1
+v1_all_new_pages,all in one dirtwork software,/all-in-one-heavy-civil-software,6,12,9,9,,absent_from_capture,2,10,10,,absent_from_capture,1
+v1_all_new_pages,all in one excavation software,/all-in-one-heavy-civil-software,2,14,10,10,,absent_from_capture,,10,10,,absent_from_capture,3
+v1_all_new_pages,all in one excavation software,/all-in-one-dirt-work-software,3,14,10,10,,absent_from_capture,,10,10,,absent_from_capture,3
+v1_all_new_pages,best all in one heavy civil software,/all-in-one-dirt-work-software,8,14,10,10,,absent_from_capture,,10,10,,absent_from_capture,7
+v1_all_new_pages,best all in one heavy civil software,/all-in-one-heavy-civil-software,10,14,10,10,,absent_from_capture,,10,10,7,observed,7

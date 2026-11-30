@@ -2,6 +2,10 @@
 
 This directory collects ranking strategies, experiments and their evidence. The [searchable catalog](catalog.csv) gives each entry a question, output, evidence type, result, limitation and source. Entries range from observed results to untested ideas. Inclusion records what is known about a strategy.
 
+## Exact landing position before launch
+
+The [exact-position research](../../evals/strategies/exact-placement/README.md) grades genuinely prepublication SmartCrew calls, traces which competitors occupied the predicted slots and tests alternate methods on independent Google archives. It includes coverage, entrants, misses, named exits and the denominator behind the 90% results for established navigational targets and stable incumbents.
+
 ## Reading a competitor board
 
 For one query, date, location and device, the **observed board** lists the organic results in Google's order. Each row identifies a page and its site. A tracked competitor can hold several rows. A site comparison uses that site's best returned position. In a complete top-ten reading, a missing rival is outside those ten and its exact rank is unknown. An incomplete reading leaves its status unknown.

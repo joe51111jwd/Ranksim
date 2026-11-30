@@ -1,0 +1,41 @@
+{
+  "dates": [
+    "2020-09-01",
+    "2020-12-31"
+  ],
+  "dates_observed": 112,
+  "source_rows": 827656,
+  "excluded_appearances": 0,
+  "total_appearances": 302459959,
+  "eligible_appearances": 302459959,
+  "source_queries": 420,
+  "analysed_queries": 420,
+  "consecutive_query_days": 45243,
+  "query_balanced_means": {
+    "url": 0.8401589936026489,
+    "host": 0.9123513075642465,
+    "host_minus_url": 0.07219231396159694
+  },
+  "query_interquartiles": {
+    "url": {
+      "0.25": 0.8019084661659369,
+      "0.75": 0.8894506097170329
+    },
+    "host": {
+      "0.25": 0.89276795941083,
+      "0.75": 0.9415767232562295
+    },
+    "host_minus_url": {
+      "0.25": 0.037318609020473265,
+      "0.75": 0.09967586491638974
+    }
+  },
+  "component_types": {
+    "general": 163946228,
+    "news_quotes": 55068641,
+    "top_stories": 10758261,
+    "twitter_cards": 64257252,
+    "twitter_result": 1741212,
+    "videos": 6688365
+  }
+}

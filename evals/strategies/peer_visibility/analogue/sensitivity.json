@@ -1,0 +1,187 @@
+{
+  "kind": "post-hoc sensitivity, original models reproduced identically",
+  "seed": 20261130,
+  "draws": 10000,
+  "hostname": {
+    "clusters": 55,
+    "clusters_positive": 28,
+    "point_gain": 0.0003369853998320434,
+    "bootstrap_95": [
+      4.196101590176766e-05,
+      0.0007172915246286697
+    ],
+    "largest_positive_contribution": {
+      "name": "twitter.com",
+      "sum_gain": 15.904369315265184,
+      "n": 1935,
+      "events": 87,
+      "point_gain": 0.008219312307630585,
+      "pct_of_net_gain": 40.218166976388034,
+      "gain_without_group": 0.00020483357756812467
+    },
+    "largest_negative_contribution": {
+      "name": "facebook.com",
+      "sum_gain": -1.3036054657292153,
+      "n": 296,
+      "events": 6,
+      "point_gain": -0.004404072519355457,
+      "pct_of_net_gain": -3.2964917534773366,
+      "gain_without_group": 0.0003489743377929802
+    },
+    "most_rows": {
+      "name": "azcentral.com",
+      "sum_gain": 0.15900175797688737,
+      "n": 3320,
+      "events": 4,
+      "point_gain": 4.78920957761709e-05,
+      "pct_of_net_gain": 0.4020756262064373,
+      "gain_without_group": 0.0003454023933378357
+    },
+    "leave_one_out_min": {
+      "name": "twitter.com",
+      "sum_gain": 15.904369315265184,
+      "n": 1935,
+      "events": 87,
+      "point_gain": 0.008219312307630585,
+      "pct_of_net_gain": 40.218166976388034,
+      "gain_without_group": 0.00020483357756812467
+    },
+    "leave_one_out_max": {
+      "name": "washingtonpost.com",
+      "sum_gain": -0.5360095353957254,
+      "n": 3262,
+      "events": 13,
+      "point_gain": -0.00016431929349960926,
+      "pct_of_net_gain": -1.3554338790907294,
+      "gain_without_group": 0.0003513186856258855
+    }
+  },
+  "week": {
+    "clusters": 8,
+    "clusters_positive": 8,
+    "point_gain": 0.0003369853998320434,
+    "bootstrap_95": [
+      0.0001640667129653368,
+      0.0005678194436793426
+    ],
+    "largest_positive_contribution": {
+      "name": "2020-11-08 00:00:00",
+      "sum_gain": 13.872861195235352,
+      "n": 12643,
+      "events": 78,
+      "point_gain": 0.0010972760575207903,
+      "pct_of_net_gain": 35.08099170299773,
+      "gain_without_group": 0.0002451829913478081
+    },
+    "largest_negative_contribution": {
+      "name": "2020-11-29 00:00:00",
+      "sum_gain": 0.054183635877853575,
+      "n": 15073,
+      "events": 46,
+      "point_gain": 3.5947479518246917e-06,
+      "pct_of_net_gain": 0.1370168456181244,
+      "gain_without_group": 0.0003861186096034537
+    },
+    "most_rows": {
+      "name": "2020-11-22 00:00:00",
+      "sum_gain": 4.013560473875846,
+      "n": 15954,
+      "events": 79,
+      "point_gain": 0.00025157079565474777,
+      "pct_of_net_gain": 10.149289299591347,
+      "gain_without_group": 0.00035042483131893215
+    },
+    "leave_one_out_min": {
+      "name": "2020-11-08 00:00:00",
+      "sum_gain": 13.872861195235352,
+      "n": 12643,
+      "events": 78,
+      "point_gain": 0.0010972760575207903,
+      "pct_of_net_gain": 35.08099170299773,
+      "gain_without_group": 0.0002451829913478081
+    },
+    "leave_one_out_max": {
+      "name": "2020-11-29 00:00:00",
+      "sum_gain": 0.054183635877853575,
+      "n": 15073,
+      "events": 46,
+      "point_gain": 3.5947479518246917e-06,
+      "pct_of_net_gain": 0.1370168456181244,
+      "gain_without_group": 0.0003861186096034537
+    },
+    "each_origin": [
+      {
+        "name": "2020-11-01 00:00:00",
+        "sum_gain": 5.533465249194977,
+        "n": 13171,
+        "events": 100,
+        "point_gain": 0.0004201249145239524,
+        "pct_of_net_gain": 13.992747837951825,
+        "gain_without_group": 0.0003264743510793473
+      },
+      {
+        "name": "2020-11-08 00:00:00",
+        "sum_gain": 13.872861195235352,
+        "n": 12643,
+        "events": 78,
+        "point_gain": 0.0010972760575207903,
+        "pct_of_net_gain": 35.08099170299773,
+        "gain_without_group": 0.0002451829913478081
+      },
+      {
+        "name": "2020-11-15 00:00:00",
+        "sum_gain": 1.1479592265754917,
+        "n": 15060,
+        "events": 39,
+        "point_gain": 7.622571225600874e-05,
+        "pct_of_net_gain": 2.9029013940329635,
+        "gain_without_group": 0.00037537664917112914
+      },
+      {
+        "name": "2020-11-22 00:00:00",
+        "sum_gain": 4.013560473875846,
+        "n": 15954,
+        "events": 79,
+        "point_gain": 0.00025157079565474777,
+        "pct_of_net_gain": 10.149289299591347,
+        "gain_without_group": 0.00035042483131893215
+      },
+      {
+        "name": "2020-11-29 00:00:00",
+        "sum_gain": 0.054183635877853575,
+        "n": 15073,
+        "events": 46,
+        "point_gain": 3.5947479518246917e-06,
+        "pct_of_net_gain": 0.1370168456181244,
+        "gain_without_group": 0.0003861186096034537
+      },
+      {
+        "name": "2020-12-06 00:00:00",
+        "sum_gain": 4.015798099905238,
+        "n": 14323,
+        "events": 65,
+        "point_gain": 0.0002803740906168567,
+        "pct_of_net_gain": 10.15494769543823,
+        "gain_without_group": 0.00034485560649523964
+      },
+      {
+        "name": "2020-12-13 00:00:00",
+        "sum_gain": 7.881631433363464,
+        "n": 15190,
+        "events": 71,
+        "point_gain": 0.0005188697454485493,
+        "pct_of_net_gain": 19.930672053063745,
+        "gain_without_group": 0.00030994131986028615
+      },
+      {
+        "name": "2020-12-20 00:00:00",
+        "sum_gain": 3.0257773562620702,
+        "n": 15936,
+        "events": 45,
+        "point_gain": 0.00018987056703451745,
+        "pct_of_net_gain": 7.651433171306036,
+        "gain_without_group": 0.0003601027403911514
+      }
+    ]
+  }
+}

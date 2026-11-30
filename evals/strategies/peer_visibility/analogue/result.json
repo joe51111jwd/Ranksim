@@ -1,0 +1,177 @@
+{
+  "design_sha256": "298517351378f02d152ee5a12e0f725c9f6a57903ae55275603fbe2396f9b397",
+  "source": "https://raw.githubusercontent.com/LazerLab/Google_Elected_Officials/722cac8ee8cda6b7ed27f0e4156fae60f41b7b1a/data/qry_day_url.parquet",
+  "source_sha256": "8a30219354e24ec20a6f66b13c98e4cde91d117bbb44d57de81e5cd5a0fba976",
+  "files_first_last_days": [
+    "2020-09-01",
+    "2020-12-31"
+  ],
+  "source_queries": 420,
+  "source_hosts": 2074,
+  "source_observed_days": 112,
+  "training": {
+    "rows": 20191,
+    "events": 68,
+    "rate": 0.0033678371551681442,
+    "hosts": 34,
+    "queries": 420,
+    "origins": [
+      "2020-10-15",
+      "2020-10-22"
+    ]
+  },
+  "test": {
+    "rows": 117350,
+    "events": 523,
+    "rate": 0.004456753302087771,
+    "hosts": 55,
+    "queries": 420,
+    "origins": [
+      "2020-11-01",
+      "2020-11-08",
+      "2020-11-15",
+      "2020-11-22",
+      "2020-11-29",
+      "2020-12-06",
+      "2020-12-13",
+      "2020-12-20"
+    ],
+    "baseline_loss": 0.0263831041732319,
+    "expanded_loss": 0.02604611877339985,
+    "loss_gain": 0.0003369853998320434,
+    "loss_gain_query_bootstrap_95": [
+      0.0002484809834669467,
+      0.00042680435814167726
+    ],
+    "baseline_average_precision": 0.05582735350674537,
+    "expanded_average_precision": 0.0592668731024467
+  },
+  "November": {
+    "rows": 71901,
+    "events": 342,
+    "rate": 0.004756540242833896,
+    "hosts": 50,
+    "queries": 420,
+    "origins": [
+      "2020-11-01",
+      "2020-11-08",
+      "2020-11-15",
+      "2020-11-22",
+      "2020-11-29"
+    ],
+    "baseline_loss": 0.02861643446712415,
+    "expanded_loss": 0.02827399097147375,
+    "loss_gain": 0.00034244349565040153,
+    "loss_gain_query_bootstrap_95": [
+      0.00022879714225698588,
+      0.0004527685008343408
+    ],
+    "baseline_average_precision": 0.05604523681772256,
+    "expanded_average_precision": 0.05844813543784258
+  },
+  "December": {
+    "rows": 45449,
+    "events": 181,
+    "rate": 0.003982485863275319,
+    "hosts": 49,
+    "queries": 420,
+    "origins": [
+      "2020-12-06",
+      "2020-12-13",
+      "2020-12-20"
+    ],
+    "baseline_loss": 0.02284994213531804,
+    "expanded_loss": 0.0225215915249739,
+    "loss_gain": 0.00032835061034413893,
+    "loss_gain_query_bootstrap_95": [
+      0.00019699090554432423,
+      0.0004675969751130006
+    ],
+    "baseline_average_precision": 0.05770080407123742,
+    "expanded_average_precision": 0.06297246600388427
+  },
+  "per_origin": [
+    {
+      "rows": 13171,
+      "events": 100,
+      "rate": 0.007592437931819907,
+      "hosts": 37,
+      "queries": 420,
+      "origins": [
+        "2020-11-01"
+      ]
+    },
+    {
+      "rows": 12643,
+      "events": 78,
+      "rate": 0.006169421814442775,
+      "hosts": 36,
+      "queries": 420,
+      "origins": [
+        "2020-11-08"
+      ]
+    },
+    {
+      "rows": 15060,
+      "events": 39,
+      "rate": 0.0025896414342629482,
+      "hosts": 42,
+      "queries": 420,
+      "origins": [
+        "2020-11-15"
+      ]
+    },
+    {
+      "rows": 15954,
+      "events": 79,
+      "rate": 0.0049517362416948724,
+      "hosts": 44,
+      "queries": 420,
+      "origins": [
+        "2020-11-22"
+      ]
+    },
+    {
+      "rows": 15073,
+      "events": 46,
+      "rate": 0.0030518145027532673,
+      "hosts": 42,
+      "queries": 420,
+      "origins": [
+        "2020-11-29"
+      ]
+    },
+    {
+      "rows": 14323,
+      "events": 65,
+      "rate": 0.004538155414368498,
+      "hosts": 40,
+      "queries": 420,
+      "origins": [
+        "2020-12-06"
+      ]
+    },
+    {
+      "rows": 15190,
+      "events": 71,
+      "rate": 0.00467412771560237,
+      "hosts": 42,
+      "queries": 420,
+      "origins": [
+        "2020-12-13"
+      ]
+    },
+    {
+      "rows": 15936,
+      "events": 45,
+      "rate": 0.0028237951807228916,
+      "hosts": 44,
+      "queries": 420,
+      "origins": [
+        "2020-12-20"
+      ]
+    }
+  ],
+  "test_queries_seen_in_train": 1.0,
+  "test_hosts_seen_in_train": 0.7495355773327652
+}

@@ -1,0 +1,36 @@
+{
+  "dates": [
+    "2020-09-01",
+    "2020-12-31"
+  ],
+  "dates_observed": 112,
+  "source_rows": 464956,
+  "excluded_appearances": 0,
+  "total_appearances": 163946228,
+  "eligible_appearances": 163946228,
+  "source_queries": 420,
+  "analysed_queries": 420,
+  "consecutive_query_days": 45243,
+  "query_balanced_means": {
+    "url": 0.9311416468586702,
+    "host": 0.936508455964931,
+    "host_minus_url": 0.005366809106259143
+  },
+  "query_interquartiles": {
+    "url": {
+      "0.25": 0.9127939786538216,
+      "0.75": 0.9560327161296865
+    },
+    "host": {
+      "0.25": 0.9230699143361829,
+      "0.75": 0.9584121853900562
+    },
+    "host_minus_url": {
+      "0.25": 0.001160036207206785,
+      "0.75": 0.006499012870986438
+    }
+  },
+  "component_types": {
+    "general": 163946228
+  }
+}

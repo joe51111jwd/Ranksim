@@ -52,3 +52,9 @@ python concentration.py
 ```
 
 The scripts write predictions and results under the chosen directory, keeping analysis files separate from the source data. `forward.py` first opens the training observations and labels, then the earlier test observations. It saves the fixed candidate forecasts before opening the test outcomes for grading. The original run's deterministic compressed prediction ledger had SHA-256 `06a32f4d7d8c3089411a1b6544c63d788a79682a536e9347fb2a5773fcc86f4c`. The design SHA-256 is `96dacec9ca3c0d7d9acbcea9565eb56228d36725aabceafbe6598fc1824bdf72`. [Frozen forecast runner](forward.py) · [Post-hoc concentration counts](concentration.py)
+
+## How much did the outgoing-rival rule help?
+
+On the prespecified 82 boards with a single locally new replacement, the peer rule alone was correct 20 times and the fifth-place rule alone was correct seven times. Across 42 queries and 15 target locations, the paired gain was 15.9 percentage points. A post-hoc 2,000-draw percentile interval was 0.0 to 31.6 points when resampling whole queries and 6.9 to 28.3 points when resampling whole target locations. These intervals assess different sources of dependence for one evening's results. The rule needs no past observation of the new site to nominate a vulnerable rival. [Diagnostic](exit_uncertainty.json)
+
+After running the steps above, `python exit_uncertainty.py` reads the saved pre-outcome forecasts, verifies their checksum and reports both intervals.

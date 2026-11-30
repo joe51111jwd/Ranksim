@@ -1,0 +1,451 @@
+{
+  "sensitivity_100_repartitions": {
+    "unanimous_accuracy": {
+      "min": 0.7708333333333334,
+      "p10": 0.9040697674418605,
+      "median": 0.9678571428571429,
+      "p90": 0.98828125,
+      "max": 1.0
+    },
+    "unanimous_coverage": {
+      "min": 0.24166666666666667,
+      "p10": 0.25833333333333336,
+      "median": 0.2833333333333333,
+      "p90": 0.35,
+      "max": 0.5
+    },
+    "all_mode_accuracy": {
+      "min": 0.5958333333333333,
+      "p10": 0.6458333333333334,
+      "median": 0.6833333333333333,
+      "p90": 0.7145833333333333,
+      "max": 0.7291666666666666
+    },
+    "splits_with_unanimous_accuracy_at_least_0.9": 93
+  },
+  "source_doi": "10.7910/DVN/IJKIN3",
+  "primary_unique_order": {
+    "query_browser_agents": 198,
+    "raw_top10s_with_repeated_url": 66,
+    "metrics": {
+      "all": {
+        "targets": 120,
+        "pair_agreement_estimate": 0.6245138888888888,
+        "sqrt_mean_pair_agreement_estimate": 0.7902619115767182,
+        "empirical_modal_ceiling_on_this_archive": 0.7189930555555553,
+        "outside_rate": 0.06569444444444446,
+        "replicate_matches_anchor_rank": 0.6966666666666667,
+        "train_mode_test_hits": 646,
+        "train_mode_test_opportunities": 960,
+        "train_mode_test_accuracy": 0.6729166666666667
+      },
+      "anchor1": {
+        "targets": 12,
+        "pair_agreement_estimate": 0.8452380952380952,
+        "sqrt_mean_pair_agreement_estimate": 0.9193683131575153,
+        "empirical_modal_ceiling_on_this_archive": 0.8874999999999998,
+        "outside_rate": 0.04791666666666666,
+        "replicate_matches_anchor_rank": 0.8874999999999998,
+        "train_mode_test_hits": 84,
+        "train_mode_test_opportunities": 96,
+        "train_mode_test_accuracy": 0.875
+      },
+      "coronavirus chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.720952380952381,
+        "sqrt_mean_pair_agreement_estimate": 0.8490891478239379,
+        "empirical_modal_ceiling_on_this_archive": 0.8266666666666668,
+        "outside_rate": 0.02,
+        "replicate_matches_anchor_rank": 0.8266666666666668,
+        "train_mode_test_hits": 61,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.7625
+      },
+      "anchor2-3": {
+        "targets": 24,
+        "pair_agreement_estimate": 0.6852678571428572,
+        "sqrt_mean_pair_agreement_estimate": 0.8278090704642328,
+        "empirical_modal_ceiling_on_this_archive": 0.7616319444444444,
+        "outside_rate": 0.08333333333333333,
+        "replicate_matches_anchor_rank": 0.7258680555555556,
+        "train_mode_test_hits": 144,
+        "train_mode_test_opportunities": 192,
+        "train_mode_test_accuracy": 0.75
+      },
+      "anchor4-10": {
+        "targets": 84,
+        "pair_agreement_estimate": 0.57562358276644,
+        "sqrt_mean_pair_agreement_estimate": 0.75869861128543,
+        "empirical_modal_ceiling_on_this_archive": 0.6827380952380951,
+        "outside_rate": 0.06319444444444444,
+        "replicate_matches_anchor_rank": 0.6610615079365081,
+        "train_mode_test_hits": 418,
+        "train_mode_test_opportunities": 672,
+        "train_mode_test_accuracy": 0.6220238095238095
+      },
+      "coronavirus fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.725,
+        "sqrt_mean_pair_agreement_estimate": 0.85146931829632,
+        "empirical_modal_ceiling_on_this_archive": 0.8125,
+        "outside_rate": 0.0125,
+        "replicate_matches_anchor_rank": 0.80625,
+        "train_mode_test_hits": 61,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.7625
+      },
+      "us elections chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.5666666666666668,
+        "sqrt_mean_pair_agreement_estimate": 0.7527726527090811,
+        "empirical_modal_ceiling_on_this_archive": 0.6866666666666666,
+        "outside_rate": 0.02,
+        "replicate_matches_anchor_rank": 0.6733333333333333,
+        "train_mode_test_hits": 48,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.6
+      },
+      "us elections fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.4491666666666666,
+        "sqrt_mean_pair_agreement_estimate": 0.6701989754294366,
+        "empirical_modal_ceiling_on_this_archive": 0.58125,
+        "outside_rate": 0.05,
+        "replicate_matches_anchor_rank": 0.575,
+        "train_mode_test_hits": 42,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.525
+      },
+      "выборы сша chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.7323809523809525,
+        "sqrt_mean_pair_agreement_estimate": 0.8557925872435169,
+        "empirical_modal_ceiling_on_this_archive": 0.82,
+        "outside_rate": 0.03333333333333334,
+        "replicate_matches_anchor_rank": 0.8066666666666666,
+        "train_mode_test_hits": 61,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.7625
+      },
+      "выборы сша fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.8933333333333333,
+        "sqrt_mean_pair_agreement_estimate": 0.9451631252505217,
+        "empirical_modal_ceiling_on_this_archive": 0.9,
+        "outside_rate": 0.0,
+        "replicate_matches_anchor_rank": 0.9,
+        "train_mode_test_hits": 72,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.9
+      },
+      "коронавирус chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.3971428571428572,
+        "sqrt_mean_pair_agreement_estimate": 0.6301927142889365,
+        "empirical_modal_ceiling_on_this_archive": 0.5533333333333332,
+        "outside_rate": 0.09333333333333334,
+        "replicate_matches_anchor_rank": 0.5533333333333332,
+        "train_mode_test_hits": 41,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.5125
+      },
+      "коронавирус fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.43916666666666665,
+        "sqrt_mean_pair_agreement_estimate": 0.6626965117357014,
+        "empirical_modal_ceiling_on_this_archive": 0.55625,
+        "outside_rate": 0.11875,
+        "replicate_matches_anchor_rank": 0.51875,
+        "train_mode_test_hits": 38,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.475
+      },
+      "冠状病毒 chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.4685714285714285,
+        "sqrt_mean_pair_agreement_estimate": 0.6845227743263393,
+        "empirical_modal_ceiling_on_this_archive": 0.58,
+        "outside_rate": 0.21999999999999997,
+        "replicate_matches_anchor_rank": 0.42000000000000004,
+        "train_mode_test_hits": 44,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.55
+      },
+      "冠状病毒 fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.45000000000000007,
+        "sqrt_mean_pair_agreement_estimate": 0.6708203932499369,
+        "empirical_modal_ceiling_on_this_archive": 0.5625,
+        "outside_rate": 0.15625,
+        "replicate_matches_anchor_rank": 0.5625,
+        "train_mode_test_hits": 44,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.55
+      },
+      "美国大选 chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.8342857142857142,
+        "sqrt_mean_pair_agreement_estimate": 0.9133924207511874,
+        "empirical_modal_ceiling_on_this_archive": 0.8800000000000001,
+        "outside_rate": 0.026666666666666665,
+        "replicate_matches_anchor_rank": 0.8800000000000001,
+        "train_mode_test_hits": 68,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.85
+      },
+      "美国大选 fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.8175000000000001,
+        "sqrt_mean_pair_agreement_estimate": 0.9041570660012563,
+        "empirical_modal_ceiling_on_this_archive": 0.86875,
+        "outside_rate": 0.0375,
+        "replicate_matches_anchor_rank": 0.8375,
+        "train_mode_test_hits": 66,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.825
+      }
+    },
+    "frozen_stability_gate": {
+      "0": {
+        "targets_called": 118,
+        "coverage": 0.9833333333333333,
+        "exact_hits": 634,
+        "calls": 944,
+        "total": 960
+      },
+      "0.75": {
+        "targets_called": 61,
+        "coverage": 0.5083333333333333,
+        "exact_hits": 416,
+        "calls": 488,
+        "total": 960
+      },
+      "0.9": {
+        "targets_called": 40,
+        "coverage": 0.3333333333333333,
+        "exact_hits": 298,
+        "calls": 320,
+        "total": 960
+      },
+      "1": {
+        "targets_called": 40,
+        "coverage": 0.3333333333333333,
+        "exact_hits": 298,
+        "calls": 320,
+        "total": 960
+      }
+    }
+  },
+  "raw_first_occurrence_sensitivity": {
+    "query_browser_agents": 198,
+    "raw_top10s_with_repeated_url": 66,
+    "metrics": {
+      "all": {
+        "targets": 116,
+        "pair_agreement_estimate": 0.6223932676518884,
+        "sqrt_mean_pair_agreement_estimate": 0.788919050126113,
+        "empirical_modal_ceiling_on_this_archive": 0.7159841954022984,
+        "outside_rate": 0.06742097701149427,
+        "replicate_matches_anchor_rank": 0.6928879310344827,
+        "train_mode_test_hits": 621,
+        "train_mode_test_opportunities": 928,
+        "train_mode_test_accuracy": 0.6691810344827587
+      },
+      "anchor1": {
+        "targets": 12,
+        "pair_agreement_estimate": 0.8452380952380952,
+        "sqrt_mean_pair_agreement_estimate": 0.9193683131575153,
+        "empirical_modal_ceiling_on_this_archive": 0.8874999999999998,
+        "outside_rate": 0.04791666666666666,
+        "replicate_matches_anchor_rank": 0.8874999999999998,
+        "train_mode_test_hits": 84,
+        "train_mode_test_opportunities": 96,
+        "train_mode_test_accuracy": 0.875
+      },
+      "coronavirus chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.720952380952381,
+        "sqrt_mean_pair_agreement_estimate": 0.8490891478239379,
+        "empirical_modal_ceiling_on_this_archive": 0.8266666666666668,
+        "outside_rate": 0.02,
+        "replicate_matches_anchor_rank": 0.8266666666666668,
+        "train_mode_test_hits": 61,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.7625
+      },
+      "anchor2-3": {
+        "targets": 24,
+        "pair_agreement_estimate": 0.6852678571428572,
+        "sqrt_mean_pair_agreement_estimate": 0.8278090704642328,
+        "empirical_modal_ceiling_on_this_archive": 0.7616319444444444,
+        "outside_rate": 0.08333333333333333,
+        "replicate_matches_anchor_rank": 0.7258680555555556,
+        "train_mode_test_hits": 144,
+        "train_mode_test_opportunities": 192,
+        "train_mode_test_accuracy": 0.75
+      },
+      "anchor4-10": {
+        "targets": 80,
+        "pair_agreement_estimate": 0.5701041666666665,
+        "sqrt_mean_pair_agreement_estimate": 0.7550524264358512,
+        "empirical_modal_ceiling_on_this_archive": 0.6765625000000001,
+        "outside_rate": 0.06557291666666668,
+        "replicate_matches_anchor_rank": 0.6538020833333337,
+        "train_mode_test_hits": 393,
+        "train_mode_test_opportunities": 640,
+        "train_mode_test_accuracy": 0.6140625
+      },
+      "coronavirus fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.725,
+        "sqrt_mean_pair_agreement_estimate": 0.85146931829632,
+        "empirical_modal_ceiling_on_this_archive": 0.8125,
+        "outside_rate": 0.0125,
+        "replicate_matches_anchor_rank": 0.80625,
+        "train_mode_test_hits": 61,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.7625
+      },
+      "us elections chrome": {
+        "targets": 9,
+        "pair_agreement_estimate": 0.5566137566137567,
+        "sqrt_mean_pair_agreement_estimate": 0.7460655176415518,
+        "empirical_modal_ceiling_on_this_archive": 0.674074074074074,
+        "outside_rate": 0.022222222222222223,
+        "replicate_matches_anchor_rank": 0.6592592592592593,
+        "train_mode_test_hits": 42,
+        "train_mode_test_opportunities": 72,
+        "train_mode_test_accuracy": 0.5833333333333334
+      },
+      "us elections fire": {
+        "targets": 9,
+        "pair_agreement_estimate": 0.44814814814814813,
+        "sqrt_mean_pair_agreement_estimate": 0.669438681395203,
+        "empirical_modal_ceiling_on_this_archive": 0.5763888888888888,
+        "outside_rate": 0.04861111111111111,
+        "replicate_matches_anchor_rank": 0.5694444444444444,
+        "train_mode_test_hits": 37,
+        "train_mode_test_opportunities": 72,
+        "train_mode_test_accuracy": 0.5138888888888888
+      },
+      "выборы сша chrome": {
+        "targets": 9,
+        "pair_agreement_estimate": 0.7439153439153441,
+        "sqrt_mean_pair_agreement_estimate": 0.8625052718188707,
+        "empirical_modal_ceiling_on_this_archive": 0.8222222222222222,
+        "outside_rate": 0.03703703703703704,
+        "replicate_matches_anchor_rank": 0.8074074074074074,
+        "train_mode_test_hits": 55,
+        "train_mode_test_opportunities": 72,
+        "train_mode_test_accuracy": 0.7638888888888888
+      },
+      "выборы сша fire": {
+        "targets": 9,
+        "pair_agreement_estimate": 0.8814814814814815,
+        "sqrt_mean_pair_agreement_estimate": 0.938872452190116,
+        "empirical_modal_ceiling_on_this_archive": 0.8888888888888888,
+        "outside_rate": 0.0,
+        "replicate_matches_anchor_rank": 0.8888888888888888,
+        "train_mode_test_hits": 64,
+        "train_mode_test_opportunities": 72,
+        "train_mode_test_accuracy": 0.8888888888888888
+      },
+      "коронавирус chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.3971428571428572,
+        "sqrt_mean_pair_agreement_estimate": 0.6301927142889365,
+        "empirical_modal_ceiling_on_this_archive": 0.5533333333333332,
+        "outside_rate": 0.09333333333333334,
+        "replicate_matches_anchor_rank": 0.5533333333333332,
+        "train_mode_test_hits": 41,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.5125
+      },
+      "коронавирус fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.43916666666666665,
+        "sqrt_mean_pair_agreement_estimate": 0.6626965117357014,
+        "empirical_modal_ceiling_on_this_archive": 0.55625,
+        "outside_rate": 0.11875,
+        "replicate_matches_anchor_rank": 0.51875,
+        "train_mode_test_hits": 38,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.475
+      },
+      "冠状病毒 chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.4685714285714285,
+        "sqrt_mean_pair_agreement_estimate": 0.6845227743263393,
+        "empirical_modal_ceiling_on_this_archive": 0.58,
+        "outside_rate": 0.21999999999999997,
+        "replicate_matches_anchor_rank": 0.42000000000000004,
+        "train_mode_test_hits": 44,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.55
+      },
+      "冠状病毒 fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.45000000000000007,
+        "sqrt_mean_pair_agreement_estimate": 0.6708203932499369,
+        "empirical_modal_ceiling_on_this_archive": 0.5625,
+        "outside_rate": 0.15625,
+        "replicate_matches_anchor_rank": 0.5625,
+        "train_mode_test_hits": 44,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.55
+      },
+      "美国大选 chrome": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.8342857142857142,
+        "sqrt_mean_pair_agreement_estimate": 0.9133924207511874,
+        "empirical_modal_ceiling_on_this_archive": 0.8800000000000001,
+        "outside_rate": 0.026666666666666665,
+        "replicate_matches_anchor_rank": 0.8800000000000001,
+        "train_mode_test_hits": 68,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.85
+      },
+      "美国大选 fire": {
+        "targets": 10,
+        "pair_agreement_estimate": 0.8175000000000001,
+        "sqrt_mean_pair_agreement_estimate": 0.9041570660012563,
+        "empirical_modal_ceiling_on_this_archive": 0.86875,
+        "outside_rate": 0.0375,
+        "replicate_matches_anchor_rank": 0.8375,
+        "train_mode_test_hits": 66,
+        "train_mode_test_opportunities": 80,
+        "train_mode_test_accuracy": 0.825
+      }
+    },
+    "frozen_stability_gate": {
+      "0": {
+        "targets_called": 114,
+        "coverage": 0.9827586206896551,
+        "exact_hits": 609,
+        "calls": 912,
+        "total": 928
+      },
+      "0.75": {
+        "targets_called": 58,
+        "coverage": 0.5,
+        "exact_hits": 396,
+        "calls": 464,
+        "total": 928
+      },
+      "0.9": {
+        "targets_called": 39,
+        "coverage": 0.33620689655172414,
+        "exact_hits": 290,
+        "calls": 312,
+        "total": 928
+      },
+      "1": {
+        "targets_called": 39,
+        "coverage": 0.33620689655172414,
+        "exact_hits": 290,
+        "calls": 312,
+        "total": 928
+      }
+    }
+  }
+}

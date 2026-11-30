@@ -1,0 +1,153 @@
+{
+  "v3_all_selected": {
+    "d7": {
+      "rows": 16,
+      "counts_returned": {
+        "10": 12,
+        "9": 4
+      },
+      "depth_returned": {
+        "10": 12,
+        "9": 4
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 0,
+      "same_number_when_observed": 0,
+      "site_present": 4,
+      "candidate_slot_up_to_10": 16,
+      "of_those_exact_url_observed": 0,
+      "observed_rows": []
+    },
+    "d14": {
+      "rows": 16,
+      "counts_returned": {
+        "10": 16
+      },
+      "depth_returned": {
+        "10": 16
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 3,
+      "same_number_when_observed": 1,
+      "site_present": 15,
+      "candidate_slot_up_to_10": 16,
+      "of_those_exact_url_observed": 3,
+      "observed_rows": [
+        [
+          "best all-in-one dirtworks software",
+          "/blog/best-excavation-software-20-50-employees",
+          1,
+          13,
+          1
+        ],
+        [
+          "hcss heavyjob alternative",
+          "/compare/hcss-heavyjob-alternative",
+          1,
+          12,
+          5
+        ],
+        [
+          "dirt work contractor software",
+          "/blog/best-software-small-dirt-work-contractors",
+          3,
+          14,
+          8
+        ]
+      ]
+    }
+  },
+  "v3_new_selected": {
+    "d7": {
+      "rows": 2,
+      "counts_returned": {
+        "10": 2
+      },
+      "depth_returned": {
+        "10": 2
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 0,
+      "same_number_when_observed": 0,
+      "site_present": 1,
+      "candidate_slot_up_to_10": 2,
+      "of_those_exact_url_observed": 0,
+      "observed_rows": []
+    },
+    "d14": {
+      "rows": 2,
+      "counts_returned": {
+        "10": 2
+      },
+      "depth_returned": {
+        "10": 2
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 0,
+      "same_number_when_observed": 0,
+      "site_present": 2,
+      "candidate_slot_up_to_10": 2,
+      "of_those_exact_url_observed": 0,
+      "observed_rows": []
+    }
+  },
+  "v1_new_full": {
+    "d7": {
+      "rows": 32,
+      "counts_returned": {
+        "10": 24,
+        "9": 8
+      },
+      "depth_returned": {
+        "10": 24,
+        "9": 8
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 1,
+      "same_number_when_observed": 0,
+      "site_present": 8,
+      "candidate_slot_up_to_10": 26,
+      "of_those_exact_url_observed": 1,
+      "observed_rows": [
+        [
+          "best all-in-one dirtworks software",
+          "/all-in-one-dirt-work-software",
+          6,
+          13,
+          4
+        ]
+      ]
+    },
+    "d14": {
+      "rows": 32,
+      "counts_returned": {
+        "10": 32
+      },
+      "depth_returned": {
+        "10": 32
+      },
+      "not_measured": 0,
+      "observed_exact_urls": 2,
+      "same_number_when_observed": 0,
+      "site_present": 30,
+      "candidate_slot_up_to_10": 26,
+      "of_those_exact_url_observed": 2,
+      "observed_rows": [
+        [
+          "heavy civil field management software",
+          "/all-in-one-heavy-civil-software",
+          8,
+          15,
+          10
+        ],
+        [
+          "best all in one heavy civil software",
+          "/all-in-one-heavy-civil-software",
+          10,
+          14,
+          7
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "predeclared_design_sha256": "15976ef158456ad8c17fcd0bad848b8d1be211c8abd3e4df08f758d1082aff11",
+  "input_hashes": {
+    "queries.csv": [
+      "sha256",
+      "653ef0387f8467abed0db9bf3acdbfde5dc6c83ff0448a993608d8cc05c0029d"
+    ],
+    "links.zip": [
+      "sha256",
+      "8f3f045c4c5d54cbf6864e3df068a1b84b010260721e16b7685a71897839d201"
+    ],
+    "orcas.tsv.gz": [
+      "md5",
+      "4b9350bf997c5c0eaa562be81c796981"
+    ]
+  },
+  "orcas_total": 5000,
+  "reserved_queries": 2464,
+  "reserved_nav_queries": 372,
+  "reserved_nav_with_clicks": 371,
+  "primary_before_label": 50,
+  "missing_primary_lists": 0,
+  "primary": {
+    "hits": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson_95": [
+      0.8116175308165717,
+      0.968450485911407
+    ],
+    "distinct_targets": 49,
+    "present_somewhere": 47,
+    "absence_or_below_capture": 3,
+    "slot_two_hits": 0,
+    "expected_uniform_random_hits": 6.6003968253968255,
+    "site_bootstrap_95": [
+      0.8367346938775511,
+      0.9803921568627451
+    ],
+    "rank_histogram": {
+      "9": 1,
+      "1": 46,
+      "None": 3
+    }
+  },
+  "primary_literal": {
+    "hits": 39,
+    "n": 40,
+    "rate": 0.975,
+    "wilson_95": [
+      0.8711863103652591,
+      0.9955731684973186
+    ],
+    "distinct_targets": 39,
+    "present_somewhere": 39,
+    "absence_or_below_capture": 1,
+    "slot_two_hits": 0,
+    "expected_uniform_random_hits": 5.078571428571428,
+    "site_bootstrap_95": [
+      0.9230769230769231,
+      1.0
+    ],
+    "rank_histogram": {
+      "1": 39,
+      "None": 1
+    }
+  },
+  "primary_nonliteral": {
+    "hits": 7,
+    "n": 10,
+    "rate": 0.7,
+    "wilson_95": [
+      0.39677814746114537,
+      0.8922087325936989
+    ],
+    "distinct_targets": 10,
+    "present_somewhere": 8,
+    "absence_or_below_capture": 2,
+    "slot_two_hits": 0,
+    "expected_uniform_random_hits": 1.5218253968253967,
+    "site_bootstrap_95": [
+      0.4,
+      1.0
+    ],
+    "rank_histogram": {
+      "9": 1,
+      "1": 7,
+      "None": 2
+    }
+  },
+  "primary_complete_ten": {
+    "hits": 16,
+    "n": 17,
+    "rate": 0.9411764705882353,
+    "wilson_95": [
+      0.7301796936242461,
+      0.9895395990150025
+    ],
+    "distinct_targets": 17,
+    "present_somewhere": 16,
+    "absence_or_below_capture": 1,
+    "slot_two_hits": 0,
+    "expected_uniform_random_hits": 1.6,
+    "site_bootstrap_95": [
+      0.8235294117647058,
+      1.0
+    ],
+    "rank_histogram": {
+      "1": 16,
+      "None": 1
+    }
+  },
+  "literal_without_history_requirement": {
+    "hits": 51,
+    "n": 81,
+    "rate": 0.6296296296296297,
+    "wilson_95": [
+      0.5208373389089231,
+      0.7266831574604506
+    ],
+    "distinct_targets": 78,
+    "present_somewhere": 53,
+    "absence_or_below_capture": 28,
+    "slot_two_hits": 1,
+    "expected_uniform_random_hits": 6.830952380952381,
+    "site_bootstrap_95": [
+      0.5180722891566265,
+      0.7435897435897436
+    ],
+    "rank_histogram": {
+      "None": 28,
+      "1": 51,
+      "5": 1,
+      "2": 1
+    }
+  },
+  "literal_host_top1": {
+    "hits": 43,
+    "n": 81,
+    "rate": 0.5308641975308642,
+    "wilson_95": [
+      0.42326718507834094,
+      0.6356662664381767
+    ]
+  },
+  "explicit_path_top1": {
+    "hits": 1,
+    "n": 15,
+    "rate": 0.06666666666666667,
+    "wilson_95": [
+      0.011866895493268553,
+      0.2981652987378003
+    ]
+  },
+  "plurality_called_all_nav": {
+    "hits": 196,
+    "n": 290,
+    "rate": 0.6758620689655173,
+    "wilson_95": [
+      0.6199973893264751,
+      0.7271285758432041
+    ],
+    "distinct_targets": 261,
+    "present_somewhere": 235,
+    "absence_or_below_capture": 55,
+    "slot_two_hits": 21,
+    "expected_uniform_random_hits": 36.38968253968254,
+    "site_bootstrap_95": [
+      0.6197183098591549,
+      0.7294520547945206
+    ],
+    "rank_histogram": {
+      "1": 196,
+      "2": 21,
+      "None": 55,
+      "3": 9,
+      "4": 3,
+      "7": 2,
+      "9": 1,
+      "5": 2,
+      "6": 1
+    }
+  },
+  "plurality_complement": {
+    "hits": 157,
+    "n": 249,
+    "rate": 0.6305220883534136,
+    "wilson_95": [
+      0.5690126675258083,
+      0.6880654252172635
+    ],
+    "distinct_targets": 226,
+    "present_somewhere": 196,
+    "absence_or_below_capture": 53,
+    "slot_two_hits": 21,
+    "expected_uniform_random_hits": 30.852777777777778,
+    "site_bootstrap_95": [
+      0.5691039902030819,
+      0.691358024691358
+    ],
+    "rank_histogram": {
+      "1": 157,
+      "2": 21,
+      "None": 53,
+      "3": 9,
+      "4": 3,
+      "7": 2,
+      "9": 1,
+      "5": 2,
+      "6": 1
+    }
+  },
+  "plurality_primary": {
+    "hits": 39,
+    "n": 41,
+    "rate": 0.9512195121951219,
+    "wilson_95": [
+      0.8386102112962914,
+      0.9865190546348308
+    ],
+    "distinct_targets": 40,
+    "present_somewhere": 39,
+    "absence_or_below_capture": 2,
+    "slot_two_hits": 0,
+    "expected_uniform_random_hits": 5.536904761904762,
+    "site_bootstrap_95": [
+      0.875,
+      1.0
+    ],
+    "rank_histogram": {
+      "1": 39,
+      "None": 2
+    }
+  },
+  "plurality_primary_same_nomination": 41,
+  "all_rivals": {
+    "wins": 178,
+    "pairs": 204,
+    "rate": 0.8725490196078431,
+    "site_bootstrap_95": [
+      0.7438303762151793,
+      0.9738219895287958
+    ]
+  },
+  "fixed_rivals": {
+    "wins": 31,
+    "pairs": 32,
+    "rate": 0.96875,
+    "site_bootstrap_95": [
+      0.8888888888888888,
+      1.0
+    ]
+  },
+  "per_fixed_rival": {
+    "facebook.com": {
+      "wins": 13,
+      "n": 14
+    },
+    "instagram.com": {
+      "wins": 0,
+      "n": 0
+    },
+    "linkedin.com": {
+      "wins": 4,
+      "n": 4
+    },
+    "wikipedia.org": {
+      "wins": 7,
+      "n": 7
+    },
+    "youtube.com": {
+      "wins": 7,
+      "n": 7
+    }
+  },
+  "all_wins_conditional_on_having_rivals": {
+    "hits": 41,
+    "n": 45,
+    "rate": 0.9111111111111111,
+    "wilson_95": [
+      0.7926642466571064,
+      0.9648888832736299
+    ]
+  },
+  "examples": [
+    {
+      "query": "www.visaexpress.net",
+      "target": "visaexpress.net",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.visaexpress.net/",
+        "https://visaexpress.com/united-states-passport/",
+        "https://orders.visaexpress.com/login",
+        "https://visaexpress.com/visa-for-china-from-us/",
+        "https://visaexpress.us.com/",
+        "https://www.visaforchina.cn/VIE3_EN/",
+        "https://visaexpress.com/united-states-passport/passport-renew/",
+        "https://www.mapquest.com/us/new-york/visa-express-433366939",
+        "https://www.tripadvisor.com/ShowTopic-g294211-i642-k2103830-Do_not_use_visaexpress_net-China.html",
+        "https://www.passportvisasexpress.com/"
+      ]
+    },
+    {
+      "query": "cintas.com",
+      "target": "cintas.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.cintas.com/",
+        "https://shop.mycintas.com/site/login",
+        "https://www.linkedin.com/company/cintas",
+        "https://www.facebook.com/Cintas/",
+        "https://www.youtube.com/user/cintas",
+        "https://en.wikipedia.org/wiki/Cintas",
+        "https://digital.alight.com/cintas"
+      ]
+    },
+    {
+      "query": "www.myaccount.centerpointenergy.com",
+      "target": "centerpointenergy.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://myaccount.centerpointenergy.com/",
+        "https://www.facebook.com/groups/actionagainstcenterpoint/posts/1100552958657404/",
+        "https://vectren.com/logon.do?pathMode=true&redirect=true&path=%2Fresponsive%2Fredirect.jsp?redirectUrl=%252Fweb%252Ferror404_i.jsp",
+        "https://www.bluettipower.com/blogs/articles/centerpoint-login-pay-online?srsltid=AfmBOooiJ9Z0zgbePJ7lVCfIbgyM_qbDCzW1dAIF_vVvAnXDPk-l1G19",
+        "https://x.com/CenterPoint/status/1886807007841173832",
+        "https://radiomankato.com/centerpoint-energy-encourages-customers-to-take-advantage-of-powerful-new-tool-available-to-help-manage-their-accounts/",
+        "https://www.daytondailynews.com/local/centerpoint-energy-starting-new-billing-system-in-july/65VDUM7XW5CZ5GIVEQYYG6KCOM/",
+        "https://www.facebook.com/groups/actionagainstcenterpoint/posts/1166991892013510/",
+        "https://www.youtube.com/playlist?list=PLLuTJ9kWG0HTKWMXNpK8Zf2MBKtGnRRuM",
+        "https://www.chamberscad.org/Forms/GetDocument?fileName=MiscellaneousFiles%5C1726150034_AUG+Utilities+2024.pdf"
+      ]
+    },
+    {
+      "query": "aquaamerica.com",
+      "target": "aquaamerica.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.aquaamerica.com/",
+        "https://www.aquawater.com/ways-pay-your-bill",
+        "https://www.aquaeportal.com/",
+        "https://www.aquawater.com/contact-us",
+        "https://www.aquawater.com/about-aqua/states-we-serve/aqua-new-jersey",
+        "https://www.aquawater.com/customers/aqua-eportal",
+        "https://www.aquawater.com/customers/new-customers",
+        "https://internet.speedpay.com/aqua/",
+        "https://www.aquawater.com/customers",
+        "https://ws.aquaamerica.com/"
+      ]
+    },
+    {
+      "query": "www.amwater.com/myh2o",
+      "target": "amwater.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://login.amwater.com/",
+        "https://amwater.com/paaw/customer-service-billing/billing-payment-info/",
+        "https://amwater.com/njaw/customer-service-billing/billing-payment-info/",
+        "https://amwater.com/moaw/customer-service-billing/billing-payment-info/",
+        "https://amwater.com/njaw/",
+        "https://amwater.com/press-room/press-releases/corporate/making-it-easier-one-million-customers-and-counting-american-waters-my-h2o",
+        "https://www.elizabethnj.org/751/Liberty-Water-Company"
+      ]
+    },
+    {
+      "query": "apple.com",
+      "target": "apple.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.apple.com/",
+        "https://www.icloud.com/",
+        "https://www.youtube.com/watch?v=u1dDFD5PPVQ",
+        "https://www.bestbuy.com/site/all-electronics-on-sale/all-apple-on-sale/pcmcat1688758488330.c?id=pcmcat1688758488330",
+        "https://www.youtube.com/watch?v=s5mr89YuiXk"
+      ]
+    },
+    {
+      "query": "siriusxm.com/mytrialfeatures",
+      "target": "siriusxm.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.siriusxm.com/free-trial",
+        "https://www.siriusxm.com/trial-eligibility",
+        "https://www.siriusxm.com/trial-benefits",
+        "https://www.siriusxm.com/help/activate-trial-in-vehicle",
+        "https://siriusxmcommunications.com/partner/default.aspx",
+        "https://www.siriusxm.com/trial-offer/gm",
+        "https://care.siriusxm.com/m/login_view.action",
+        "https://care.siriusxm.com/newradioinformation_initialView.action",
+        "https://www.siriusxm.com/",
+        "https://www.siriusxm.com/trial-offer/honda"
+      ]
+    },
+    {
+      "query": "www.uscis.gov/i-765",
+      "target": "uscis.gov",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.uscis.gov/i-765",
+        "https://www.uscis.gov/sites/default/files/document/forms/i-765.pdf",
+        "https://www.uscis.gov/sites/default/files/document/forms/i-765instr.pdf",
+        "https://www.uscis.gov/file-online/forms-available-to-file-online",
+        "https://egov.uscis.gov/",
+        "https://www.uscis.gov/sites/default/files/document/forms/i-765-aead.pdf",
+        "https://egov.uscis.gov/processing-times/",
+        "https://www.uscis.gov/"
+      ]
+    },
+    {
+      "query": "deltadentalins.com/dentists",
+      "target": "deltadentalins.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www1.deltadentalins.com/dentists.html",
+        "https://www1.deltadentalins.com/individuals-and-families/find-a-dentist.html",
+        "https://www1.deltadentalins.com/members/find-a-dentist.html",
+        "https://www.deltadental.com/us/en/dentist.html",
+        "https://www1.deltadentalins.com/federal/fedvip/find-a-dentist.html",
+        "https://www1.deltadentalins.com/dentists/resources/provider-tools.html",
+        "https://www1.deltadentalins.com/dentists/provider-tools.html",
+        "https://www.deltadentalnj.com/fad/search",
+        "https://www.deltadental.com/us/en/member/find-a-dentist.html",
+        "https://www1.deltadentalins.com/dentists/resources.html"
+      ]
+    },
+    {
+      "query": "wellsfargojobs.com",
+      "target": "wellsfargojobs.com",
+      "observed_target_rank": 1,
+      "observed_organic_links": [
+        "https://www.wellsfargojobs.com/en/",
+        "https://www.wellsfargo.com/about/careers/",
+        "https://www.wellsfargojobs.com/fr/jobs/",
+        "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs",
+        "https://talent.wellsfargojobs.com/flows/JTTC_APAC?_gl=1*18mexm7*_ga*MTkyNjA5NjE1OC4xNzI4MTkxNzM3*_ga_GKTG770TLS*MTcyODE5MTczNy4xLjEuMTcyODE5MTc2Ny4zMC4wLjA."
+      ]
+    }
+  ]
+}

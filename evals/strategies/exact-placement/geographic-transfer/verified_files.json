@@ -1,0 +1,68 @@
+[
+  {
+    "id": 6897267,
+    "file": "07-10-22-PM-organic-links.csv",
+    "size": 139387248,
+    "checksum": {
+      "type": "MD5",
+      "value": "81f6453c27f06e051682c06c506dcdf3"
+    },
+    "sha256_original_csv": "1defa01a42498a700e9415828dfc9b1b2485fb79dcdb0dac40e929b6a1b04c53",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897267?format=original"
+  },
+  {
+    "id": 6897252,
+    "file": "07-11-22-PM-organic-links.csv",
+    "size": 101288897,
+    "checksum": {
+      "type": "MD5",
+      "value": "f9d6eb72f2971b9dd26eba50b9f98019"
+    },
+    "sha256_original_csv": "290993745072f779bfbe4b5f3dd2b0d54865d53d5777d90b92b2109a2fdaa49b",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897252?format=original"
+  },
+  {
+    "id": 6897248,
+    "file": "07-12-22-PM-organic-links.csv",
+    "size": 139449895,
+    "checksum": {
+      "type": "MD5",
+      "value": "8c173fe5c79e7340558470103b790de3"
+    },
+    "sha256_original_csv": "51cc793bfb59925840b5d7edda199dc7e44e7b534b33dc867ab987c2da33c0d7",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897248?format=original"
+  },
+  {
+    "id": 6897259,
+    "file": "07-15-22-PM-organic-links.csv",
+    "size": 86985262,
+    "checksum": {
+      "type": "MD5",
+      "value": "a05197a1ef28c955cc2db2c8c60eee0f"
+    },
+    "sha256_original_csv": "93ff51a2525e4f4fd93c708dea313be8aec9318fbe9734c94ca753b2343d9725",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897259?format=original"
+  },
+  {
+    "id": 6897256,
+    "file": "07-16-22-PM-organic-links.csv",
+    "size": 87020450,
+    "checksum": {
+      "type": "MD5",
+      "value": "84a81e74a123905b4ed87f2c7b2a8107"
+    },
+    "sha256_original_csv": "f26c4706c75fc294cc25dc518039bb24ef5b6d8b3fbfc17691da6f3c49601545",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897256?format=original"
+  },
+  {
+    "id": 6897264,
+    "file": "07-17-22-PM-organic-links.csv",
+    "size": 87027455,
+    "checksum": {
+      "type": "MD5",
+      "value": "c0d7c3c9c296aab8ba23f557c14919c1"
+    },
+    "sha256_original_csv": "9af530dfb6b2248af1aaee56d516faf93843bfea561f1aac9f8d05e594d19615",
+    "download": "https://dataverse.harvard.edu/api/access/datafile/6897264?format=original"
+  }
+]

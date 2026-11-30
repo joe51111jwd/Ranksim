@@ -1,0 +1,809 @@
+{
+  "day": "2026-11-19",
+  "release_domain_count": 1,
+  "urls": 4,
+  "planned_query_urls": 16,
+  "pulls": {
+    "pull-a": {
+      "measured": 4,
+      "exact": 0,
+      "always_out_exact": 3,
+      "actual_entries": 1,
+      "entry_fp": 3,
+      "entry_tn": 0,
+      "frozen_range_hits": 0,
+      "unknown": 12,
+      "entry_tp": 1,
+      "entry_fn": 0
+    },
+    "pull-b": {
+      "measured": 4,
+      "exact": 0,
+      "always_out_exact": 2,
+      "actual_entries": 2,
+      "entry_fp": 2,
+      "entry_tn": 0,
+      "frozen_range_hits": 0,
+      "unknown": 12,
+      "entry_tp": 2,
+      "entry_fn": 0
+    },
+    "pull-c": {
+      "measured": 4,
+      "exact": 0,
+      "always_out_exact": 3,
+      "actual_entries": 1,
+      "entry_fp": 3,
+      "entry_tn": 0,
+      "frozen_range_hits": 0,
+      "unknown": 12,
+      "entry_tp": 1,
+      "entry_fn": 0
+    }
+  },
+  "posthoc_best_single_answer_across_these_readings": {
+    "url_query_cases": 4,
+    "observations": 12,
+    "maximum_matches": 9
+  },
+  "rows": [
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard alternative",
+      "frozen_at": "2026-11-17T01:07:22+00:00",
+      "prediction": 7,
+      "low": 5,
+      "high": 7,
+      "observations": {
+        "pull-a": {
+          "captured_at": "2026-11-19T14:38:48.476315-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "fieldtimesheet.com/vs/workyard",
+              "prior_rank": 9,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "stork.ai/alternatives/workyard",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "timeero.com/alternatives/timeero-vs-workyard",
+              "prior_rank": 1,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "workyard.com/time-clock-app-with-gps",
+              "prior_rank": 7,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://www.techimply.com/time-tracker/alternatives",
+          "client_urls_seen": []
+        },
+        "pull-b": {
+          "captured_at": "2026-11-19T15:13:05.305767-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "fieldtimesheet.com/vs/workyard",
+              "prior_rank": 9,
+              "later_rank": 7
+            },
+            {
+              "rival_url_key": "stork.ai/alternatives/workyard",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "timeero.com/alternatives/timeero-vs-workyard",
+              "prior_rank": 1,
+              "later_rank": 1
+            },
+            {
+              "rival_url_key": "workyard.com/time-clock-app-with-gps",
+              "prior_rank": 7,
+              "later_rank": 2
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://fieldtimesheet.com/vs/workyard",
+          "client_urls_seen": []
+        },
+        "pull-c": {
+          "captured_at": "2026-11-19T15:54:13.626495-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "fieldtimesheet.com/vs/workyard",
+              "prior_rank": 9,
+              "later_rank": 8
+            },
+            {
+              "rival_url_key": "stork.ai/alternatives/workyard",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "timeero.com/alternatives/timeero-vs-workyard",
+              "prior_rank": 1,
+              "later_rank": 1
+            },
+            {
+              "rival_url_key": "workyard.com/time-clock-app-with-gps",
+              "prior_rank": 7,
+              "later_rank": 3
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://www.youtube.com/watch?v=sqk-hMX_Mc0",
+          "client_urls_seen": []
+        }
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 7,
+      "low": 5,
+      "high": 7,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard pricing",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 4,
+      "low": 2,
+      "high": 4,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard reviews",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 10,
+      "low": 8,
+      "high": 10,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard competitors",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 6,
+      "low": 4,
+      "high": 6,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/workyard-alternative/",
+      "query": "workyard vs smartcrew",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 6,
+      "low": 4,
+      "high": 6,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/agtek-alternative/",
+      "query": "agtek alternative",
+      "frozen_at": "2026-11-17T01:07:22+00:00",
+      "prediction": 5,
+      "low": 3,
+      "high": 5,
+      "observations": {
+        "pull-a": {
+          "captured_at": "2026-11-19T14:38:52.609864-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "agtek.com/products/gradework",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "carlsonps.com/blogs/blog/constructiontakeoffcomparison",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/best-takeoff-software.104889",
+              "prior_rank": 3,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/carlson-takeoff-vs-agtek.78416",
+              "prior_rank": 4,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "foremanai.co/blog/agtek-alternatives",
+              "prior_rank": 9,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "selecthub.com/construction-estimating-software/agtek/alternatives",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/product/531860-Gradework/alternatives",
+              "prior_rank": 6,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://gitnux.org/best/earthwork-quantity-software/",
+          "client_urls_seen": []
+        },
+        "pull-b": {
+          "captured_at": "2026-11-19T15:13:08.840253-05:00",
+          "adjacent_if_present": {
+            "above": {
+              "position": 6,
+              "url": "https://www.softwareadvice.com/product/531860-Gradework/alternatives/"
+            },
+            "below": {
+              "position": 8,
+              "url": "https://www.g2.com/products/agtek-gradework/competitors/alternatives"
+            }
+          },
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "agtek.com/products/gradework",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "carlsonps.com/blogs/blog/constructiontakeoffcomparison",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/best-takeoff-software.104889",
+              "prior_rank": 3,
+              "later_rank": 4
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/carlson-takeoff-vs-agtek.78416",
+              "prior_rank": 4,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "foremanai.co/blog/agtek-alternatives",
+              "prior_rank": 9,
+              "later_rank": 2
+            },
+            {
+              "rival_url_key": "selecthub.com/construction-estimating-software/agtek/alternatives",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/product/531860-Gradework/alternatives",
+              "prior_rank": 6,
+              "later_rank": 6
+            }
+          ],
+          "depth_complete": true,
+          "observed": 7,
+          "occupant_of_forecast_slot": "https://www.facebook.com/groups/dronemappingandsurveying/posts/564137629242778/",
+          "client_urls_seen": [
+            {
+              "position": 7,
+              "url": "https://www.smartcrewhq.com/compare/agtek-alternative/"
+            }
+          ]
+        },
+        "pull-c": {
+          "captured_at": "2026-11-19T15:54:17.553942-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "agtek.com/products/gradework",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "carlsonps.com/blogs/blog/constructiontakeoffcomparison",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/best-takeoff-software.104889",
+              "prior_rank": 3,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "contractortalk.com/threads/carlson-takeoff-vs-agtek.78416",
+              "prior_rank": 4,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "foremanai.co/blog/agtek-alternatives",
+              "prior_rank": 9,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "selecthub.com/construction-estimating-software/agtek/alternatives",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/product/531860-Gradework/alternatives",
+              "prior_rank": 6,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://gitnux.org/best/sitework-estimating-software/",
+          "client_urls_seen": []
+        }
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/agtek-alternative/",
+      "query": "agtek",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 5,
+      "low": 3,
+      "high": 5,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/agtek-alternative/",
+      "query": "agtek pricing",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 6,
+      "low": 4,
+      "high": 6,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/",
+      "query": "trimble viewpoint alternative",
+      "frozen_at": "2026-11-17T01:07:22+00:00",
+      "prediction": 4,
+      "low": 2,
+      "high": 4,
+      "observations": {
+        "pull-a": {
+          "captured_at": "2026-11-19T14:38:54.444147-05:00",
+          "adjacent_if_present": {
+            "above": {
+              "position": 5,
+              "url": "https://www.softwareadvice.com/construction/viewpoint-spectrum-profile/alternatives/"
+            },
+            "below": {
+              "position": 7,
+              "url": "https://www.capterra.com/p/239335/Vista/alternatives/"
+            }
+          },
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "acumatica.com/blog/viewpoint-vista-construction-weighing-options",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "colabcontent.com/vs/trimble-viewpoint-alternatives",
+              "prior_rank": 9,
+              "later_rank": 1
+            },
+            {
+              "rival_url_key": "erpresearch.com/en-us/trimble-viewpoint-vista",
+              "prior_rank": 2,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "premiercs.com/blog/9-viewpoint-alternatives-that-actually-work-in-2026",
+              "prior_rank": 7,
+              "later_rank": 3
+            },
+            {
+              "rival_url_key": "projul.com/blog/best-spectrum-alternatives",
+              "prior_rank": 10,
+              "later_rank": 10
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/viewpoint-spectrum-profile/alternatives",
+              "prior_rank": 6,
+              "later_rank": 5
+            },
+            {
+              "rival_url_key": "trimble.com/en/products/viewpoint",
+              "prior_rank": 1,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "videos.trimble.com/library/watch/6VMjbKaqG8oLdjwDZA95wV",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": 6,
+          "occupant_of_forecast_slot": "https://www.reddit.com/r/Construction/comments/16y24nu/what_construction_management_software_do_you_use/",
+          "client_urls_seen": [
+            {
+              "position": 6,
+              "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/"
+            }
+          ]
+        },
+        "pull-b": {
+          "captured_at": "2026-11-19T15:13:10.793653-05:00",
+          "adjacent_if_present": {
+            "above": {
+              "position": 9,
+              "url": "https://projul.com/blog/best-spectrum-alternatives/"
+            }
+          },
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "acumatica.com/blog/viewpoint-vista-construction-weighing-options",
+              "prior_rank": 5,
+              "later_rank": 5
+            },
+            {
+              "rival_url_key": "colabcontent.com/vs/trimble-viewpoint-alternatives",
+              "prior_rank": 9,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "erpresearch.com/en-us/trimble-viewpoint-vista",
+              "prior_rank": 2,
+              "later_rank": 2
+            },
+            {
+              "rival_url_key": "premiercs.com/blog/9-viewpoint-alternatives-that-actually-work-in-2026",
+              "prior_rank": 7,
+              "later_rank": 7
+            },
+            {
+              "rival_url_key": "projul.com/blog/best-spectrum-alternatives",
+              "prior_rank": 10,
+              "later_rank": 9
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/viewpoint-spectrum-profile/alternatives",
+              "prior_rank": 6,
+              "later_rank": 6
+            },
+            {
+              "rival_url_key": "trimble.com/en/products/viewpoint",
+              "prior_rank": 1,
+              "later_rank": 1
+            },
+            {
+              "rival_url_key": "videos.trimble.com/library/watch/6VMjbKaqG8oLdjwDZA95wV",
+              "prior_rank": 8,
+              "later_rank": 8
+            }
+          ],
+          "depth_complete": true,
+          "observed": 10,
+          "occupant_of_forecast_slot": "https://www.reddit.com/r/Construction/comments/zggp15/any_trimble_construct_one_or_viewpoint_users/",
+          "client_urls_seen": [
+            {
+              "position": 10,
+              "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/"
+            }
+          ]
+        },
+        "pull-c": {
+          "captured_at": "2026-11-19T15:54:19.159538-05:00",
+          "adjacent_if_present": {
+            "above": {
+              "position": 6,
+              "url": "https://www.softwareadvice.com/construction/viewpoint-spectrum-profile/alternatives/"
+            },
+            "below": {
+              "position": 8,
+              "url": "https://premiercs.com/blog/9-viewpoint-alternatives-that-actually-work-in-2026"
+            }
+          },
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "acumatica.com/blog/viewpoint-vista-construction-weighing-options",
+              "prior_rank": 5,
+              "later_rank": 5
+            },
+            {
+              "rival_url_key": "colabcontent.com/vs/trimble-viewpoint-alternatives",
+              "prior_rank": 9,
+              "later_rank": 9
+            },
+            {
+              "rival_url_key": "erpresearch.com/en-us/trimble-viewpoint-vista",
+              "prior_rank": 2,
+              "later_rank": 2
+            },
+            {
+              "rival_url_key": "premiercs.com/blog/9-viewpoint-alternatives-that-actually-work-in-2026",
+              "prior_rank": 7,
+              "later_rank": 8
+            },
+            {
+              "rival_url_key": "projul.com/blog/best-spectrum-alternatives",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/viewpoint-spectrum-profile/alternatives",
+              "prior_rank": 6,
+              "later_rank": 6
+            },
+            {
+              "rival_url_key": "trimble.com/en/products/viewpoint",
+              "prior_rank": 1,
+              "later_rank": 1
+            },
+            {
+              "rival_url_key": "videos.trimble.com/library/watch/6VMjbKaqG8oLdjwDZA95wV",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": 7,
+          "occupant_of_forecast_slot": "https://www.reddit.com/r/Construction/comments/zggp15/any_trimble_construct_one_or_viewpoint_users/",
+          "client_urls_seen": [
+            {
+              "position": 7,
+              "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/",
+      "query": "trimble viewpoint",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 9,
+      "low": 7,
+      "high": 9,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/trimble-viewpoint-alternative/",
+      "query": "trimble viewpoint pricing",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 7,
+      "low": 5,
+      "high": 7,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/assignar-alternative/",
+      "query": "assignar alternative",
+      "frozen_at": "2026-11-17T01:07:22+00:00",
+      "prediction": 4,
+      "low": 2,
+      "high": 4,
+      "observations": {
+        "pull-a": {
+          "captured_at": "2026-11-19T14:38:46.980391-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "assignar.com/",
+              "prior_rank": 3,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "cbinsights.com/company/assignar/alternatives-competitors",
+              "prior_rank": 4,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "connecteam.com/reviews/assignar",
+              "prior_rank": 7,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "constructiveos.com/assignar-alternative",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "getonecrew.com/post/assignar-pricing",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/assignar-profile/alternatives",
+              "prior_rank": 2,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "trafftrak.com/the-best-alternative-to-assignar-a-more-cost-effective-scheduling-software",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://slashdot.org/software/comparison/Assignar-vs-Werktools/",
+          "client_urls_seen": []
+        },
+        "pull-b": {
+          "captured_at": "2026-11-19T15:13:02.398511-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "assignar.com/",
+              "prior_rank": 3,
+              "later_rank": 7
+            },
+            {
+              "rival_url_key": "cbinsights.com/company/assignar/alternatives-competitors",
+              "prior_rank": 4,
+              "later_rank": 3
+            },
+            {
+              "rival_url_key": "connecteam.com/reviews/assignar",
+              "prior_rank": 7,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "constructiveos.com/assignar-alternative",
+              "prior_rank": 10,
+              "later_rank": 9
+            },
+            {
+              "rival_url_key": "getonecrew.com/post/assignar-pricing",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/assignar-profile/alternatives",
+              "prior_rank": 2,
+              "later_rank": 2
+            },
+            {
+              "rival_url_key": "trafftrak.com/the-best-alternative-to-assignar-a-more-cost-effective-scheduling-software",
+              "prior_rank": 8,
+              "later_rank": 4
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://www.trafftrak.com/the-best-alternative-to-assignar-a-more-cost-effective-scheduling-software/",
+          "client_urls_seen": []
+        },
+        "pull-c": {
+          "captured_at": "2026-11-19T15:54:12.113749-05:00",
+          "adjacent_if_present": {},
+          "observed_incumbent_changes": [
+            {
+              "rival_url_key": "assignar.com/",
+              "prior_rank": 3,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "cbinsights.com/company/assignar/alternatives-competitors",
+              "prior_rank": 4,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "connecteam.com/reviews/assignar",
+              "prior_rank": 7,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "constructiveos.com/assignar-alternative",
+              "prior_rank": 10,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "getonecrew.com/post/assignar-pricing",
+              "prior_rank": 5,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "softwareadvice.com/construction/assignar-profile/alternatives",
+              "prior_rank": 2,
+              "later_rank": "OUT10"
+            },
+            {
+              "rival_url_key": "trafftrak.com/the-best-alternative-to-assignar-a-more-cost-effective-scheduling-software",
+              "prior_rank": 8,
+              "later_rank": "OUT10"
+            }
+          ],
+          "depth_complete": true,
+          "observed": "OUT10",
+          "occupant_of_forecast_slot": "https://slashdot.org/software/comparison/Assignar-vs-Werktools/",
+          "client_urls_seen": []
+        }
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/assignar-alternative/",
+      "query": "assignar",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 6,
+      "low": 4,
+      "high": 6,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/assignar-alternative/",
+      "query": "assignar pricing",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 8,
+      "low": 6,
+      "high": 8,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    },
+    {
+      "url": "https://www.smartcrewhq.com/compare/assignar-alternative/",
+      "query": "assignar competitors",
+      "frozen_at": "2026-11-17T01:24:24+00:00",
+      "prediction": 6,
+      "low": 4,
+      "high": 6,
+      "observations": {
+        "pull-a": null,
+        "pull-b": null,
+        "pull-c": null
+      }
+    }
+  ]
+}

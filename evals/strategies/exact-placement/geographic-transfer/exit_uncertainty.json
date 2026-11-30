@@ -1,0 +1,18 @@
+{
+  "boards": 82,
+  "queries": 42,
+  "locations": 15,
+  "peer_correct": 69,
+  "fifth_correct": 56,
+  "only_peer_correct": 20,
+  "only_fifth_correct": 7,
+  "paired_difference": 0.15853658536585366,
+  "ci95_resampling_queries": [
+    0.0,
+    0.3164988492520136
+  ],
+  "ci95_resampling_locations": [
+    0.06896551724137931,
+    0.2826189499589827
+  ]
+}

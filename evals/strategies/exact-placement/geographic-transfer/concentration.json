@@ -1,0 +1,25 @@
+{
+  "graded_queries": 175,
+  "graded_places": 20,
+  "nominee_positives": 154,
+  "by_query": {
+    "unique": 53,
+    "largest_count": 10,
+    "largest_share": 0.06493506493506493
+  },
+  "by_url": {
+    "unique": 59,
+    "largest_count": 28,
+    "largest_share": 0.18181818181818182
+  },
+  "by_query_url": {
+    "unique": 74,
+    "largest_count": 5,
+    "largest_share": 0.032467532467532464
+  },
+  "by_location": {
+    "unique": 17,
+    "largest_count": 35,
+    "largest_share": 0.22727272727272727
+  }
+}

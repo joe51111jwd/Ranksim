@@ -10,7 +10,6 @@ local domain reference is evaluated on entrants withheld from the fit.
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 import re
 from collections import Counter, defaultdict
@@ -31,7 +30,7 @@ from aeo.ranksim.forecast.content import (
     PageText,
     page_text_from_fields,
 )
-from aeo.ranksim.project import Project, _variants, latest_google
+from aeo.ranksim.project import Project, _pull_order, _read_json, _variants, latest_google
 from aeo.ranksim.relevance import TopicModel, readable
 from aeo.ranksim.site_history import RealList, SiteIndex, fit_site_history, site_history_position, site_key
 from aeo.ranksim.store import RsPage, open_session
@@ -105,11 +104,22 @@ def _stored_pages(project: Project, snapshot, wanted: set[str], database: str) -
                     page.source = "stored HTML"
                     page.stored_at = stamp.isoformat() if stamp else None
                     stored[normalize_url(url)] = page
-    # A portable project can retain the saved extraction even when its rank DB is empty.
-    saved = project.dir / "pulls" / snapshot.pull_id / "engine" / "pages.json"
+    # A fresh import has an organic field but might not have a built engine.
+    # Reuse the newest available prior extraction for each still-missing URL.
     missing = {normalize_url(url) for url in wanted} - stored.keys()
-    if missing and saved.is_file():
-        payload = json.loads(saved.read_text(encoding="utf-8"))
+    if not missing:
+        return stored
+    pulls = project.dir / "pulls"
+    snapshot_order = _pull_order(pulls / snapshot.pull_id)
+    directories = sorted((folder for folder in pulls.iterdir() if folder.is_dir()
+                          and _pull_order(folder) <= snapshot_order), key=_pull_order, reverse=True)
+    for folder in directories:
+        saved = folder / "engine" / "pages.json"
+        if not saved.is_file():
+            continue
+        payload = _read_json(saved)
+        if payload is None:
+            continue
         dates = payload.get("stored_at", {})
         for row in payload.get("pages", []):
             key = normalize_url(row["url"])
@@ -117,9 +127,13 @@ def _stored_pages(project: Project, snapshot, wanted: set[str], database: str) -
                 continue
             doc = PageDoc(**{field: row[field] for field in ("url", "title", "h1", "body", "headings", "word_count")
                              if field in row})
-            text = page_text_from_fields(title=doc.title, h1=doc.h1, meta_description=None, body=doc.body, url=doc.url)
             if doc.body or doc.title or doc.h1:
-                stored[key] = _Page(doc, text, source="saved page extraction", stored_at=dates.get(key))
+                text = page_text_from_fields(title=doc.title, h1=doc.h1, meta_description=None, body=doc.body, url=doc.url)
+                stored[key] = _Page(doc, text, source=f"saved page extraction from pull {folder.name}",
+                                    stored_at=dates.get(key))
+                missing.remove(key)
+        if not missing:
+            break
     return stored
 
 

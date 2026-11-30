@@ -192,3 +192,30 @@ def test_cold_site_prior_declines_weak_or_sparse_local_evidence(workspace):
     report = preindex.run_preindex(project, [(PAGE, html(KILN))], database=database)
     assert report["site_history_validation"]["rows"] == 0
     assert all(b["cold_site_prior"] is None for b in report["queries"])
+
+
+def test_latest_capture_reuses_newest_prior_extraction_per_matched_rival(workspace):
+    from aeo.ranksim.project import latest_google
+
+    project, database, fill = workspace
+    fill([(KILN, RIVAL, 1), (KILN, TIED, 2)], {})
+    current = latest_google(project).pull_id
+
+    def saved(pull, urls, stamp):
+        folder = project.dir / "pulls" / pull / "engine"
+        folder.mkdir(parents=True)
+        rows = [{"url": url, "title": KILN, "h1": KILN, "body": BODY, "word_count": len(BODY.split())}
+                for url in urls]
+        (folder / "pages.json").write_text(json.dumps({"pages": rows, "stored_at": dict.fromkeys(urls, stamp)}))
+
+    old, recent = "20200102T100000Z-2", "20200102T100000Z-10"
+    saved(old, [RIVAL, TIED], "2020-01-02T08:00:00+00:00")
+    saved(recent, [RIVAL], "2020-01-02T09:15:00+00:00")
+    # A newer incomplete pull than the active capture is not historical evidence.
+    saved("29990101T000000Z", [RIVAL, TIED], "2999-01-01")
+    board = preindex.run_preindex(project, [(PAGE, html(KILN))], database=database)["queries"][0]
+    assert latest_google(project).pull_id == current
+    assert board["pulled_at"] == "2020-11-01" and board["scored_count"] == 2
+    first, second = board["observed"]
+    assert first["content_source"].endswith(recent) and first["stored_at"] == "2020-01-02T09:15:00+00:00"
+    assert second["content_source"].endswith(old) and second["stored_at"] == "2020-01-02T08:00:00+00:00"

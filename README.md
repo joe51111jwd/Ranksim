@@ -8,9 +8,39 @@ A sandbox search and answer engine for answer-engine optimization. You submit a 
 
 These are sandbox results. `answers_are_official_engine_results` is always `false`. The simulator does not pretend to be ChatGPT, Perplexity, or Google AI Overviews. Log what those products actually did on `POST /v1/calibration` if you want to measure whether the sandbox tracks them.
 
-## Why Python
+## Language & Architecture Policy
 
-The core of this service is document processing and ranking: robots-aware fetching, HTML extraction, Okapi BM25, cosine similarity, and reciprocal rank fusion. Python's HTTP, parsing, and numeric libraries make that path short and testable. FastAPI turns the same types into the OpenAPI document at `/docs`. A TypeScript service would need extra libraries for BM25 and HTML extraction without making the scoring easier to verify.
+> [!IMPORTANT]
+> **Agent Notice: Rust Working-Layer Rewrite (`feature/rust-working-layer`)**
+>
+> Ranksim's **working layer** is rewritten and accelerated in **Rust** (`rust/ranksim-core/` + `rust/ranksim-crawler/`), built with `maturin develop --release -m rust/ranksim-core/Cargo.toml` and `cargo build --release --manifest-path rust/Cargo.toml`.
+>
+> - **Zero-breakage fallback:** Existing Python modules transparently dispatch to `ranksim_core` via `src/aeo/_rust.py` when installed and automatically fall back to pure Python when the extension is absent or when `RANKSIM_DISABLE_RUST=1` is set. **No existing tests, CI jobs, or active branches break on merge.**
+> - **Mandatory rule for coding agents:** Implement new working-layer hot paths (crawling, HTML parsing, indexing, tokenization, lexical scoring, graph algorithms, high-volume text diffs) in **Rust** under `rust/` with PyO3 bindings and parity tests (`tests/test_rust_parity.py`) rather than pure-Python loops.
+> - Read [`docs/LANGUAGE_GUIDE.md`](docs/LANGUAGE_GUIDE.md) and [`docs/AGENT_NOTICE_RUST_REWRITE.md`](docs/AGENT_NOTICE_RUST_REWRITE.md) before adding or refactoring working-layer code.
+
+| Layer | Language & Location | Owns |
+| --- | --- | --- |
+| **Working layer** | **Rust** (`rust/ranksim-core/`, `rust/ranksim-crawler/`) | Tokenization (`textutil`), Okapi BM25 & BM25F scoring, hashing vectors/cosine, reciprocal rank fusion, PageRank / link-graph math, HTML & anchor extraction (`scraper`/`html5ever`), passage chunking, trigram originality/feature hot paths, and high-concurrency async polite crawling (`ranksim-crawl`). Exposed to Python via PyO3 (`ranksim_core`) with automatic pure-Python fallback. |
+| **ML, evaluation & orchestration** | **Python** (`src/aeo/`) | LightGBM LambdaMART training/inference/TreeSHAP, query/family cross-validation, calibration, statistical evaluation (`forecast/`, `evals/`), LLM/SERP API orchestration, FastAPI JSON API (`/docs` OpenAPI), and SQLAlchemy/Postgres/DuckDB glue. |
+| **Web UI / interactive product** | **TypeScript** | Interactive product dashboards, Category Web `/web` explorer, and draft editors (do **not** write large new interactive UIs as concatenated Python f-strings). |
+| **Standalone ops daemons** | **Go** *(not needed by default)* | Avoided by default — use Rust for native working-layer crates and crawlers so Ranksim maintains one systems language, not two. Go is only justified for standalone ops/infra daemons with zero Python FFI needs. |
+
+### When to write in Rust vs Python
+
+1. **CPU-bound loops over documents, tokens, links, or HTML (`>= 1,000` items or per-crawl scoring)** -> **Rust** (`rust/ranksim-core/`), exported via PyO3 (`ranksim_core`) with exact Python fallback parity.
+2. **High-concurrency crawling, sitemap/robots traversal, or bulk WARC/archive scanning** -> **Rust** (`rust/ranksim-crawler/`, binary `ranksim-crawl`), keeping `robots.txt` and SSRF checks consistent with Python.
+3. **ML training, statistical evaluation, API serving, and database/provider orchestration** (LightGBM, TreeSHAP, CV, calibration, FastAPI, SQLAlchemy/Postgres/DuckDB, SERP/LLM adapters) -> **Python** (`src/aeo/`).
+4. **Interactive browser UIs** (Category Web `/web` explorer, dashboards, draft editors) -> **TypeScript** backed by JSON endpoints.
+5. **Fast native CLI or service sharing Ranksim parsing/scoring logic** -> **Rust** (keep one systems language instead of introducing Go).
+
+### Building & checking the Rust working layer
+
+```bash
+maturin develop --release -m rust/ranksim-core/Cargo.toml
+cargo build --release --manifest-path rust/Cargo.toml
+python -c "from aeo._rust import backend_info; print(backend_info())"
+```
 
 ## Architecture
 

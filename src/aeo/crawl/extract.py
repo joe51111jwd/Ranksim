@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from aeo._rust import get_rust_core
 from aeo.textutil import word_count
 
 _LD_JSON = re.compile(r"ld\+json", re.I)
@@ -106,6 +107,28 @@ def _sections_from(root) -> list[tuple[str, str]]:
 
 
 def extract_html(html: str, base_url: str) -> ExtractedPage:
+    rust = get_rust_core()
+    if rust is not None:
+        data = rust.extract_html_dict(html or "", base_url)
+        schema_raw = data.get("schema_objects_json") or "[]"
+        try:
+            schema_objects = json.loads(schema_raw)
+        except json.JSONDecodeError:
+            schema_objects = []
+        return ExtractedPage(
+            title=data["title"],
+            meta_description=data["meta_description"],
+            canonical=data["canonical"],
+            h1=data["h1"],
+            headings=list(data["headings"]),
+            schema_objects=schema_objects,
+            links=list(data["links"]),
+            published=data["published"],
+            updated=data["updated"],
+            main_text=data["main_text"],
+            sections=[(str(h), str(t)) for h, t in data["sections"]],
+            word_count=int(data["word_count"]),
+        )
     soup = BeautifulSoup(html or "", "lxml")
     extracted = ExtractedPage()
     if soup.title:

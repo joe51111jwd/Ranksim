@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+from aeo._rust import get_rust_core
 from aeo.textutil import tokenize_for_search
 
 K1 = 1.5
@@ -23,6 +24,9 @@ def bm25_scores(
     b: float = B,
 ) -> list[float]:
     """Return one Okapi BM25 score per document, aligned with ``documents``."""
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.bm25_scores(query, documents, k1, b)
     query_terms = tokenize_for_search(query)
     tokenized = [tokenize_for_search(document) for document in documents]
     scores = [0.0] * len(documents)
@@ -66,6 +70,9 @@ def bm25_rank(query: str, doc_ids: list[str], documents: list[str]) -> list[str]
     Ties break on the original order, then on id, so ranking is stable.
     Documents that share no query terms are omitted and receive no fusion credit.
     """
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.bm25_rank(query, doc_ids, documents)
     if len(doc_ids) != len(documents):
         raise ValueError("doc_ids and documents must be the same length")
     scores = bm25_scores(query, documents)

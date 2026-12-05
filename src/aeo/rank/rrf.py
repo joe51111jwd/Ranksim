@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 
+from aeo._rust import get_rust_core
+
+
 def reciprocal_rank_fusion(
     rankings: list[list[str]],
     *,
@@ -15,6 +18,9 @@ def reciprocal_rank_fusion(
     """
     if k < 1:
         raise ValueError("k must be at least 1")
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.reciprocal_rank_fusion(rankings, k)
     scores: dict[str, float] = {}
     for ranking in rankings:
         seen: set[str] = set()

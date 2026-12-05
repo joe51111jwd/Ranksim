@@ -10,3 +10,23 @@ data/*
 *.egg-info/
 dist/
 build/
+
+# agent-framework baseline
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+venv/
+vendor/
+out/
+coverage/
+.next/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp

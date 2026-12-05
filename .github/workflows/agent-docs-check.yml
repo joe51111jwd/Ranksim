@@ -1,0 +1,110 @@
+name: agent-docs-check
+
+# Enforces the agent framework:
+#  1. PRs that change code must also update LEDGER.md and HANDOFF.md
+#     (escape hatch: label "skip-ledger").
+#  2. PRs that modify PROJECT_BRIEF.md while the base branch has it LOCKED
+#     must carry the label "brief-change-approved".
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  ledger-and-handoff:
+    name: Ledger and handoff updated
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check ledger and handoff
+        env:
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          if echo "$LABELS" | grep -q '"skip-ledger"'; then
+            echo "Label 'skip-ledger' present. Skipping ledger and handoff check."
+            exit 0
+          fi
+
+          changed="$(git diff --name-only "$BASE_SHA...$HEAD_SHA")"
+          if [ -z "$changed" ]; then
+            echo "No changed files."
+            exit 0
+          fi
+
+          echo "Changed files:"
+          echo "$changed" | sed 's/^/  /'
+
+          # Anything that is not documentation counts as code.
+          code="$(echo "$changed" | grep -Ev '(\.mdx?$|^docs/|^LICENSE|^\.gitignore$|^\.github/ISSUE_TEMPLATE/|^\.github/pull_request_template\.md$)' || true)"
+
+          if [ -z "$code" ]; then
+            echo "Docs-only change. Ledger and handoff not required."
+            exit 0
+          fi
+
+          missing=""
+          echo "$changed" | grep -qx 'LEDGER.md'  || missing="$missing LEDGER.md"
+          echo "$changed" | grep -qx 'HANDOFF.md' || missing="$missing HANDOFF.md"
+
+          if [ -n "$missing" ]; then
+            echo "::error title=Agent docs not updated::This PR changes code but does not update:$missing. Append an entry to LEDGER.md and rewrite HANDOFF.md, or add the 'skip-ledger' label if nothing needs logging."
+            echo ""
+            echo "Code files changed:"
+            echo "$code" | sed 's/^/  /'
+            exit 1
+          fi
+
+          echo "LEDGER.md and HANDOFF.md were updated."
+
+  brief-lock:
+    name: Locked brief protected
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check brief lock
+        env:
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          # Is the brief LOCKED on the base branch? (Judging by base means a PR cannot unlock itself.)
+          if ! git cat-file -e "$BASE_SHA:PROJECT_BRIEF.md" 2>/dev/null; then
+            echo "No PROJECT_BRIEF.md on base branch. Nothing to protect yet."
+            exit 0
+          fi
+
+          base_status="$(git show "$BASE_SHA:PROJECT_BRIEF.md" | tr -d '\r' | grep -E '^Status:' | head -n 1 || true)"
+          echo "Base brief line: ${base_status:-<none>}"
+
+          if ! echo "$base_status" | grep -Eq '^Status:[[:space:]]*LOCKED[[:space:]]*$'; then
+            echo "Brief is not LOCKED on base. Edits allowed."
+            exit 0
+          fi
+
+          if git diff --quiet "$BASE_SHA...$HEAD_SHA" -- PROJECT_BRIEF.md; then
+            echo "PROJECT_BRIEF.md unchanged."
+            exit 0
+          fi
+
+          if echo "$LABELS" | grep -q '"brief-change-approved"'; then
+            echo "Label 'brief-change-approved' present. Brief change allowed."
+            exit 0
+          fi
+
+          echo "::error title=Locked brief modified::PROJECT_BRIEF.md is LOCKED and this PR changes it. Record a Change Request in BRIEF_CHANGES.md, get the human to approve it, then add the 'brief-change-approved' label."
+          exit 1

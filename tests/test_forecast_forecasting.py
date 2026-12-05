@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import json
 import math
+import os
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -1055,8 +1056,11 @@ def test_a_bundle_with_content_match_gets_the_live_score_only_when_the_backends_
                                extra_manifest={"content_match_backend": backend})
     page = paths.imports / "pages" / SITE
     page.mkdir(parents=True)
-    (page / "home.html").write_text("<html><head><title>Plumber prices in Austin</title></head><body><h1>Plumber prices"
-                                    "</h1><p>Our plumber prices for every job.</p></body></html>", encoding="utf-8")
+    home = page / "home.html"
+    home.write_text("<html><head><title>Plumber prices in Austin</title></head><body><h1>Plumber prices"
+                    "</h1><p>Our plumber prices for every job.</p></body></html>", encoding="utf-8")
+    page_ts = _at(date(2026, 11, 29), 9).timestamp()
+    os.utime(home, (page_ts, page_ts))
     clock = pipeline.VirtualClock(_at(date(2026, 11, 28), 9))
     board = seed_board(tmp_path, clock)
     read(board, clock, _at(date(2026, 11, 29), 9), SEARCHES[0], RIVALS)

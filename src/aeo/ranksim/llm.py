@@ -24,6 +24,8 @@ LIST_RATES = {
     "claude-3-5-haiku": (0.80, 4.00),
     "claude-3-5-haiku-20241022": (0.80, 4.00),
     "claude-3-5-haiku-latest": (0.80, 4.00),
+    "deepseek/deepseek-v4.1-flash-1017": (0.15, 0.60),
+    "deepseek/deepseek-v4.1-flash": (0.15, 0.60),
 }
 
 OPENAI_DEFAULT = "gpt-4o-mini"

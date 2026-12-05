@@ -42,8 +42,8 @@ from aeo.ranksim.serp import resolve_serp
 from aeo.ranksim.store import open_session
 
 
-def _forecast_argv(argv: list[str]) -> list[str] | None:
-    """The arguments after `forecast` when forecast is the command, else None. Only --database comes before a command."""
+def _forwarded_argv(argv: list[str], command: str) -> list[str] | None:
+    """The arguments after `<command>` when it is the top-level command, else None. Only --database comes before a command."""
     index = 0
     while index < len(argv):
         token = argv[index]
@@ -55,16 +55,27 @@ def _forecast_argv(argv: list[str]) -> list[str] | None:
             continue
         if token.startswith("-"):
             return None
-        return argv[index + 1 :] if token == "forecast" else None
+        return argv[index + 1 :] if token == command else None
     return None
 
 
+def _forecast_argv(argv: list[str]) -> list[str] | None:
+    """The arguments after `forecast` when forecast is the command, else None. Only --database comes before a command."""
+    return _forwarded_argv(argv, "forecast")
+
+
 def main(argv: list[str] | None = None) -> None:
-    forwarded = _forecast_argv(list(sys.argv[1:] if argv is None else argv))
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    forwarded = _forecast_argv(raw_argv)
     if forwarded is not None:
         from aeo.ranksim.forecast.cli import main as forecast_main
 
         raise SystemExit(forecast_main(forwarded))
+    web_forwarded = _forwarded_argv(raw_argv, "web")
+    if web_forwarded is not None:
+        from aeo.ranksim.web_cli import main as web_main
+
+        raise SystemExit(web_main(web_forwarded))
     parser = argparse.ArgumentParser(prog="ranksim", description="SmartCrew Google rank simulator")
     parser.add_argument("--database", default=None, help="SQLAlchemy URL. Default is RANKSIM_DATABASE_URL.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -282,6 +293,12 @@ def main(argv: list[str] | None = None) -> None:
         help="The build plan's measuring commands. Run: python -m aeo.ranksim forecast --help",
     )
     forecast.add_argument("forecast_args", nargs=argparse.REMAINDER)
+    web_cmd = sub.add_parser(
+        "web",
+        add_help=False,
+        help="Category Web crawler, HTML hygiene cleaner, Cloudflare R2 sharding, and Edit-Outcome miner. Run: python -m aeo.ranksim web --help",
+    )
+    web_cmd.add_argument("web_args", nargs=argparse.REMAINDER)
     _add_index_parser(sub)
 
     serve = sub.add_parser("serve", help="Serve the web UI: projects, Pull now, Test a page. The old demo is at /demo.")

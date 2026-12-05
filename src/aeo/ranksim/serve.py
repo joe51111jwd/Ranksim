@@ -721,9 +721,10 @@ def create_app(
 
     workspace_ui.register(app, ui)
     if not ui.public_demo:
-        from aeo.ranksim import preindex_ui
+        from aeo.ranksim import preindex_ui, web_ui
 
         preindex_ui.register(app, ui)
+        web_ui.register(app, ui)
     if ui.public_demo:
         # Every public instance builds its own copy of the synthetic demo, so any instance can serve it.
         from aeo.ranksim import workspace as ws

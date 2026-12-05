@@ -145,6 +145,7 @@ def shell(
         '<footer class="foot"><div class="page">PREDICTED means the model\'s order of the candidates shown, never a Google rank. '
         "Observed means positions from the file or provider named on the page, with its date when one was recorded.</div></footer>"
     )
+    web_link = "" if ui.public_demo else '<a class="tab" href="/web">Category Web</a>'
     page = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -154,7 +155,7 @@ def shell(
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="appbar"><div class="page appbar-row">'
         '<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Ranksim</a>'
-        f"{switcher}{tabs}</div></header>"
+        f"{switcher}{tabs}{web_link}</div></header>"
         f"{context}{data_strip(meta)}"
         f'<main id="main" class="page{"" if wide else " narrow"}" tabindex="-1">{body}</main>{footer}'
         "</body></html>"

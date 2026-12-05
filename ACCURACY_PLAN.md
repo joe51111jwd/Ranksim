@@ -38,7 +38,7 @@ A polite crawl on 2026-11-02 stored 68 HTML pages (70 fetches, 1 robots block, t
 
 ## 4. Did this change beat that competitor
 
-A pre-publish check asks a pairwise question: after the edit, does our page outscore competitor Y on the stored set. Scoring that question against reality needs a real before and after Google observation (the URL, the competitor URL, and whether Google then ranked us above them). We do not have that labeled change file. The demo rescores the draft and will not invent the Google outcome.
+A pre-publish check asks a pairwise question: after the edit, does our page outscore competitor Y on the stored set. Scoring that question against reality needs a real before and after Google observation (the URL, the competitor URL, and whether Google then ranked us above them). We do not have that labeled change file yet. The demo rescores the draft and will not invent the Google outcome. See `docs/CATEGORY_WEB_AND_DATA_PLAN.md` and `GROK_BOT_INSTRUCTIONS.md` for the fast historical + rolling edit-outcome capture plan and full Category Web roadmap.
 
 ## 5. Calibrated confidence
 

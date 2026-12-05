@@ -87,20 +87,24 @@ Starting Day 1 in parallel with Track A, run a lightweight biweekly sweep so the
 
 ---
 
-## 4. Free Foundation + \$300 12-Month Budget Breakdown
+## 4. Free Foundation + Exact Budget Breakdown (`$125` Upfront / `$250` 12-Month Cap)
 
-| Component | Source / Endpoint | Cost | Refresh Cadence |
-| --- | --- | --- | --- |
-| **Web-Wide Authority Graph** | Common Crawl Web Graph (`cc-main-2026-sep-oct-nov`, 145.6M domains, PageRank + Harmonic Centrality) | **\$0** | Monthly (free) |
-| **First-Party Edit & Click Data** | Google Search Console API (SmartCrew + partner sites) | **\$0** | Daily (free) |
-| **Historical HTML Diffs** | Wayback Machine CDX (`collapse=digest`, `id_`) + Common Crawl CDX | **\$0** | On-demand (polite rate limit) |
-| **Category Sitemap Crawls** | Polite async `httpx` crawler (`robots.txt`-compliant, `ETag`) | **\$0** (runs on Grok Bot cloud VM / small VPS) | Biweekly incremental |
-| **Historical SERP Edit Mining** | DataForSEO Labs `/v3/dataforseo_labs/google/historical_serps/live` (\$0.00012/SERP) | **\$15–\$30** | One-time bootstrap per new niche |
-| **Live Rolling SERP Panel** | DataForSEO Standard Queue (\$0.60/1,000 SERPs; 1,000 queries × 26 biweekly sweeps + Day-7 calibration) | **~\$25–\$60** | Biweekly for 12 months |
-| **Domain Backlink Authority** | DataForSEO Backlinks Summary (unique domains only, cached 90 days) | **~\$60–\$80** | Quarterly |
-| **Semantic & Edit Classification** | OpenRouter / DeepSeek (`judge.py` + edit taxonomy, cached by `content_sha256`) | **~\$50–\$70** | Only on new/changed page hashes |
-| **Compressed Archive Storage** | Cloudflare R2 (`zstd` HTML/WARC, \$0.015/GB/mo, \$0 egress) + optional \$5/mo VPS | **~\$60–\$80** | 12 months |
-| **TOTAL (12 Months)** | **Full living, non-rotting Category Web + Edit Engine** | **~\$210–\$320** | Continuous |
+> **Verified Dec 2026 Pricing Notes:**
+> - **DataForSEO** removed its `$100/mo` Backlinks API commitment on July 1, 2026 — all APIs (SERP Standard Queue, Labs Historical SERPs, and Backlinks Summary) share **one pay-as-you-go balance** (`$50` minimum top-up, balance **never expires**).
+> - **OpenRouter** serves **`deepseek/deepseek-v4.1-flash-1017`** (1M context) at roughly `$0.09–$0.15` / 1M input and `$0.18–$0.60` / 1M output tokens.
+> - **Cloudflare R2** includes **10 GB/month free storage** (~60–80 GB raw HTML compressed with `zstd`), 1M writes, 10M reads, and `$0` egress (`$0.015`/GB-mo beyond 10 GB).
+
+| Component | Source / Endpoint | Upfront Auth | 12-Month Cap | Refresh Cadence |
+| --- | --- | --- | --- | --- |
+| **Web-Wide Authority Graph** | Common Crawl Web Graph (`cc-main-2026-sep-oct-nov`, 145.6M domains, PageRank + Harmonic Centrality) | **`$0`** | **`$0`** | Monthly (free) |
+| **First-Party Edit & Click Data** | Google Search Console CSV/API (optional bonus — pipeline does not block on it) | **`$0`** | **`$0`** | Daily if connected |
+| **Historical HTML Diffs** | Wayback Machine CDX (`collapse=digest`, `id_`) + Common Crawl CDX | **`$0`** | **`$0`** | On-demand (`<= 20 req/min`) |
+| **Category Sitemap Crawls & Local Embeddings** | Polite async `httpx` crawler + local `all-MiniLM-L6-v2` embeddings | **`$0`** | **`$0`** | Biweekly incremental |
+| **DataForSEO Balance** *(SERPs + Historical SERPs + Backlinks)* | • Labs Historical SERPs (`$0.00012`/SERP, 800 queries × 12 mo ≈ `$1.50–$5`)<br>• Standard Queue Rolling Panel (`$0.60`/1k SERPs, 800 queries × 27 sweeps ≈ `$13/yr`)<br>• Backlinks Summary (`$0.024`/unique domain, ~1,500–2,000 domains cached 90d ≈ `$72–$96`) | **`$100`** | **`$150`** | Historical bootstrap + biweekly SERPs + quarterly backlinks |
+| **OpenRouter Balance** *(DeepSeek V4.1 Flash)* | `deepseek/deepseek-v4.1-flash-1017` for `judge.py` + edit-diff taxonomy, cached by `(query, main_text_sha256)` | **`$25`** | **`$50`** | Only on new/changed page hashes |
+| **Cloudflare R2 Archive Storage** | Free tier covers first 10 GB compressed (~60–80 GB raw HTML); 100 GB compressed = `$1.35/mo` | **`$0`** | **`$25`** | Continuous (`$0` egress) |
+| **Buffer / Reserve** | Headroom for adding extra niches or post-Core-Update re-sweeps | **`$0`** | **`$25`** | Only if needed |
+| **TOTAL AUTHORIZATION** | **Full living, non-rotting Category Web + Edit Engine** | **`$125`** | **`$250`** | Continuous (12 months) |
 
 ---
 

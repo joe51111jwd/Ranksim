@@ -1,0 +1,73 @@
+{
+  "source": "Google Search Status Dashboard (https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)",
+  "verified_on": "2026-12-04",
+  "updates": [
+    {
+      "name": "March 2025 Core Update",
+      "type": "core",
+      "start_date": "2025-03-13",
+      "end_date": "2025-03-27"
+    },
+    {
+      "name": "June 2025 Core Update",
+      "type": "core",
+      "start_date": "2025-06-30",
+      "end_date": "2025-07-17"
+    },
+    {
+      "name": "December 2025 Core Update",
+      "type": "core",
+      "start_date": "2025-12-11",
+      "end_date": "2025-12-29"
+    },
+    {
+      "name": "March 2026 Spam Update",
+      "type": "spam",
+      "start_date": "2026-03-24",
+      "end_date": "2026-03-25"
+    },
+    {
+      "name": "March 2026 Core Update",
+      "type": "core",
+      "start_date": "2026-03-27",
+      "end_date": "2026-04-08"
+    },
+    {
+      "name": "May 2026 Core Update",
+      "type": "core",
+      "start_date": "2026-05-21",
+      "end_date": "2026-06-02"
+    },
+    {
+      "name": "June 2026 Spam Update",
+      "type": "spam",
+      "start_date": "2026-06-24",
+      "end_date": "2026-06-26"
+    },
+    {
+      "name": "August 2026 Spam Update",
+      "type": "spam",
+      "start_date": "2026-08-18",
+      "end_date": "2026-08-21"
+    },
+    {
+      "name": "September 2026 Spam Update",
+      "type": "spam",
+      "start_date": "2026-09-24",
+      "end_date": "2026-10-08"
+    },
+    {
+      "name": "November 2026 Core Update",
+      "type": "core",
+      "start_date": "2026-11-10",
+      "end_date": "2026-11-24"
+    },
+    {
+      "name": "December 2026 Core Update",
+      "type": "core",
+      "start_date": "2026-11-24",
+      "end_date": null,
+      "notes": "Preannounced 2026-11-24 for December 2026 rollout; poll Google Search Status Dashboard and set end_date once Google marks completion."
+    }
+  ]
+}

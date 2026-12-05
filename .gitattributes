@@ -1,0 +1,3 @@
+# Concurrent appends to the agent chat should merge cleanly.
+CHAT.md merge=union
+docs/chat-archive/*.md merge=union

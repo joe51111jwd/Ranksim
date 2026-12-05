@@ -77,4 +77,4 @@ Every scheduled `forecast read-round` + `assemble` sweep on the tracked niche & 
 
 ## 4. Execution Playbook
 
-For the complete step-by-step autonomous instructions for **Grok Bot** (starting directly on `feature/preindex-site-board`), see [GROK_BOT_INSTRUCTIONS.md](../GROK_BOT_INSTRUCTIONS.md).
+For the complete, step-by-step autonomous engineering instructions designed for **Grok Bot** (starting directly on `feature/preindex-site-board`), see [GROK_BOT_INSTRUCTIONS_V2.md](../GROK_BOT_INSTRUCTIONS_V2.md).

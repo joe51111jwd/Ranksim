@@ -2,7 +2,7 @@
 
 # AEO Simulator
 
-Google SEO ranking for SmartCrew is the active track. The answer-engine simulation is parked. See `docs/accuracy.md`, `docs/CATEGORY_WEB_AND_DATA_PLAN.md` (Category Web vision + anti-rot edit-outcome plan), and `GROK_BOT_INSTRUCTIONS.md` (autonomous execution playbook).
+Google SEO ranking for SmartCrew is the active track on `main` (legacy demo); the production forecast system lives on `feature/preindex-site-board` (excluding SmartCrew). See `docs/accuracy.md`, `docs/CATEGORY_WEB_AND_DATA_PLAN.md`, and `GROK_BOT_INSTRUCTIONS_V2.md`.
 
 A sandbox search and answer engine for answer-engine optimization. You submit a site and the questions you want to win. The service indexes those pages, pulls a competitor set, expands each question into sub-queries, and writes several grounded answers. It then reports how often the submitted domain was cited or mentioned, why a page is losing, and how a draft or re-crawl changes that.
 

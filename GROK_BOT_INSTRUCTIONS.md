@@ -237,15 +237,31 @@ python -m aeo.ranksim serve --port 8765
 
 **Objective:** Mine **500–2,000 real, verified `(before_html, after_html, edit_diff -> rank_delta)` causal training examples THIS WEEK** — without waiting 6 months and without wasting money.
 
-### Task 2.1 — Generate the Locked 4-Niche 800-Query Panel (`data/panel_keywords.csv`)
-Build `data/panel_keywords.csv` (`query,niche,intent,cluster`) with **800 high-intent B2B SaaS queries** split across **4 locked verticals** (200 queries each, balanced across `category`, `best`, `alternative`, `comparison`, and `pricing` intents):
+### Task 2.1 — Discover REAL Competitors & REAL Searched Keywords (`src/aeo/ranksim/discover_panel.py`, `< $1.00` — ZERO Guessing!)
+**HARD RULE: NEVER invent or brainstorm fake queries or guessed competitor lists.** Every competitor domain and every query in `data/panel_keywords.csv` (`query,niche,intent,cluster,monthly_search_volume,source_domain`) MUST come directly from real Google search data:
 
-| Niche ID | Vertical | Count | Seed Domains / Competitors | Research Purpose |
+1. **Start from existing verified SmartCrew repo files (`$0`):**
+   - Load all **56 real Google top-10 competitor domains** from `smartcrew/competitors.csv` (`hcss.com`, `trimble.com`, `getonecrew.com`, `projul.com`, `foreman.co`, `exayard.com`, `knowify.com`, `agtek.com`, `fieldwire.com`, `rakenapp.com`, `cmicglobal.com`, `gradelog.com`, `dirtworksoftware.com`, `g2.com`, `capterra.com`, etc.).
+   - Load all **150 SmartCrew target queries** from `smartcrew/keywords.csv` as the core of Niche 1 (`civil_dirtworks`).
+2. **Discover the REAL overlapping competitors in Google (`POST /v3/dataforseo_labs/google/competitors_domain/live`, `$0.024`/call):**
+   - Run on 12 anchor domains (3 per niche below, `location_code=2840`, `language_code="en"`, `limit=25`) → total cost `~$0.29`.
+   - Keep the top real SaaS vendor competitors actually overlapping in Google organic search (excluding mega-directories from the keyword-seed list so we pull real buyer software terms, while still keeping directories in the SERP rankings!).
+   - Append newly discovered real competitors into `data/discovered_competitors.csv` (`domain,niche,intersections,avg_position,source=dfs_competitors_domain`) so the Category Web crawls the **exact companies actually competing in Google**.
+3. **Pull REAL searched keywords with verified US monthly volume (`POST /v3/dataforseo_labs/google/ranked_keywords/live`, `$0.012` + `$0.00012`/item ≈ `2.4¢` per 100 keywords):**
+   - For the top 5 real vendor domains in each of the 4 niches (20 domains total × 100 keywords ≈ **`$0.48` total**!), pull their real Google ranked keywords filtered strictly to:
+     - `location_code=2840`, `language_code="en"`, `item_types=["organic"]`
+     - `keyword_data.keyword_info.search_volume >= 50`
+     - Non-support/non-login commercial, category, `best`, `alternative`, `vs`, and `pricing` buyer queries.
+   - Deduplicate and select **200 real Google-searched queries per niche** (= **800 verified queries total**):
+
+| Niche ID | Vertical | Count | Verified Anchor Seeds (for `competitors_domain/live` + `ranked_keywords/live`) | Research Purpose |
 | --- | --- | --- | --- | --- |
-| `civil_dirtworks` | **Heavy Civil, Dirtworks & Excavation Software** | **200** | All **150 queries from `smartcrew/keywords.csv`** + 50 civil/earthworks estimating, crew scheduling & job costing queries (`hcss heavyjob`, `busybusy`, `clockshark`, `raken`, `exaktime`, `trimble`, `agtek`, `gradelog`) | **Primary product target** & held-out niche benchmark |
-| `field_service` | **Residential Field Service Management (FSM) SaaS** | **200** | `servicetitan`, `housecallpro`, `getjobber`, `fieldedge`, `workiz`, `servicefusion`, `golmn`, `singleops` (HVAC, plumbing, electrical, landscaping software, `X alternative`, `X vs Y`, `X pricing`) | **Highest B2B SaaS SEO edit velocity** → richest Wayback HTML diff density |
-| `construction_pm` | **General Construction PM, Takeoff & Estimating SaaS** | **200** | `procore`, `buildertrend`, `autodesk build`, `stackct`, `planswift`, `bluebeam`, `coconstruct`, `houzz pro`, `contractorforeman`, `redteam` | **Same directory rivals** (G2, Capterra, SoftwareAdvice, Reddit) + 80+ distinct vendor domains |
-| `fleet_cmms` | **Commercial Fleet, Telematics & Maintenance CMMS SaaS** | **200** | `samsara`, `gomotive`, `geotab`, `fleetio`, `upkeep`, `getmaintainx`, `fiixsoftware`, `limblecmms` (fleet tracking, equipment maintenance, CMMS alternatives & pricing) | **Strict domain-disjoint generalization control** (zero domain overlap with SmartCrew!) |
+| `civil_dirtworks` | **Heavy Civil, Dirtworks & Excavation Software** | **200** | All **150 queries from `smartcrew/keywords.csv`** + top 50 real volume-verified queries from `hcss.com`, `busybusy.com`, `rakenapp.com` (plus `smartcrew/competitors.csv`) | **Primary product target** & held-out niche benchmark |
+| `field_service` | **Residential Field Service Management (FSM) SaaS** | **200** | Top 200 real volume-verified queries from `servicetitan.com`, `housecallpro.com`, `getjobber.com` + their `competitors_domain/live` rivals | **Highest B2B SaaS SEO edit velocity** → richest Wayback HTML diff density |
+| `construction_pm` | **General Construction PM, Takeoff & Estimating SaaS** | **200** | Top 200 real volume-verified queries from `procore.com`, `buildertrend.com`, `stackct.com` + their `competitors_domain/live` rivals | **Same directory rivals** (G2, Capterra, SoftwareAdvice, Reddit) + 80+ distinct vendor domains |
+| `fleet_cmms` | **Commercial Fleet, Telematics & Maintenance CMMS SaaS** | **200** | Top 200 real volume-verified queries from `samsara.com`, `fleetio.com`, `getmaintainx.com` + their `competitors_domain/live` rivals | **Strict domain-disjoint generalization control** (zero domain overlap with SmartCrew!) |
+
+- Add CLI command: `python -m aeo.ranksim discover-panel --out data/panel_keywords.csv --dry-run` (total discovery cost `< $1.00`, cached on disk).
 
 ### Task 2.2 — DataForSEO Labs Historical SERP Puller (`src/aeo/ranksim/historical_serp.py`)
 - **Endpoint:** `POST https://api.dataforseo.com/v3/dataforseo_labs/google/historical_serps/live`

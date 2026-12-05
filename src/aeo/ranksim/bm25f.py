@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+from aeo._rust import get_rust_core
 from aeo.textutil import tokenize_for_search
 
 # Conventional field boosts for stage-1 retrieval, not Google's weights.
@@ -26,6 +27,13 @@ B_FIELD = 0.75
 
 def bm25f_scores(query: str, documents: list[dict[str, str]]) -> list[float]:
     """Score structured documents. Each document maps field name to text."""
+    rust = get_rust_core()
+    if rust is not None:
+        cleaned = [
+            {name: (document.get(name) or "") for name in FIELD_WEIGHTS}
+            for document in documents
+        ]
+        return rust.bm25f_scores(query, cleaned)
     query_terms = tokenize_for_search(query)
     scores = [0.0] * len(documents)
     if not query_terms or not documents:

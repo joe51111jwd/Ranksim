@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aeo._rust import get_rust_core
+
 MAX_CHARS = 900
 OVERLAP = 120
 MAX_CHUNKS = 40
@@ -22,6 +24,12 @@ def chunk_sections(
     overlap: int = OVERLAP,
     limit: int = MAX_CHUNKS,
 ) -> list[ChunkDraft]:
+    rust = get_rust_core()
+    if rust is not None:
+        return [
+            ChunkDraft(heading, text)
+            for heading, text in rust.chunk_sections(sections, max_chars, overlap, limit)
+        ]
     chunks: list[ChunkDraft] = []
     for heading, raw in sections:
         text = " ".join(raw.split())

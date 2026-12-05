@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from aeo._rust import get_rust_core
 from aeo.crawl.urls import domain_of
 
 
@@ -14,6 +15,9 @@ def pagerank(
     iterations: int = 30,
 ) -> dict[str, float]:
     """Standard PageRank. Nodes with no out-links pass mass evenly."""
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.pagerank(edges, damping, iterations)
     nodes: set[str] = set()
     outgoing: dict[str, set[str]] = defaultdict(set)
     for source, target in edges:
@@ -42,6 +46,13 @@ def pagerank(
 
 
 def domain_pagerank(edges: list[tuple[str, str]], **kwargs) -> dict[str, float]:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.domain_pagerank(
+            edges,
+            kwargs.get("damping", 0.85),
+            kwargs.get("iterations", 30),
+        )
     domain_edges = []
     for source, target in edges:
         left = domain_of(source)

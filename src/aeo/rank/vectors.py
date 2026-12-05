@@ -10,12 +10,16 @@ from __future__ import annotations
 import hashlib
 import math
 
+from aeo._rust import get_rust_core
 from aeo.textutil import tokenize_for_search
 
 DEFAULT_DIM = 64
 
 
 def cosine(left: list[float], right: list[float]) -> float:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.cosine(left, right)
     if len(left) != len(right):
         raise ValueError("vectors must have the same dimension")
     dot = 0.0
@@ -31,6 +35,9 @@ def cosine(left: list[float], right: list[float]) -> float:
 
 
 def l2_normalize(vector: list[float]) -> list[float]:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.l2_normalize(vector)
     norm = math.sqrt(sum(value * value for value in vector))
     if norm == 0.0:
         return vector
@@ -40,6 +47,9 @@ def l2_normalize(vector: list[float]) -> list[float]:
 def hash_embed(text: str, dim: int = DEFAULT_DIM) -> list[float]:
     if dim < 8:
         raise ValueError("embedding dim must be at least 8")
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.hash_embed(text, dim)
     vector = [0.0] * dim
     for token in tokenize_for_search(text):
         digest = hashlib.sha256(token.encode()).digest()
@@ -51,4 +61,7 @@ def hash_embed(text: str, dim: int = DEFAULT_DIM) -> list[float]:
 
 def format_vector_literal(vector: list[float]) -> str:
     """pgvector text input, e.g. ``[0.100000,-0.200000]``."""
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.format_vector_literal(vector)
     return "[" + ",".join(f"{value:.6f}" for value in vector) + "]"

@@ -159,6 +159,11 @@ def crawl_link_graph(
 
 
 def extract_anchors(html: str, base: str) -> list[tuple[str, str]]:
+    from aeo._rust import get_rust_core
+
+    rust = get_rust_core()
+    if rust is not None:
+        return list(rust.extract_anchors(html or "", base))
     soup = BeautifulSoup(html or "", "lxml")
     found: list[tuple[str, str]] = []
     seen: set[str] = set()

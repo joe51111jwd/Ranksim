@@ -42,15 +42,27 @@ STOPWORDS = frozenset(
 )
 
 
+from aeo._rust import get_rust_core
+
+
 def tokenize(text: str) -> list[str]:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.tokenize(text)
     return _TOKEN.findall(text.lower())
 
 
 def tokenize_for_search(text: str) -> list[str]:
-    return [token for token in tokenize(text) if token not in STOPWORDS and len(token) > 1]
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.tokenize_for_search(text)
+    return [token for token in _TOKEN.findall(text.lower()) if token not in STOPWORDS and len(token) > 1]
 
 
 def salient_terms(text: str) -> list[str]:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.salient_terms(text)
     seen: list[str] = []
     for token in tokenize_for_search(text):
         if len(token) < 3 or token in seen:
@@ -60,8 +72,14 @@ def salient_terms(text: str) -> list[str]:
 
 
 def word_count(text: str) -> int:
-    return len(tokenize(text))
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.word_count(text)
+    return len(_TOKEN.findall(text.lower()))
 
 
 def normalize_space(text: str) -> str:
+    rust = get_rust_core()
+    if rust is not None:
+        return rust.normalize_space(text)
     return " ".join(text.split())

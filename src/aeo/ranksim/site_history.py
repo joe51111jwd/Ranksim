@@ -1,6 +1,6 @@
 """Site history: the PREDICTED slot that did best in the accuracy lab.
 
-The accuracy lab (leave-one-search-out on the 16 SmartCrew searches) found one
+The accuracy lab (leave-one-search-out on 16 benchmark searches) found one
 signal that predicts where a page lands among a search's REAL Google results:
 how many of the project's OTHER searches list the page's site in their REAL top
 10. A pairwise logistic model on that single number put a hidden page closer to

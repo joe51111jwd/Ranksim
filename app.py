@@ -4,11 +4,11 @@ Run locally instead with:  python -m aeo.ranksim serve
 
 What this entry guarantees, whatever environment variables the host sets:
 - public_demo=True: only the synthetic demo (.example sites, labeled SYNTHETIC). No project creation,
-  no imports, no page fetching, no competitor edits, no historical SmartCrew data, no old /demo pages.
+  no imports, no page fetching, no competitor edits, no historical exports, no old /demo pages.
 - Every provider key is forced off, so nothing here can call a paid SERP or LLM API.
 - Data lives under /tmp (the only writable folder on Vercel). It is per server instance and is not
   durable: a saved draft test can disappear when the instance is recycled. The page says so.
-- smartcrew/ is excluded from the deployment by .vercelignore, so no private corpus is uploaded.
+- Local data/ folders are excluded from the deployment by .vercelignore, so no private corpus is uploaded.
 """
 
 from __future__ import annotations

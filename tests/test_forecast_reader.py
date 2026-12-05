@@ -161,10 +161,10 @@ def test_best_url_is_taken_from_a_pull_at_the_median_position():
 
 
 def test_excluded_sites_never_get_a_position():
-    pulls = [make_pull(str(i), with_filler({"smartcrewhq.com": 1, "x.com": 2})) for i in range(3)]
+    pulls = [make_pull(str(i), with_filler({"excluded-client.example": 1, "x.com": 2})) for i in range(3)]
     reading = build_clean_reading(pulls)
-    assert reading.position_of("smartcrewhq.com") == NT50
-    assert "smartcrewhq.com" not in reading.ranked_sites()
+    assert reading.position_of("excluded-client.example") == NT50
+    assert "excluded-client.example" not in reading.ranked_sites()
     assert reading.position_of("x.com") == 2
 
 
@@ -526,7 +526,7 @@ def serper_raw(query: str, links: list[tuple[int, str]], *, did_you_mean: str | 
 
 
 def test_load_serper_chunks(tmp_path):
-    links = [(1, "https://www.alpha.com/a"), (2, "https://smartcrewhq.com/x"), (3, "https://learn.beta.com/b")]
+    links = [(1, "https://www.alpha.com/a"), (2, "https://excluded-client.example/x"), (3, "https://learn.beta.com/b")]
     links += [(p, f"https://site{p}.com/") for p in range(4, 10)]
     items = [
         {"query": "q one", "start": "2026-11-19T14:37:55.250463-05:00", "end": "2026-11-19T14:37:56.8-05:00", "status": 200, "raw": serper_raw("q one", links)},
@@ -542,7 +542,7 @@ def test_load_serper_chunks(tmp_path):
     assert first.spec.location_code == 2840 and first.spec.device == "unspecified" and first.spec.depth == 10
     assert "no pinned city" in first.endpoint
     assert [(h.rank, h.site) for h in first.hits][:2] == [(1, "alpha.com"), (3, "beta.com")]  # rank 2 stays a gap
-    assert all(h.site != "smartcrewhq.com" for p in pulls for h in p.hits)
+    assert all(h.site != "excluded-client.example" for p in pulls for h in p.hits)
     assert first.partial is True  # 9 organic results for num=10
     assert first.raw_sha256 and first.raw_path.endswith("#items[0]")
     assert pulls[1].status_code == 429 and pulls[1].hits == ()
@@ -560,7 +560,7 @@ def test_load_the_committed_serper_pulls():
     assert len(pulls) == 70 and all(p.ok for p in pulls)
     assert len({p.pull_id for p in pulls}) == 70
     assert all(1 <= h.rank <= 10 for p in pulls for h in p.hits)
-    assert all(h.site != "smartcrewhq.com" for p in pulls for h in p.hits)
+    assert all(h.site != "excluded-client.example" for p in pulls for h in p.hits)
     assert all(p.requested_at.startswith("2026-11-19T19:") for p in pulls)
 
 
@@ -1333,9 +1333,9 @@ def test_excluded_sites_are_matched_after_normalising():
     from aeo.ranksim.forecast.reader import pull_site_positions, slot_sites
     from aeo.ranksim.forecast.types import is_excluded_site
 
-    assert is_excluded_site("www.SmartCrewHQ.com") and is_excluded_site("https://blog.smartcrewhq.com/x")
+    assert is_excluded_site("www.Excluded-Client.example") and is_excluded_site("https://blog.excluded-client.example/x")
     assert not is_excluded_site("example.com") and not is_excluded_site(None) and not is_excluded_site("")
-    hits = (OrganicHit(rank=1, url="https://www.smartcrewhq.com/", domain="www.smartcrewhq.com", site="www.SmartCrewHQ.com"),
+    hits = (OrganicHit(rank=1, url="https://www.excluded-client.example/", domain="www.excluded-client.example", site="www.Excluded-Client.example"),
             OrganicHit(rank=2, url="https://a.com/", domain="a.com", site="a.com"))
     pull = replace(make_pull("ex", good_sites()), hits=hits)
     assert pull_site_positions(pull) == {"a.com": 2}

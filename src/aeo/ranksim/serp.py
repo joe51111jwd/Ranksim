@@ -116,13 +116,15 @@ class SerpApiProvider(SerpProvider):
         if self._owns:
             self.client.close()
 
-    def search(self, query: str, count: int = 10) -> list[SerpHit]:
-        response = self.client.get(
-            SERPAPI_ENDPOINT,
-            params={"engine": "google", "q": query, "num": min(max(count, 1), 20), "api_key": self.api_key},
-        )
+    def capture_response(self, query: str, count: int) -> tuple[dict, dict]:
+        params = {"engine": "google", "q": query, "num": min(max(count, 1), 20)}
+        response = self.client.get(SERPAPI_ENDPOINT, params={**params, "api_key": self.api_key})
         response.raise_for_status()
-        return parse_serpapi(response.json(), count)
+        return response.json(), params
+
+    def search(self, query: str, count: int = 10) -> list[SerpHit]:
+        payload, _ = self.capture_response(query, count)
+        return parse_serpapi(payload, count)
 
 
 class DataForSeoProvider(SerpProvider):
@@ -140,15 +142,15 @@ class DataForSeoProvider(SerpProvider):
         if self._owns:
             self.client.close()
 
-    def search(self, query: str, count: int = 10) -> list[SerpHit]:
-        depth = min(max(count, 1), 20)
-        response = self.client.post(
-            DATAFORSEO_ENDPOINT,
-            auth=(self.login, self.password),
-            json=[{"keyword": query, "location_code": 2840, "language_code": "en", "depth": depth}],
-        )
+    def capture_response(self, query: str, count: int) -> tuple[dict, dict]:
+        params = {"keyword": query, "location_code": 2840, "language_code": "en", "depth": min(max(count, 1), 20)}
+        response = self.client.post(DATAFORSEO_ENDPOINT, auth=(self.login, self.password), json=[params])
         response.raise_for_status()
-        return parse_dataforseo(response.json(), count)
+        return response.json(), params
+
+    def search(self, query: str, count: int = 10) -> list[SerpHit]:
+        payload, _ = self.capture_response(query, count)
+        return parse_dataforseo(payload, count)
 
 
 def parse_serper(payload: dict, count: int) -> list[SerpHit]:
@@ -191,14 +193,19 @@ class SerperProvider(SerpProvider):
         if self._owns:
             self.client.close()
 
-    def search(self, query: str, count: int = 10) -> list[SerpHit]:
+    def capture_response(self, query: str, count: int) -> tuple[dict, dict]:
+        params = {"q": query, "num": min(max(count, 1), 20), "gl": "us", "hl": "en"}
         response = self.client.post(
             SERPER_ENDPOINT,
             headers={"X-API-KEY": self.api_key, "Content-Type": "application/json"},
-            json={"q": query, "num": min(max(count, 1), 20), "gl": "us", "hl": "en"},
+            json=params,
         )
         response.raise_for_status()
-        return parse_serper(response.json(), count)
+        return response.json(), params
+
+    def search(self, query: str, count: int = 10) -> list[SerpHit]:
+        payload, _ = self.capture_response(query, count)
+        return parse_serper(payload, count)
 
 
 class BraveFallbackProvider(SerpProvider):

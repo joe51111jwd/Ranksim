@@ -76,7 +76,6 @@ ROOT_ENV = "RANKSIM_PROJECTS_DIR"
 GOOGLE_KEYS = "SERPAPI_KEY, SERPER_API_KEY, or DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD"
 NOT_RUN_GOOGLE = f"not run: needs {GOOGLE_KEYS}"
 PULL_DATE_NOT_RECORDED = "pull date not recorded"
-SMARTCREW_SERP_SOURCE = "smartcrew/serp.csv (committed 2026-10-29, pull date not recorded)"
 FRESH_DAYS = 7
 THIN_SHARE = 0.5
 DEFAULT_MAX_SITE_PAGES = 60
@@ -211,6 +210,7 @@ class SearchResults:
     location: str | None = None
     language: str | None = None
     error: str = ""
+    surface: dict | None = None  # provider response evidence; absent from older organic-only snapshots
 
     @property
     def pulled_label(self) -> str:
@@ -242,6 +242,7 @@ class SearchResults:
             location=data.get("location"),
             language=data.get("language"),
             error=str(data.get("error") or ""),
+            surface=data.get("surface") if isinstance(data.get("surface"), dict) else None,
         )
 
 
@@ -994,8 +995,12 @@ def _pull_order(folder: Path) -> tuple[str, int]:
 
 
 def latest_google(project: Project) -> GoogleSnapshot | None:
-    for info in reversed(list_pulls(project)):
-        data = _read_json(project.dir / "pulls" / info.pull_id / "google.json")
+    pulls = project.dir / "pulls"
+    if not pulls.is_dir():
+        return None
+    # Read the newest completed capture without repeatedly loading all historical provider responses.
+    for directory in sorted((item for item in pulls.iterdir() if item.is_dir()), key=_pull_order, reverse=True):
+        data = _read_json(directory / "google.json")
         if data:
             return GoogleSnapshot.from_dict(data)
     return None
@@ -1027,12 +1032,19 @@ def project_status(project: Project) -> ProjectStatus:
         for search in project.searches:
             entry = by_search.get(search)
             results = entry.results if entry else []
+            captured = entry is not None and entry.surface is not None
+            issue = entry.error if entry else ""
+            if not results and not issue:
+                if captured:
+                    issue = "The captured response has no ranked organic URLs."
+                else:
+                    issue = NOT_RUN_GOOGLE
             coverage[search] = {
                 "results": len(results),
                 "stored": sum(1 for item in results if _key(item.url) in stored_keys) if report else None,
-                "pulled": entry.pulled_label if entry and results else None,
+                "pulled": entry.pulled_label if entry and (results or captured) else None,
                 "source": entry.source if entry else None,
-                "error": (entry.error if entry else NOT_RUN_GOOGLE) or ("" if results else NOT_RUN_GOOGLE),
+                "error": issue,
             }
     site_backtest = site_history_backtest(site_index(google, project.searches)) if google is not None else None
     return ProjectStatus(project=project.to_dict(), pulls=pulls, google=google, report=report, coverage=coverage, site_backtest=site_backtest)
@@ -1131,7 +1143,7 @@ def import_serp_csv(
         note=f"Imported from {path}. {source}.",
     )
     folder = project.dir / "pulls" / pull_id
-    _write_json(folder / "google.json", clean(snapshot.to_dict()))
+    _write_json(folder / "google.json", snapshot.to_dict())
     from aeo.ranksim.groundtruth import write_label_set
 
     kept = [row for row in labels if spelling.get(_fold(row.query)) is not None]
@@ -1169,8 +1181,6 @@ def _default_source(path: str | Path, pulled_at: str | None) -> str:
         relative = Path(path).resolve().relative_to(Path.cwd().resolve()).as_posix()
     except ValueError:
         relative = Path(path).as_posix()
-    if relative == "smartcrew/serp.csv" and pulled_at is None:
-        return SMARTCREW_SERP_SOURCE
     if pulled_at:
         return f"{relative} (Google positions seen {pulled_at})"
     return f"{relative} ({PULL_DATE_NOT_RECORDED})"
@@ -1337,7 +1347,7 @@ def pull(
 
         save_engines(folder, engines_snapshot)
     _save_engine_atomic(folder / "engine", engine)
-    _write_json(folder / "google.json", clean(snapshot.to_dict()))
+    _write_json(folder / "google.json", snapshot.to_dict())
     if snapshot.kind == "api":
         from aeo.ranksim.groundtruth import SerpLabel, write_label_set
 
@@ -1415,7 +1425,7 @@ def _google_step(project, settings, previous, pull_id, depth, skip_google, serp_
     if not skip_google:
         provider, reason = _google_provider(settings, serp_provider)
     if provider is None:
-        carried = [by_previous[search] for search in project.searches if search in by_previous and by_previous[search].results]
+        carried = [by_previous[search] for search in project.searches if search in by_previous and (by_previous[search].results or by_previous[search].surface)]
         if not carried:
             borrowed = borrow_real_results(project)
             if borrowed:
@@ -1444,7 +1454,7 @@ def _google_step(project, settings, previous, pull_id, depth, skip_google, serp_
         searches = []
         for search in project.searches:
             entry = by_previous.get(search)
-            if entry is not None and entry.results:
+            if entry is not None and (entry.results or entry.surface):
                 searches.append(copy.deepcopy(entry))
             else:
                 searches.append(SearchResults(search=search, results=[], source="", provider="", pulled_at=None, error=NOT_RUN_GOOGLE))
@@ -1543,11 +1553,17 @@ def _pull_google(project, provider, by_previous, depth, emit) -> list[SearchResu
     def one(search: str) -> SearchResults:
         stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
         try:
+            capture = getattr(provider, "capture_response", None)
+            if callable(capture):
+                from aeo.ranksim.preindex_serp import live_search_results
+
+                payload, parameters = capture(search, depth)
+                return live_search_results(provider.name, payload, parameters, search, stamp)
             hits = provider.search(search, depth)
         except Exception as exc:  # noqa: BLE001 - one failed search must not end the pull
             error = _safe_error(exc)
             earlier = by_previous.get(search)
-            if earlier is not None and earlier.results:
+            if earlier is not None and (earlier.results or earlier.surface):
                 kept = copy.deepcopy(earlier)
                 kept.error = f"fresh pull failed ({error}); kept the earlier REAL results pulled {earlier.pulled_label}"
                 return kept
@@ -3610,11 +3626,13 @@ def _new_pull_id(project: Project, now: datetime | None) -> str:
     pulls_dir = project.dir / "pulls"
     candidate = base
     counter = 2
-    while (pulls_dir / candidate).exists():
-        candidate = f"{base}-{counter}"
-        counter += 1
-    (pulls_dir / candidate).mkdir(parents=True, exist_ok=False)
-    return candidate
+    while True:
+        try:
+            (pulls_dir / candidate).mkdir(parents=True, exist_ok=False)
+            return candidate
+        except FileExistsError:
+            candidate = f"{base}-{counter}"
+            counter += 1
 
 
 def _drop_empty(folder: Path) -> None:

@@ -68,7 +68,7 @@
 | absd | 97 of 101 | 1.237 | 1.793 | -0.556 [-1.116, +0.091] | 0.000 / 0.052 |
 | crossed | 97 of 101 | 0.144 | 0.241 | -0.096 [-0.182, +0.003] | 0.000 / 0.018 |
 
-Interior material rows: agtek.com/products/underground [best excavation software] 2026-11-13>2026-11-16 4->2; agtek.com/solutions/takeoff [all in 1 dirt work software] 2026-11-13>2026-11-16 3->1; agtek.com/solutions/takeoff [all in one dirt work software] 2026-11-13>2026-11-16 3->2; agtek.com/solutions/takeoff [best all in 1 dirt work software] 2026-11-13>2026-11-16 4->6; agtek.com/solutions/takeoff [best all in one dirt work software] 2026-11-13>2026-11-16 5->6; bidsyncai.com/blog/heavy-civil-construction-software [all in one heavy civil software] 2026-11-13>2026-11-16 6->11; ownrops.com/guides/best-land-clearing-software [dirt work software with crm] 2026-11-13>2026-11-16 10->11; www.hcss.com/products/construction-project-management-software [hcss heavyjob alternative] 2026-11-13>2026-11-16 2->2; www.smartcrewhq.com/all-in-one-dirt-work [all in 1 dirt work software] 2026-11-09>2026-11-11 8->9; www.smartcrewhq.com/all-in-one-dirt-work [all in 1 dirt work software] 2026-11-11>2026-11-13 9->9; www.smartcrewhq.com/all-in-one-dirt-work [best all-in-one dirtworks software] 2026-11-11>2026-11-13 5->10; www.smartcrewhq.com/all-in-one-dirt-work-software [best all-in-one dirtworks software] 2026-11-09>2026-11-11 3->1; www.smartcrewhq.com/all-in-one-dirt-work-software [all in one dirtwork software] 2026-11-11>2026-11-16 4->10; www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors [dirt work management software] 2026-11-09>2026-11-11 6->7; www.smartcrewhq.com/compare/hcss-heavybid-alternative [hcss heavybid alternative] 2026-11-09>2026-11-11 10->9; www.smartcrewhq.com/dirt-work-software-with-crm [dirt work software with crm] 2026-11-09>2026-11-11 2->6
+Interior material rows: agtek.com/products/underground [best excavation software] 2026-11-13>2026-11-16 4->2; agtek.com/solutions/takeoff [all in 1 dirt work software] 2026-11-13>2026-11-16 3->1; agtek.com/solutions/takeoff [all in one dirt work software] 2026-11-13>2026-11-16 3->2; agtek.com/solutions/takeoff [best all in 1 dirt work software] 2026-11-13>2026-11-16 4->6; agtek.com/solutions/takeoff [best all in one dirt work software] 2026-11-13>2026-11-16 5->6; bidsyncai.com/blog/heavy-civil-construction-software [all in one heavy civil software] 2026-11-13>2026-11-16 6->11; ownrops.com/guides/best-land-clearing-software [dirt work software with crm] 2026-11-13>2026-11-16 10->11; www.hcss.com/products/construction-project-management-software [hcss heavyjob alternative] 2026-11-13>2026-11-16 2->2; www.site-client.example/all-in-one-dirt-work [all in 1 dirt work software] 2026-11-09>2026-11-11 8->9; www.site-client.example/all-in-one-dirt-work [all in 1 dirt work software] 2026-11-11>2026-11-13 9->9; www.site-client.example/all-in-one-dirt-work [best all-in-one dirtworks software] 2026-11-11>2026-11-13 5->10; www.site-client.example/all-in-one-dirt-work-software [best all-in-one dirtworks software] 2026-11-09>2026-11-11 3->1; www.site-client.example/all-in-one-dirt-work-software [all in one dirtwork software] 2026-11-11>2026-11-16 4->10; www.site-client.example/blog/best-software-small-dirt-work-contractors [dirt work management software] 2026-11-09>2026-11-11 6->7; www.site-client.example/compare/hcss-heavybid-alternative [hcss heavybid alternative] 2026-11-09>2026-11-11 10->9; www.site-client.example/dirt-work-software-with-crm [dirt work software with crm] 2026-11-09>2026-11-11 2->6
 
 ## Q1 dose bins (edit tokens) vs no change
 
@@ -189,13 +189,13 @@ Examples of substantive title events:
 - 2026-11-06>2026-11-09: https://www.fieldwire.com/blog/best-construction-management-software: '13 Best Construction Management Software (2026 Comparison)' -> '13 Best Construction Management Software in 2026'
 - 2026-11-06>2026-11-09: https://www.hcss.com/: 'HCSS' -> 'HCSS: Construction Software for Contractors of Every Size' (title shown before)
 - 2026-11-06>2026-11-09: https://www.ingenious.build/blog-posts/best-civil-project-management-software: 'Best Civil Construction Project Management Software (2026 Guide)' -> 'Top Civil Construction Project Management Software (2026)'
-- 2026-11-09>2026-11-11: https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors: 'Best All-in-One Software for Small Dirtwork Contractors (2026)' -> 'Best all-in-one software for small dirtwork contractors'
+- 2026-11-09>2026-11-11: https://www.site-client.example/blog/best-software-small-dirt-work-contractors: 'Best All-in-One Software for Small Dirtwork Contractors (2026)' -> 'Best all-in-one software for small dirtwork contractors'
 - 2026-11-11>2026-11-13: https://www.explorer-software.com/erp/contractor-types/heavy-civil-contractor: 'Eclipse ERP - Heavy Civil Contractor' -> 'Construction Software for Heavy Civil Contractors | Eclipse ERP'
 - 2026-11-13>2026-11-16: https://agtek.com/solutions/takeoff: 'Construction Takeoff Software for Earthworks and Excavation' -> 'Earthworks Takeoff Software for Construction'
 - 2026-11-13>2026-11-16: https://www.fieldwire.com/blog/best-construction-management-software: '13 Best Construction Management Software (2026 Comparison)' -> '13 Best Construction Management Software in 2026' (title shown before)
 - 2026-11-13>2026-11-16: https://www.hcss.com/products/construction-project-management-software: 'Construction Management Software | HeavyJob' -> 'Construction Field & Project Management Software'
 - 2026-11-13>2026-11-16: https://www.explorer-software.com/erp/contractor-types/heavy-civil-contractor: 'Construction Software for Heavy Civil Contractors | Eclipse ERP' -> 'Eclipse ERP - Heavy Civil Contractor' (title shown before)
-- 2026-11-16>2026-11-17: https://www.smartcrewhq.com/compare/hcss-alternative: 'hcss alternative' -> 'HCSS Alternative: Read This Before You Sign'
+- 2026-11-16>2026-11-17: https://www.site-client.example/compare/hcss-alternative: 'hcss alternative' -> 'HCSS Alternative: Read This Before You Sign'
 
 Totals: {"units": 1282, "title_stable_units": 1282, "reindex_events": 15, "title_events": 14, "date_value_events": 1, "display_title_events": 90, "verified_units": 233, "reindex_events_verified": 0, "event_urls": 10, "event_sites": 8, "strict_events": 12, "strict_event_urls": 9, "strict_event_sites": 8, "title_events_seen_before": 3}
 
@@ -230,26 +230,26 @@ Labels per pulled day: O = SERP title matches the old tag only, N = new tag only
 | https://agtek.com/products/underground | 2026-11-13 > 2026-11-16 | Underground Utility & Excavation Takeoff Software - AGTEK | Underground Utility Estimating Software - AGTEK | 1 | 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
 | https://agtek.com/solutions/takeoff | 2026-11-13 > 2026-11-16 | Construction Takeoff Software / Earthworks Takeoff Guide-AGTEK - AGTEK | Earthworks Takeoff Software for Construction - AGTEK | 12 | 2026-11-16, 2026-11-17 | 2026-11-16 | 0 | 2026-11-13>2026-11-16 | SERP took the new tag |
 | https://www.hcss.com/products/construction-project-management-software | 2026-11-13 > 2026-11-16 | Construction Management Software / HeavyJob | Construction Field & Project Management Software / HeavyJob | 8 | 2026-11-16, 2026-11-17 | 2026-11-16 | 0 | 2026-11-13>2026-11-16 | SERP took the new tag |
-| https://www.smartcrewhq.com/all-in-one-dirt-work | 2026-11-09 > 2026-11-11 | Best all in one dirtworks software | Best All in One Dirtworks Software (2026): Honest Contractor Guide | 11 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
-| https://www.smartcrewhq.com/all-in-one-dirt-work | 2026-11-11 > 2026-11-13 | Best All in One Dirtworks Software (2026): Honest Contractor Guide | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 11 | 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
-| https://www.smartcrewhq.com/all-in-one-dirt-work-software | 2026-11-09 > 2026-11-11 | Best all in one dirtworks software | Best All in One Dirtworks Software (2026): Honest Contractor Guide | 6 | 2026-11-11, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
-| https://www.smartcrewhq.com/all-in-one-dirt-work-software | 2026-11-11 > 2026-11-16 | Best All in One Dirtworks Software (2026): Honest Contractor Guide | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 6 | 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
-| https://www.smartcrewhq.com/best-all-in-one-dirt-work-software | 2026-11-09 > 2026-11-13 | Best all in one dirtworks software | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 6 | 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
-| https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors | 2026-11-09 > 2026-11-11 | Best dirt work software for small companies | Best Dirt Work Software for Small Companies (2026) | 5 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None | 2026-11-09>2026-11-11 | SERP shows neither tag |
-| https://www.smartcrewhq.com/compare/hcss-heavybid-alternative | 2026-11-09 > 2026-11-11 | HCSS HeavyBid alternative | HCSS HeavyBid Alternative? Keep HeavyBid, Fix the Field | 5 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
-| https://www.smartcrewhq.com/dirt-work-software-with-crm | 2026-11-09 > 2026-11-11 | Dirt work software with CRM | Dirt Work Software With CRM: Leads to Crew in One App | 2 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
+| https://www.site-client.example/all-in-one-dirt-work | 2026-11-09 > 2026-11-11 | Best all in one dirtworks software | Best All in One Dirtworks Software (2026): Honest Contractor Guide | 11 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
+| https://www.site-client.example/all-in-one-dirt-work | 2026-11-11 > 2026-11-13 | Best All in One Dirtworks Software (2026): Honest Contractor Guide | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 11 | 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
+| https://www.site-client.example/all-in-one-dirt-work-software | 2026-11-09 > 2026-11-11 | Best all in one dirtworks software | Best All in One Dirtworks Software (2026): Honest Contractor Guide | 6 | 2026-11-11, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
+| https://www.site-client.example/all-in-one-dirt-work-software | 2026-11-11 > 2026-11-16 | Best All in One Dirtworks Software (2026): Honest Contractor Guide | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 6 | 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
+| https://www.site-client.example/best-all-in-one-dirt-work-software | 2026-11-09 > 2026-11-13 | Best all in one dirtworks software | Best All-in-One Dirtwork and Heavy Civil Software (2026) | 6 | 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP shows neither tag |
+| https://www.site-client.example/blog/best-software-small-dirt-work-contractors | 2026-11-09 > 2026-11-11 | Best dirt work software for small companies | Best Dirt Work Software for Small Companies (2026) | 5 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None | 2026-11-09>2026-11-11 | SERP shows neither tag |
+| https://www.site-client.example/compare/hcss-heavybid-alternative | 2026-11-09 > 2026-11-11 | HCSS HeavyBid alternative | HCSS HeavyBid Alternative? Keep HeavyBid, Fix the Field | 5 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
+| https://www.site-client.example/dirt-work-software-with-crm | 2026-11-09 > 2026-11-11 | Dirt work software with CRM | Dirt Work Software With CRM: Leads to Crew in One App | 2 | 2026-11-11, 2026-11-13, 2026-11-16, 2026-11-17 | None | None |  | SERP still shows the old tag |
 
 - https://agtek.com/products/underground (2026-11-13 > 2026-11-16): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 old; 2026-11-17 old
 - https://agtek.com/solutions/takeoff (2026-11-13 > 2026-11-16): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 new; 2026-11-17 new
 - https://www.hcss.com/products/construction-project-management-software (2026-11-13 > 2026-11-16): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 new; 2026-11-17 new
-- https://www.smartcrewhq.com/all-in-one-dirt-work (2026-11-09 > 2026-11-11): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
-- https://www.smartcrewhq.com/all-in-one-dirt-work (2026-11-11 > 2026-11-13): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
-- https://www.smartcrewhq.com/all-in-one-dirt-work-software (2026-11-09 > 2026-11-11): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-16 neither/old; 2026-11-17 neither
-- https://www.smartcrewhq.com/all-in-one-dirt-work-software (2026-11-11 > 2026-11-16): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-16 neither; 2026-11-17 neither
-- https://www.smartcrewhq.com/best-all-in-one-dirt-work-software (2026-11-09 > 2026-11-13): 2026-11-06 neither; 2026-11-09 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
-- https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors (2026-11-09 > 2026-11-11): 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
-- https://www.smartcrewhq.com/compare/hcss-heavybid-alternative (2026-11-09 > 2026-11-11): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 old; 2026-11-17 old
-- https://www.smartcrewhq.com/dirt-work-software-with-crm (2026-11-09 > 2026-11-11): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 old; 2026-11-17 old
+- https://www.site-client.example/all-in-one-dirt-work (2026-11-09 > 2026-11-11): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
+- https://www.site-client.example/all-in-one-dirt-work (2026-11-11 > 2026-11-13): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
+- https://www.site-client.example/all-in-one-dirt-work-software (2026-11-09 > 2026-11-11): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-16 neither/old; 2026-11-17 neither
+- https://www.site-client.example/all-in-one-dirt-work-software (2026-11-11 > 2026-11-16): 2026-11-06 neither; 2026-11-09 neither; 2026-11-11 neither; 2026-11-16 neither; 2026-11-17 neither
+- https://www.site-client.example/best-all-in-one-dirt-work-software (2026-11-09 > 2026-11-13): 2026-11-06 neither; 2026-11-09 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
+- https://www.site-client.example/blog/best-software-small-dirt-work-contractors (2026-11-09 > 2026-11-11): 2026-11-09 neither; 2026-11-11 neither; 2026-11-13 neither; 2026-11-16 neither; 2026-11-17 neither
+- https://www.site-client.example/compare/hcss-heavybid-alternative (2026-11-09 > 2026-11-11): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 old; 2026-11-17 old
+- https://www.site-client.example/dirt-work-software-with-crm (2026-11-09 > 2026-11-11): 2026-11-06 old; 2026-11-09 old; 2026-11-11 old; 2026-11-13 old; 2026-11-16 old; 2026-11-17 old
 
 Material rows vs SERP event in the same window: {"event|moved": 5, "event|static": 1, "no event|moved": 8, "no event|static": 1, "not shown both days|moved": 4, "not shown both days|static": 9}
 
@@ -278,21 +278,21 @@ Patterns (same, next, next2; M moved, - static, ? no later day): {"M-?": 7, "--?
 - bidsyncai.com/blog/heavy-civil-construction-software [all in one heavy civil software] fetch window 2026-11-13>2026-11-16: 6 -> 11 -> 11 -> None
 - ownrops.com/guides/best-land-clearing-software [dirt work software with crm] fetch window 2026-11-13>2026-11-16: 10 -> 11 -> 11 -> None
 - www.hcss.com/products/construction-project-management-software [hcss heavyjob alternative] fetch window 2026-11-13>2026-11-16: 2 -> 2 -> 2 -> None
-- www.smartcrewhq.com/all-in-one-dirt-work [all in 1 dirt work software] fetch window 2026-11-09>2026-11-11: 8 -> 9 -> 9 -> 6
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirt work management software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 11
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirt work software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 6
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirtwork software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 8 -> 11
-- www.smartcrewhq.com/all-in-one-dirt-work [all in 1 dirt work software] fetch window 2026-11-11>2026-11-13: 9 -> 9 -> 6 -> 6
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirt work management software] fetch window 2026-11-11>2026-11-13: 11 -> 11 -> 11 -> 11
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirt work software] fetch window 2026-11-11>2026-11-13: 11 -> 11 -> 6 -> 6
-- www.smartcrewhq.com/all-in-one-dirt-work [all in one dirtwork software] fetch window 2026-11-11>2026-11-13: 11 -> 8 -> 11 -> 5
-- www.smartcrewhq.com/all-in-one-dirt-work [best all-in-one dirtworks software] fetch window 2026-11-11>2026-11-13: 5 -> 10 -> 2 -> 2
-- www.smartcrewhq.com/all-in-one-dirt-work-software [best all in one dirt work management software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 11
-- www.smartcrewhq.com/all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-09>2026-11-11: 3 -> 1 -> 11 -> 1
-- www.smartcrewhq.com/all-in-one-dirt-work-software [all in one dirtwork software] fetch window 2026-11-11>2026-11-16: 4 -> 10 -> 1 -> None
-- www.smartcrewhq.com/all-in-one-dirt-work-software [best all in one dirt work management software] fetch window 2026-11-11>2026-11-16: 11 -> 11 -> 11 -> None
-- www.smartcrewhq.com/all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-11>2026-11-16: 1 -> 1 -> 1 -> None
-- www.smartcrewhq.com/best-all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-09>2026-11-13: 1 -> 2 -> 11 -> 11
-- www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors [dirt work management software] fetch window 2026-11-09>2026-11-11: 6 -> 7 -> 11 -> 11
-- www.smartcrewhq.com/compare/hcss-heavybid-alternative [hcss heavybid alternative] fetch window 2026-11-09>2026-11-11: 10 -> 9 -> 11 -> 6
-- www.smartcrewhq.com/dirt-work-software-with-crm [dirt work software with crm] fetch window 2026-11-09>2026-11-11: 2 -> 6 -> 2 -> 2
+- www.site-client.example/all-in-one-dirt-work [all in 1 dirt work software] fetch window 2026-11-09>2026-11-11: 8 -> 9 -> 9 -> 6
+- www.site-client.example/all-in-one-dirt-work [all in one dirt work management software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 11
+- www.site-client.example/all-in-one-dirt-work [all in one dirt work software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 6
+- www.site-client.example/all-in-one-dirt-work [all in one dirtwork software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 8 -> 11
+- www.site-client.example/all-in-one-dirt-work [all in 1 dirt work software] fetch window 2026-11-11>2026-11-13: 9 -> 9 -> 6 -> 6
+- www.site-client.example/all-in-one-dirt-work [all in one dirt work management software] fetch window 2026-11-11>2026-11-13: 11 -> 11 -> 11 -> 11
+- www.site-client.example/all-in-one-dirt-work [all in one dirt work software] fetch window 2026-11-11>2026-11-13: 11 -> 11 -> 6 -> 6
+- www.site-client.example/all-in-one-dirt-work [all in one dirtwork software] fetch window 2026-11-11>2026-11-13: 11 -> 8 -> 11 -> 5
+- www.site-client.example/all-in-one-dirt-work [best all-in-one dirtworks software] fetch window 2026-11-11>2026-11-13: 5 -> 10 -> 2 -> 2
+- www.site-client.example/all-in-one-dirt-work-software [best all in one dirt work management software] fetch window 2026-11-09>2026-11-11: 11 -> 11 -> 11 -> 11
+- www.site-client.example/all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-09>2026-11-11: 3 -> 1 -> 11 -> 1
+- www.site-client.example/all-in-one-dirt-work-software [all in one dirtwork software] fetch window 2026-11-11>2026-11-16: 4 -> 10 -> 1 -> None
+- www.site-client.example/all-in-one-dirt-work-software [best all in one dirt work management software] fetch window 2026-11-11>2026-11-16: 11 -> 11 -> 11 -> None
+- www.site-client.example/all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-11>2026-11-16: 1 -> 1 -> 1 -> None
+- www.site-client.example/best-all-in-one-dirt-work-software [best all-in-one dirtworks software] fetch window 2026-11-09>2026-11-13: 1 -> 2 -> 11 -> 11
+- www.site-client.example/blog/best-software-small-dirt-work-contractors [dirt work management software] fetch window 2026-11-09>2026-11-11: 6 -> 7 -> 11 -> 11
+- www.site-client.example/compare/hcss-heavybid-alternative [hcss heavybid alternative] fetch window 2026-11-09>2026-11-11: 10 -> 9 -> 11 -> 6
+- www.site-client.example/dirt-work-software-with-crm [dirt work software with crm] fetch window 2026-11-09>2026-11-11: 2 -> 6 -> 2 -> 2

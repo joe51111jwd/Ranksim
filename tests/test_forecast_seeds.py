@@ -146,7 +146,7 @@ def test_validate_errors_and_warnings():
     assert "c.example lists the search 'X ' twice" in text
     assert not any("d.example has" in error for error in check.errors)
     assert any("d.example has 9 pages" in warning for warning in check.warnings)
-    excluded = manifest(site("smartcrewhq.com")).validate()
+    excluded = manifest(site("excluded-client.example")).validate()
     assert any("excluded" in error for error in excluded.errors)
     wrong_metric = manifest(site("e.example", searches=(SeedSearch("x", "easy", 1.0, "other"),))).validate()
     assert any("not the manifest metric" in error for error in wrong_metric.errors)

@@ -42,7 +42,7 @@
     "observed_on": "2026-11-11",
     "organic_rows": 296,
     "positions_file": "outcome_serp.csv",
-    "positions_sha256": "3bda2449a497fcb2ecaf0876a0eafe6c50de1a894f39c8b4733ec3d00d3b9fd0",
+    "positions_sha256": "03e90aadc571a3384e6ab5740b7cebc5e86114e947e1750013e57d03003a0fbf",
     "request_window": {
       "params": {
         "gl": "us",

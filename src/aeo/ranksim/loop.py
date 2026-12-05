@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from aeo.crawl.extract import extract_html
 from aeo.crawl.urls import domain_of, normalize_url
-from aeo.ranksim import OUR_DOMAIN
+from aeo.ranksim import is_target_domain, resolve_target_domain
 from aeo.ranksim.features import PageDoc
 from aeo.ranksim.keywords import Keyword
 from aeo.ranksim.score import HAND_WEIGHTS, best_our_position, fit_weights, score_pages
@@ -65,12 +65,18 @@ class QueryDelta:
     feature_moves: list[str] = field(default_factory=list)
 
 
-def is_our_url(url: str) -> bool:
-    host = domain_of(url)
-    return host == OUR_DOMAIN or host.endswith("." + OUR_DOMAIN)
+def is_our_url(url: str, target_domain: str | None = None) -> bool:
+    return is_target_domain(url, target_domain)
 
 
-def page_from_html(url: str, html: str, *, fetch_ms: float | None = None, is_ours: bool | None = None) -> PageDoc:
+def page_from_html(
+    url: str,
+    html: str,
+    *,
+    fetch_ms: float | None = None,
+    is_ours: bool | None = None,
+    target_domain: str | None = None,
+) -> PageDoc:
     extracted = extract_html(html or "", url)
     headings = " ".join(str(item.get("text") or "") for item in extracted.headings)
     schema_types = _schema_types(extracted.schema_objects)
@@ -87,11 +93,11 @@ def page_from_html(url: str, html: str, *, fetch_ms: float | None = None, is_our
         fetch_ms=fetch_ms,
         updated=extracted.updated or extracted.published,
         authority=None,
-        is_ours=is_our_url(url) if is_ours is None else is_ours,
+        is_ours=is_our_url(url, target_domain) if is_ours is None else is_ours,
     )
 
 
-def page_from_row(row: RsPage) -> PageDoc:
+def page_from_row(row: RsPage, target_domain: str | None = None) -> PageDoc:
     return PageDoc(
         url=row.url,
         title=row.title or "",
@@ -105,7 +111,7 @@ def page_from_row(row: RsPage) -> PageDoc:
         fetch_ms=row.fetch_ms,
         updated=row.updated_label,
         authority=row.authority,
-        is_ours=is_our_url(row.url),
+        is_ours=is_our_url(row.url, target_domain),
     )
 
 
@@ -298,6 +304,7 @@ def run_test(
     replaces: str | None = None,
     today: date | None = None,
     source_label: str = "",
+    target_domain: str | None = None,
 ) -> list[QueryDelta]:
     stored = latest_weights(session)
     weights = stored.weights_json if stored else HAND_WEIGHTS
@@ -305,6 +312,7 @@ def run_test(
     synthetic = bool(stored.synthetic) if stored else False
     is_google = bool(stored.is_google) if stored else False
     target_url = normalize_url(replaces) if replaces else new_page.url
+    resolved_domain = resolve_target_domain(target_domain) or domain_of(target_url)
     ours = PageDoc(
         url=target_url,
         title=new_page.title,
@@ -337,8 +345,8 @@ def run_test(
                 )
             )
             continue
-        before_pages = _candidates(session, hits, replacement=None)
-        after_pages = _candidates(session, hits, replacement=ours)
+        before_pages = _candidates(session, hits, replacement=None, target_domain=resolved_domain)
+        after_pages = _candidates(session, hits, replacement=ours, target_domain=resolved_domain)
         intent = intents.get(keyword.query, keyword.intent)
         before_scored = score_pages(keyword.query, intent, before_pages, weights, today)
         after_scored = score_pages(keyword.query, intent, after_pages, weights, today)
@@ -357,7 +365,7 @@ def run_test(
             moves = feature_moves(keyword.query, intent, before_ours, ours, peers, today=today, weights=weights)
         note = "Predicted position on our index. Not a live Google rank."
         if before_pos is None:
-            note = "SmartCrew was not in the stored results. Before position is blank. " + note
+            note = "Target site was not in the stored results. Before position is blank. " + note
         deltas.append(
             QueryDelta(
                 query=keyword.query,
@@ -404,12 +412,13 @@ def track_ranks(
     *,
     depth: int = 10,
     checked_on: str | None = None,
+    target_domain: str | None = None,
 ) -> list[RsRankCheck]:
     day = checked_on or date.today().isoformat()
     rows: list[RsRankCheck] = []
     for keyword in keywords:
         hits = provider.search(keyword.query, depth)
-        ours = [hit for hit in hits if is_our_url(hit.url)]
+        ours = [hit for hit in hits if is_our_url(hit.url, target_domain)]
         best = min(ours, key=lambda hit: hit.position) if ours else None
         rows.append(
             RsRankCheck(
@@ -465,7 +474,13 @@ def competitor_gaps(query: str, ours: PageDoc, competitors: list[PageDoc]) -> li
     return gaps
 
 
-def _candidates(session: Session, hits: list, replacement: PageDoc | None) -> list[PageDoc]:
+def _candidates(
+    session: Session,
+    hits: list,
+    replacement: PageDoc | None,
+    *,
+    target_domain: str | None = None,
+) -> list[PageDoc]:
     pages: list[PageDoc] = []
     replaced = False
     for hit in hits:
@@ -481,10 +496,15 @@ def _candidates(session: Session, hits: list, replacement: PageDoc | None) -> li
         row = page_by_url(session, url)
         if row is None or row.status != "fetched":
             pages.append(
-                PageDoc(url=url, title=getattr(hit, "title", "") or "", body=getattr(hit, "snippet", "") or "", is_ours=is_our_url(url))
+                PageDoc(
+                    url=url,
+                    title=getattr(hit, "title", "") or "",
+                    body=getattr(hit, "snippet", "") or "",
+                    is_ours=is_our_url(url, target_domain),
+                )
             )
             continue
-        pages.append(page_from_row(row))
+        pages.append(page_from_row(row, target_domain=target_domain))
     if replacement is not None and not replaced:
         pages.append(replacement)
     return pages

@@ -5,7 +5,7 @@ is PREDICTED. It is never reported as accuracy, never mixed with seed, pilot or
 backtest results, and never used as training data for a model that is graded
 on real outcomes. Every pull says SYNTHETIC in `status_message`, every truth row
 carries the label SYNTHETIC, and every dated list names a `synthetic-` source.
-No SmartCrew data is read or imitated. Sites live under the reserved `.example`
+No excluded client data is read or imitated. Sites live under the reserved `.example`
 top-level domain, so no synthetic site can be a real one.
 
 The model (the latent score of docs/plan and the master plan section 2.1):

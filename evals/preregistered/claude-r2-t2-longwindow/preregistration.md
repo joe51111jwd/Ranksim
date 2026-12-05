@@ -1,6 +1,6 @@
 # Pre-registration: round 2 loop 1, Target 2 Instrument B, long-window edit test (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the SmartCrew PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2 and the docstring of `scripts/claude/r2_t2_longwindow.py`. Nothing is new and nothing is tuned.
+Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the ClientSite PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2 and the docstring of `scripts/claude/r2_t2_longwindow.py`. Nothing is new and nothing is tuned.
 
 This file freezes the instrument only. It cannot be scored before 2026-12-03: the script refuses a `--max-date` before that day, because no change seen by the daily re-fetch (fetch day B on or after 2026-11-19) has 14 days of later pulls until then.
 

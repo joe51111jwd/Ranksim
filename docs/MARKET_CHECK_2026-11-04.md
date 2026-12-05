@@ -166,7 +166,7 @@ That corner is crowded and well funded, so don't make it your pitch.
 | New-page forecasts | 200+ pages predicted before publishing, on 20+ sites. At 90 days, its "top 10, yes or no" calls beat simple guessing, and "70% likely" turns out right about 70% of the time. Median miss of 5 positions or less for pages that reach the top 20 | This is the claim buyers hear |
 | Edits actually help | 50+ live pages edited, compared against similar unedited pages. Calls the direction of change (up or down) right at least 65% of the time, beating "nothing changes" | The only way to back up "edit and re-test" |
 | Launch check | 5 to 10 paid sign-offs at $2.5K+, with predicted and actual changes published at 30 and 90 days. At least one loss flagged that a crawler missed | Proves the strongest wedge |
-| Demand beyond SmartCrew | 10+ paying customers; 3+ agencies on monthly plans; fewer than 4% cancelling per month; at least 2 tests per account per month in months 2 and 3 | Shows it isn't a one-customer, one-off tool |
+| Demand beyond first design partner | 10+ paying customers; 3+ agencies on monthly plans; fewer than 4% cancelling per month; at least 2 tests per account per month in months 2 and 3 | Shows it isn't a one-customer, one-off tool |
 | AI layer | Run each question many times per engine and publish likelihoods that hold up | A yes or no can't survive daily churn |
 | Data cost | A licensed source of search results, costing under ~10% of the price per test | Legal safety and profit margin |
 
@@ -193,7 +193,7 @@ That corner is crowded and well funded, so don't make it your pitch.
    - Check it against Search Console at 2, 4 and 8 weeks, and at 90 days for new pages.
    - Use unedited comparison pages when testing edits.
    - Publish only once the numbers clear the bar, and include the misses.
-6. **Hand-sell 5 to 10 launch sign-offs at $2.5K to $5K** through SmartCrew-like partners and a few agencies, partly done by hand. Run 15 to 20 buyer interviews alongside. The demand evidence so far is indirect.
+6. **Hand-sell 5 to 10 launch sign-offs at $2.5K to $5K** through vertical SaaS partners and a few agencies, partly done by hand. Run 15 to 20 buyer interviews alongside. The demand evidence so far is indirect.
 7. **Reprice and open self-serve.**
    - Free: one page, 5 searches, Google only.
    - Starter: $149 to $199.

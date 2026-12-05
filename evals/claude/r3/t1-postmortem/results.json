@@ -1079,7 +1079,7 @@
  "emulation_seen_rows_o30_nov19_thin": [
   {
    "query": "all in one dirt work management software",
-   "key": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-management-software",
+   "key": "https://www.site-client.example/best-all-in-one-dirt-work-management-software",
    "truth": 1,
    "full_klass": "reentrant",
    "pred": 2,
@@ -1087,7 +1087,7 @@
   },
   {
    "query": "all in one dirtwork software",
-   "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+   "key": "https://www.site-client.example/all-in-one-dirt-work-software",
    "truth": 1,
    "full_klass": "survivor",
    "pred": 2,
@@ -1119,7 +1119,7 @@
   },
   {
    "query": "best all in one excavation software",
-   "key": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees",
+   "key": "https://www.site-client.example/blog/best-excavation-software-20-50-employees",
    "truth": 1,
    "full_klass": "reentrant",
    "pred": 2,
@@ -1207,7 +1207,7 @@
   },
   {
    "query": "excavation contractor software",
-   "key": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees",
+   "key": "https://www.site-client.example/blog/best-excavation-software-20-50-employees",
    "truth": 9,
    "full_klass": "survivor",
    "pred": 9,
@@ -1223,7 +1223,7 @@
   },
   {
    "query": "hcss heavyjob alternative",
-   "key": "https://www.smartcrewhq.com/reviews/hcss-heavyjob",
+   "key": "https://www.site-client.example/reviews/hcss-heavyjob",
    "truth": 8,
    "full_klass": "reentrant",
    "pred": 5,
@@ -1247,7 +1247,7 @@
   },
   {
    "query": "heavy civil field management software",
-   "key": "https://www.smartcrewhq.com/all-in-one-heavy-civil-software",
+   "key": "https://www.site-client.example/all-in-one-heavy-civil-software",
    "truth": 6,
    "full_klass": "survivor",
    "pred": 9,

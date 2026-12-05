@@ -179,16 +179,16 @@ def test_lambdamart_monotone_constraints_cover_the_match_features():
 
 
 def test_feature_moves_name_the_title_change():
-    before = PageDoc(url="https://www.smartcrewhq.com/notes", title="Hello", body="Hello there.", word_count=2)
+    before = PageDoc(url="https://target.example/notes", title="Hello", body="Hello there.", word_count=2)
     after = PageDoc(
-        url="https://www.smartcrewhq.com/notes",
-        title="Best dirtwork software",
-        h1="Best dirtwork software",
-        body="Best dirtwork software for excavation crews and haul tickets. " * 20,
+        url="https://target.example/notes",
+        title="Best workflow software",
+        h1="Best workflow software",
+        body="Best workflow software for field crews and dispatch schedules. " * 20,
         word_count=200,
         table_count=1,
     )
-    moves = feature_moves("best dirtwork software", "commercial", before, after, today=date(2026, 10, 29))
+    moves = feature_moves("best workflow software", "commercial", before, after, today=date(2026, 10, 29))
     assert moves
     assert any("title match" in line for line in moves)
     blob = " ".join(moves)

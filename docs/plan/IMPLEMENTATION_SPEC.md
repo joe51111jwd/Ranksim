@@ -11,7 +11,7 @@ Hard rules that always hold (from `docs/MISSION.md` and `GOAL.md`):
 - No leakage. A forecast may use only data whose snapshot date is on or before its `as_of` date. The code refuses anything later.
 - No spending without a recorded approval. Every paid call goes through the budget guard. The default approved amount is 0.
 - Never commit or print a key. No merge to main. No deploy.
-- SmartCrew's private data (everything under `smartcrew/`, its Search Console exports, the PR 41 and PR 45 ledgers) is never used to train or test. Rows for `smartcrewhq.com` are dropped by the loaders.
+- Private client data (any site configured in `RANKSIM_EXCLUDED_SITES`, its Search Console exports, and private client ledgers) is never used to train or test. Rows for excluded sites are dropped by the loaders.
 - Reports to James use short plain sentences with no em dashes or en dashes.
 
 ## 1. Package

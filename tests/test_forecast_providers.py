@@ -437,7 +437,7 @@ def test_labs_targets_are_checked_before_spending(tmp_path):
 
     client = dfs_client(tmp_path, handler, clock, ledger_for(tmp_path, clock))
     with pytest.raises(ValueError, match="client site"):
-        client.ranked_keywords("smartcrewhq.com")
+        client.ranked_keywords("excluded-client.example")
     with pytest.raises(ValueError, match="www"):
         client.historical_bulk_traffic_estimation(["www.example.com"])
     with pytest.raises(ValueError, match="domains only"):

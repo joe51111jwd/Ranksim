@@ -304,7 +304,7 @@ def test_real_cells_are_never_joined_with_synthetic_pages(real_set, tmp_path):
 
 def test_a_cell_of_an_excluded_site_is_refused(real_set):
     cells = pd.read_parquet(real_set["folder"] / ts.CELLS_FILE)
-    cells.loc[0, "site"] = "www.SmartCrewHQ.com"
+    cells.loc[0, "site"] = "www.Excluded-Client.example"
     cells.to_parquet(real_set["folder"] / ts.CELLS_FILE, index=False)
     with pytest.raises(paidset.PaidSetRefusal, match="excluded site"):
         paidset.open_training_set(real_set["folder"], paths=forecast_paths(real_set["data"]))

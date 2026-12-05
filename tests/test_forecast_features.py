@@ -382,7 +382,7 @@ def test_merge_into_parquet_never_changes_a_cached_value(tmp_path: Path):
 
 def test_prepare_page_rows_drops_an_excluded_site_however_it_is_spelled():
     rows = pd.DataFrame({"keyword_id": ["k"] * 3, "keyword": ["q"] * 3, "snapshot_time": ["2025-01-01T00:00:00Z"] * 3,
-                         "rank": [1, 2, 3], "site": ["WWW.SmartCrewHQ.com ", "blog.smartcrewhq.com", "plumbco.com"]})
+                         "rank": [1, 2, 3], "site": ["WWW.Excluded-Client.example ", "blog.excluded-client.example", "plumbco.com"]})
     site_rows, _ = F.prepare_page_rows(rows)
     assert site_rows["site"].tolist() == ["plumbco.com"]
 

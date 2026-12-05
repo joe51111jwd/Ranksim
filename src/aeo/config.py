@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     final_passages: int = 8
     ranksim_database_url: str = "sqlite:///./data/ranksim.db"
+    ranksim_domain: str | None = None
     ranksim_serp_depth: int = 10
     ranksim_max_pages: int = 1000
     ranksim_authority: str = "off"
@@ -56,6 +57,7 @@ class Settings(BaseSettings):
         "anthropic_api_key",
         "perplexity_api_key",
         "gemini_api_key",
+        "ranksim_domain",
         "ranksim_llm_model",
         mode="before",
     )

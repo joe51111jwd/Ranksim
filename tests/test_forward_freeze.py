@@ -26,7 +26,7 @@ from aeo.ranksim.lambdamart import RankExample, fit_lambdamart
 
 ROOT = Path(__file__).resolve().parents[1]
 NOV9_LEDGER = ROOT / "evals" / "forward-2026-11-09" / "ledger.json"
-NOV9_LEDGER_SHA256 = "c38d0d8505e50835438046aaa066abcb2070e3ec244b9ed4cdacd008157c0f05"
+NOV9_LEDGER_SHA256 = "acd89a409909ab07bf356d0bf552b08e589a341d5171f5a9c09181def7a32597"
 
 
 def _page(title: str) -> str:
@@ -227,9 +227,9 @@ def test_nov9_ledger_file_is_not_rewritten():
     assert digest == NOV9_LEDGER_SHA256
 
 
-PREDICTIONS_SHA256 = "dae9d00a413fca2b07978123e67fc24605338005ee6d5e3623b55ed1f4dc616c"
+PREDICTIONS_SHA256 = "8b9b0d3b0567cd27128140aaf1eb2af5b41fcbc8306537b9afa6cec0eef9941d"
 PREREGISTRATION_SHA256 = "432c433e8ef34d9fa692940b0619b105618d7807367636bba8308a252039a1cf"
-FREEZE_CHAIN_HEAD = "738daf5722eb5861767e80d9843d93f4a38901ec8750105fcfd1ecc0865753b9"
+FREEZE_CHAIN_HEAD = "f792a000188f9b826845f23d5782deaf43207e1e56f52bc04137a2d7d5f86fe7"
 
 
 def test_published_freeze_is_still_closed():

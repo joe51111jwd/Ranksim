@@ -1,6 +1,6 @@
 # Pre-registration: round 3, history-free order of same-site pairs (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19, about 23:00 ET, after an independent review of the theory and of the test plan (`evals/claude/r3/reviews/theory-review.md`) and after every change that review required. At this time no held-out list of this test has been pulled, by anyone. Nothing here changes an earlier gate, the SmartCrew PR 41 ledger, or the product ranker.
+Label: PREDICTED. Written 2026-11-19, about 23:00 ET, after an independent review of the theory and of the test plan (`evals/claude/r3/reviews/theory-review.md`) and after every change that review required. At this time no held-out list of this test has been pulled, by anyone. Nothing here changes an earlier gate, the ClientSite PR 41 ledger, or the product ranker.
 
 ## The target, from GOAL.md (Round 3)
 
@@ -105,7 +105,7 @@ With site and search group held out, page-blend minus the unfitted cross-encoder
 
 ## What a pass would and would not mean
 
-A pass says: on consensus pairs of site-restricted lists, for sites and search wordings the scorer never saw, it ordered two pages of one site the way both Google pulls did, clearly better than BM25F and the current ranker's content part. Searches of the same kind as some held-out searches (brand plus alternative, pricing, reviews) were in training. The scorer reads the page's text and URL, and an off-the-shelf cross-encoder does most of the work. It is a test on settled pages. It does not measure the effect of an edit. It is an upper bound on how well the scorer can tell which of two edits of one page will rank better. The first real edit check is the SmartCrew PR 45 ledger, frozen from before and after HTML with this same scorer before any after-merge result is read.
+A pass says: on consensus pairs of site-restricted lists, for sites and search wordings the scorer never saw, it ordered two pages of one site the way both Google pulls did, clearly better than BM25F and the current ranker's content part. Searches of the same kind as some held-out searches (brand plus alternative, pricing, reviews) were in training. The scorer reads the page's text and URL, and an off-the-shelf cross-encoder does most of the work. It is a test on settled pages. It does not measure the effect of an edit. It is an upper bound on how well the scorer can tell which of two edits of one page will rank better. The first real edit check is the ClientSite PR 45 ledger, frozen from before and after HTML with this same scorer before any after-merge result is read.
 
 ## One run
 

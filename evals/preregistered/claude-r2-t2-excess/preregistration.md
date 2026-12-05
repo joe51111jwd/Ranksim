@@ -1,6 +1,6 @@
 # Pre-registration: round 2 loop 1, Target 2 Instrument A, excess movement of changed pages (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the SmartCrew PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2, the docstring of `scripts/claude/r2_t2_excess.py`, and its design run. Nothing is new and nothing is tuned.
+Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the ClientSite PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2, the docstring of `scripts/claude/r2_t2_excess.py`, and its design run. Nothing is new and nothing is tuned.
 
 This instrument measures. It predicts nothing. Its numbers are real Google positions from Serper. The only PREDICTED item is the theory's statement below.
 
@@ -20,7 +20,7 @@ Nothing is fitted. The script calls `r2_score.require_frozen_dir` on this folder
 - A row is changed when the round 1 material flag is set. Each changed row is compared with the mean of the unchanged rows in its stratum: the SERP date pair plus the start band of the position at A (1, 2 to 3, 4 to 6, 7 to 10, 11 for absent). A changed row in a stratum without an unchanged row is dropped and counted.
 - Outcomes: moved (position at B differs from position at A), mean absolute change in consensus position, and crossed (left or entered the top 10).
 - Interval: 95% cluster bootstrap, 2000 draws, seed 20261119, control means re-estimated inside every draw. Clusters: search (primary), URL and site.
-- Cuts: all rows; start 2 to 10; without the client site (smartcrewhq.com, changed and control rows alike); start 2 to 10 without the client site; material against rows with no change at all; any change against none.
+- Cuts: all rows; start 2 to 10; without the client site (site-client.example, changed and control rows alike); start 2 to 10 without the client site; material against rows with no change at all; any change against none.
 
 ## Searches and held-out days
 

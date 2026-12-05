@@ -29,7 +29,7 @@ Noise reference = earliest vs latest timed fetch of the same URL on the same ET 
 | noise | https://insitesoftware.com/ | 2026-11-16->2026-11-16 | 282->282 | 5 | 0.009 | +1/-0 |  |  | no |
 | noise | https://www.arch.tamu.edu/news/2026/05/12/top-construction-management-software-tools | 2026-11-16->2026-11-16 | 2456->2469 | 59 | 0.012 | +1/-1 |  |  | no |
 | noise | https://www.hcss.com/ | 2026-11-16->2026-11-16 | 1290->1287 | 95 | 0.037 | +3/-3 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/dirt-work-software-with-crm | 2026-11-09->2026-11-11 | 1887->1887 | 0 | 0.000 | +0/-0 | changed |  | title |
+| consecutive | https://www.site-client.example/dirt-work-software-with-crm | 2026-11-09->2026-11-11 | 1887->1887 | 0 | 0.000 | +0/-0 | changed |  | title |
 | consecutive | https://insitesoftware.com/ | 2026-11-13->2026-11-16 | 282->282 | 5 | 0.009 | +1/-0 |  |  | no |
 | consecutive | https://www.psohub.com/blog/all-in-one-project-management-solution | 2026-11-11->2026-11-13 | 2229->2229 | 6 | 0.001 | +0/-0 |  |  | no |
 | consecutive | https://play.google.com/store/apps/details?id=com.hcss.hcssmobile&hl=en_US | 2026-11-09->2026-11-11 | 101->114 | 9 | 0.042 | +1/-0 |  |  | no |
@@ -38,26 +38,26 @@ Noise reference = earliest vs latest timed fetch of the same URL on the same ET 
 | consecutive | https://www.trimble.com/en/resources/construction/video/how-b2w-estimate-and-b2w-track-work-together | 2026-11-11->2026-11-13 | 114->115 | 21 | 0.074 | +1/-1 |  |  | no |
 | consecutive | https://www.hcss.com/ | 2026-11-09->2026-11-11 | 1288->1282 | 26 | 0.010 | +1/-1 |  |  | no |
 | consecutive | https://myquoteiq.com/industries/excavation-software | 2026-11-06->2026-11-11 | 7953->7965 | 33 | 0.002 | +0/-0 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/all-in-one-dirt-work-software | 2026-11-11->2026-11-16 | 3553->3630 | 35 | 0.005 | +1/-0 | changed |  | title |
-| consecutive | https://www.smartcrewhq.com/all-in-one-dirt-work | 2026-11-11->2026-11-13 | 3553->3630 | 35 | 0.005 | +1/-0 | changed |  | title |
+| consecutive | https://www.site-client.example/all-in-one-dirt-work-software | 2026-11-11->2026-11-16 | 3553->3630 | 35 | 0.005 | +1/-0 | changed |  | title |
+| consecutive | https://www.site-client.example/all-in-one-dirt-work | 2026-11-11->2026-11-13 | 3553->3630 | 35 | 0.005 | +1/-0 | changed |  | title |
 | consecutive | https://www.stackct.com/sitework-takeoff-estimating-construction-software | 2026-11-09->2026-11-11 | 790->797 | 45 | 0.028 | +1/-1 |  |  | no |
 | consecutive | https://www.hcss.com/ | 2026-11-13->2026-11-16 | 1283->1287 | 56 | 0.022 | +2/-2 |  |  | no |
 | consecutive | https://www.arch.tamu.edu/news/2026/05/12/top-construction-management-software-tools | 2026-11-13->2026-11-16 | 2456->2469 | 59 | 0.012 | +1/-1 |  |  | no |
 | consecutive | https://agtek.com/solutions/takeoff | 2026-11-13->2026-11-16 | 553->529 | 60 | 0.055 | +1/-1 | changed | changed | title+h1 |
 | consecutive | https://superconstruct.io/blog/best-construction-software-for-general-contractors | 2026-11-13->2026-11-16 | 3562->3564 | 65 | 0.009 | +1/-1 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/all-in-one-dirt-work | 2026-11-09->2026-11-11 | 3507->3553 | 75 | 0.011 | +1/-1 | changed | changed | title+h1 |
-| consecutive | https://www.smartcrewhq.com/all-in-one-dirt-work-software | 2026-11-09->2026-11-11 | 3507->3553 | 75 | 0.011 | +1/-1 | changed | changed | title+h1 |
+| consecutive | https://www.site-client.example/all-in-one-dirt-work | 2026-11-09->2026-11-11 | 3507->3553 | 75 | 0.011 | +1/-1 | changed | changed | title+h1 |
+| consecutive | https://www.site-client.example/all-in-one-dirt-work-software | 2026-11-09->2026-11-11 | 3507->3553 | 75 | 0.011 | +1/-1 | changed | changed | title+h1 |
 | consecutive | https://www.hcss.com/ | 2026-11-11->2026-11-13 | 1282->1283 | 83 | 0.032 | +3/-3 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/compare/hcss-heavybid-alternative | 2026-11-09->2026-11-11 | 1985->2070 | 85 | 0.021 | +1/-1 | changed | changed | title+h1 |
+| consecutive | https://www.site-client.example/compare/hcss-heavybid-alternative | 2026-11-09->2026-11-11 | 1985->2070 | 85 | 0.021 | +1/-1 | changed | changed | title+h1 |
 | consecutive | https://www.hcss.com/ | 2026-11-06->2026-11-09 | 1280->1288 | 86 | 0.033 | +3/-3 |  |  | no |
 | consecutive | https://agtek.com/products/underground | 2026-11-13->2026-11-16 | 1342->1323 | 99 | 0.037 | +1/-1 | changed | changed | title+h1 |
 | consecutive | https://agilityportal.io/blog/top-10-all-in-one-business-management-software-tools-every-small-business-owner-should-use | 2026-11-06->2026-11-11 | 6397->6404 | 103 | 0.008 | +4/-4 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/best-all-in-one-dirt-work-software | 2026-11-09->2026-11-13 | 3507->3630 | 112 | 0.016 | +2/-1 | changed | changed | title+h1 |
+| consecutive | https://www.site-client.example/best-all-in-one-dirt-work-software | 2026-11-09->2026-11-13 | 3507->3630 | 112 | 0.016 | +2/-1 | changed | changed | title+h1 |
 | consecutive | https://agilityportal.io/blog/top-10-all-in-one-business-management-software-tools-every-small-business-owner-should-use | 2026-11-11->2026-11-13 | 6404->6412 | 113 | 0.009 | +4/-4 |  |  | no |
 | consecutive | https://dirtmatch.com/blog/must-have-apps-and-websites-for-the-dirt-industry | 2026-11-13->2026-11-16 | 5658->5662 | 123 | 0.011 | +1/-1 |  |  | no |
 | consecutive | https://superconstruct.io/blog/best-construction-software-for-general-contractors | 2026-11-09->2026-11-11 | 3557->3562 | 127 | 0.018 | +2/-2 |  |  | no |
 | consecutive | https://www.arch.tamu.edu/news/2026/05/12/top-construction-management-software-tools | 2026-11-09->2026-11-11 | 2447->2456 | 185 | 0.038 | +3/-3 |  |  | no |
-| consecutive | https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors | 2026-11-09->2026-11-11 | 5108->5050 | 203 | 0.020 | +0/-0 | changed |  | title |
+| consecutive | https://www.site-client.example/blog/best-software-small-dirt-work-contractors | 2026-11-09->2026-11-11 | 5108->5050 | 203 | 0.020 | +0/-0 | changed |  | title |
 | consecutive | https://bidsyncai.com/blog/heavy-civil-construction-software | 2026-11-13->2026-11-16 | 979->1039 | 297 | 0.147 | +2/-5 |  |  | text |
 | consecutive | https://ownrops.com/guides/best-land-clearing-software | 2026-11-13->2026-11-16 | 4365->4249 | 321 | 0.037 | +0/-0 |  |  | text |
 | consecutive | https://www.hcss.com/products/construction-project-management-software | 2026-11-13->2026-11-16 | 2237->2358 | 347 | 0.076 | +7/-6 | changed | changed | title+h1+text |

@@ -1,20 +1,20 @@
-"""CLI for the SmartCrew rank simulator.
+"""CLI for the RankSim rank simulator.
 
 Examples:
   python -m aeo.ranksim keywords
   python -m aeo.ranksim gaps
   python -m aeo.ranksim collect --mock
   python -m aeo.ranksim calibrate
-  python -m aeo.ranksim test page.html --url https://www.smartcrewhq.com/dirtwork-software/
+  python -m aeo.ranksim test page.html --url https://www.example.com/your-page/
   python -m aeo.ranksim track
   python -m aeo.ranksim report
-  python -m aeo.ranksim tester page.html --url https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/ --watch
-  python -m aeo.ranksim optimize page.html --url https://www.smartcrewhq.com/all-in-one-heavy-civil-software/ --rewriter rules --goal 1
-  python -m aeo.ranksim project create SmartCrew --site www.smartcrewhq.com --searches "dirt work software; hcss alternative"
-  python -m aeo.ranksim project import-serp smartcrew smartcrew/serp.csv
-  python -m aeo.ranksim project pull smartcrew --skip-google
-  python -m aeo.ranksim project test smartcrew page.html --url https://www.smartcrewhq.com/all-in-one-dirt-work-software/
-  python -m aeo.ranksim project engines smartcrew
+  python -m aeo.ranksim tester page.html --url https://www.example.com/compare/example-alternative/ --watch
+  python -m aeo.ranksim optimize page.html --url https://www.example.com/your-page/ --rewriter rules --goal 1
+  python -m aeo.ranksim project create Example --site www.example.com --searches "example software; example alternative"
+  python -m aeo.ranksim project import-serp example data/serp.csv
+  python -m aeo.ranksim project pull example --skip-google
+  python -m aeo.ranksim project test example page.html --url https://www.example.com/your-page/
+  python -m aeo.ranksim project engines example
   python -m aeo.ranksim serve            (the web UI on http://127.0.0.1:8765/)
   python -m aeo.ranksim index build --snapshot /path/to/snapshot --offline
   python -m aeo.ranksim index status
@@ -33,6 +33,7 @@ import httpx
 from aeo.config import get_settings
 from aeo.crawl.fetch import Crawler
 from aeo.errors import ProviderConfigError, UnsafeURL
+from aeo.ranksim import resolve_target_domain
 from aeo.ranksim.authority import authority_client
 from aeo.ranksim.keywords import build_keywords, gap_summary, page_gaps, refresh_sitemap, write_keywords_csv
 from aeo.ranksim.loop import FetchResult, attach_authority, collect_corpus, calibrate, page_from_html, run_test, track_ranks
@@ -43,14 +44,14 @@ from aeo.ranksim.store import open_session
 
 
 def _forecast_argv(argv: list[str]) -> list[str] | None:
-    """The arguments after `forecast` when forecast is the command, else None. Only --database comes before a command."""
+    """The arguments after `forecast` when forecast is the command, else None. Only --database/--domain come before a command."""
     index = 0
     while index < len(argv):
         token = argv[index]
-        if token == "--database":
+        if token in {"--database", "--domain"}:
             index += 2
             continue
-        if token.startswith("--database="):
+        if token.startswith("--database=") or token.startswith("--domain="):
             index += 1
             continue
         if token.startswith("-"):
@@ -65,8 +66,9 @@ def main(argv: list[str] | None = None) -> None:
         from aeo.ranksim.forecast.cli import main as forecast_main
 
         raise SystemExit(forecast_main(forwarded))
-    parser = argparse.ArgumentParser(prog="ranksim", description="SmartCrew Google rank simulator")
+    parser = argparse.ArgumentParser(prog="ranksim", description="RankSim Google rank simulator")
     parser.add_argument("--database", default=None, help="SQLAlchemy URL. Default is RANKSIM_DATABASE_URL.")
+    parser.add_argument("--domain", default=None, help="Target site domain. Default is RANKSIM_DOMAIN.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     keywords = sub.add_parser("keywords", help="Write keywords.csv")
@@ -91,7 +93,7 @@ def main(argv: list[str] | None = None) -> None:
         default=None,
         help="Path to a manifest.csv (url,file) of built HTML. Scores with leave-one-query-out LambdaMART.",
     )
-    test.add_argument("--serp", default="smartcrew/serp.csv", help="Labeled Google file used with --bundle")
+    test.add_argument("--serp", default="data/serp.csv", help="Labeled Google file used with --bundle")
     test.add_argument("--out", default=None, help="Write the --bundle report to this path")
     test.add_argument(
         "--three-way",
@@ -125,20 +127,20 @@ def main(argv: list[str] | None = None) -> None:
     evaluate.add_argument("serp_file", help="CSV with query, url, position")
     evaluate.add_argument("--folds", choices=["loo", "kfold"], default="loo")
 
-    index_serp = sub.add_parser("index-serp", help="Crawl URLs from a Google position file plus the SmartCrew sitemap")
+    index_serp = sub.add_parser("index-serp", help="Crawl URLs from a Google position file plus the target sitemap")
     index_serp.add_argument("serp_file")
     index_serp.add_argument("--delay", type=float, default=0.4)
 
     graph = sub.add_parser("graph", help="Crawl a polite link graph from the client site and labeled competitors")
-    graph.add_argument("--serp", default="smartcrew/serp.csv")
-    graph.add_argument("--out", default="smartcrew/linkgraph.json")
+    graph.add_argument("--serp", default="data/serp.csv")
+    graph.add_argument("--out", default="data/linkgraph.json")
     graph.add_argument("--max-fetches", type=int, default=50)
     graph.add_argument("--internal-depth", type=int, default=2)
     graph.add_argument("--outbound-depth", type=int, default=1)
 
     graph_eval = sub.add_parser("graph-eval", help="Compare held-out pairwise accuracy with and without link-graph features")
-    graph_eval.add_argument("--serp", default="smartcrew/serp.csv")
-    graph_eval.add_argument("--graph", default="smartcrew/linkgraph.json")
+    graph_eval.add_argument("--serp", default="data/serp.csv")
+    graph_eval.add_argument("--graph", default="data/linkgraph.json")
 
     noise = sub.add_parser("noise", help="Compare two Google snapshots. One file is not enough.")
     noise.add_argument("snapshots", nargs="+")
@@ -209,25 +211,25 @@ def main(argv: list[str] | None = None) -> None:
     comp_import.add_argument("domains", nargs="*", help="Domains or URLs")
     comp_import.add_argument("--file", default=None, help="Text or CSV file of domains")
     comp_import.add_argument("--from-serps", action="store_true", help="Take domains that appear in the labeled top 10")
-    comp_import.add_argument("--serp", default="smartcrew/serp.csv")
+    comp_import.add_argument("--serp", default="data/serp.csv")
     comp_import.add_argument("--crawl", action="store_true", help="Fetch a homepage when that host is not stored yet")
     comp_import.add_argument("--max-fetches", type=int, default=20)
-    comp_import.add_argument("--out", default="smartcrew/competitors.csv")
+    comp_import.add_argument("--out", default="data/competitors.csv")
 
     space = sub.add_parser("space", help="Print how the client stacks up against imported competitors")
-    space.add_argument("--serp", default="smartcrew/serp.csv")
-    space.add_argument("--competitors", default="smartcrew/competitors.csv")
+    space.add_argument("--serp", default="data/serp.csv")
+    space.add_argument("--competitors", default="data/competitors.csv")
 
     ai_eval = sub.add_parser("ai-eval", help="LLM relevance CV delta and one AI fix loop. Needs an LLM key.")
-    ai_eval.add_argument("--serp", default="smartcrew/serp.csv")
-    ai_eval.add_argument("--query", default="dirt work contractor software")
+    ai_eval.add_argument("--serp", default="data/serp.csv")
+    ai_eval.add_argument("--query", default="example software comparison")
     ai_eval.add_argument(
         "--html",
-        default="smartcrew/pr8_v3/blog-best-software-small-dirt-work-contractors.html",
+        default="data/sample-draft.html",
     )
     ai_eval.add_argument(
         "--url",
-        default="https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors/",
+        default="https://www.example.com/sample-draft/",
     )
 
     tester_cmd = sub.add_parser(
@@ -242,7 +244,7 @@ def main(argv: list[str] | None = None) -> None:
         help='Comma-separated target queries, e.g. "q1,q2". Default picks up to --top labeled queries for this page.',
     )
     tester_cmd.add_argument("--top", type=int, default=5, help="How many target queries to pick when --queries is not given")
-    tester_cmd.add_argument("--serp", default="smartcrew/serp.csv", help="Labeled Google file")
+    tester_cmd.add_argument("--serp", default="data/serp.csv", help="Labeled Google file")
     tester_cmd.add_argument("--watch", action="store_true", help="Poll the source and print a new board when the HTML changes")
     tester_cmd.add_argument("--interval", type=float, default=15.0, help="Seconds between polls with --watch")
     tester_cmd.add_argument("--max-checks", type=int, default=0, help="Stop --watch after this many polls. 0 polls until Ctrl+C.")
@@ -273,7 +275,7 @@ def main(argv: list[str] | None = None) -> None:
         help="auto and llm need an LLM key. rules runs offline and is not an LLM.",
     )
     optimize_cmd.add_argument("--out-dir", default=None, help="Default data/optimize/<url slug>")
-    optimize_cmd.add_argument("--serp", default="smartcrew/serp.csv", help="Labeled Google file")
+    optimize_cmd.add_argument("--serp", default="data/serp.csv", help="Labeled Google file")
 
     _add_project_parser(sub)
     forecast = sub.add_parser(
@@ -293,7 +295,7 @@ def main(argv: list[str] | None = None) -> None:
         help="With a wider --host: a host name browsers may use besides IP addresses and localhost (repeatable)",
     )
     serve.add_argument("--port", type=int, default=8765)
-    serve.add_argument("--serp", default="smartcrew/serp.csv", help="Labeled Google file for the old demo at /demo")
+    serve.add_argument("--serp", default="data/serp.csv", help="Labeled Google file for the old demo at /demo")
     serve.add_argument("--projects-dir", default=None, help="Default data/projects, or RANKSIM_PROJECTS_DIR")
 
     args = parser.parse_args(argv)
@@ -301,7 +303,7 @@ def main(argv: list[str] | None = None) -> None:
     database = args.database or settings.ranksim_database_url
     try:
         if args.command == "keywords":
-            _keywords(args.refresh_sitemap)
+            _keywords(args.refresh_sitemap, resolve_target_domain(args.domain or settings.ranksim_domain))
         elif args.command == "gaps":
             _gaps()
         elif args.command == "collect":
@@ -570,6 +572,20 @@ def _add_project_parser(sub) -> None:
     imp.add_argument("--source", default=None, help="Source label. Default names the file and says when it was pulled.")
     imp.add_argument("--add-searches", action="store_true", help="Add searches in the file that the project does not have")
 
+    capture = psub.add_parser("import-capture", parents=[common], help="Import a saved Google provider JSON response, including result features")
+    capture.add_argument("name")
+    capture.add_argument("file", help="A Serper, SerpAPI or DataForSEO capture (.json or .json.gz)")
+    capture.add_argument("--captured-at", help="Capture date or timestamp when missing from the provider file")
+    capture.add_argument("--add-searches", action="store_true", help="Include queries in the file that the project does not yet track")
+
+    preindex = psub.add_parser("preindex", parents=[common], help="Compare an unpublished site with every tracked search")
+    preindex.add_argument("name")
+    preindex.add_argument("source", help="Static site directory, ZIP, single HTML file or publicly reachable preview URL")
+    preindex.add_argument("--url", help="Launch URL for a single HTML file")
+    preindex.add_argument("--max-pages", type=int, default=20, help="Page limit for a preview URL (default 20)")
+    preindex.add_argument("--json", action="store_true", help="Print the complete report as JSON")
+    preindex.add_argument("--html-out", help="Write a standalone HTML results board")
+
     pull_cmd = psub.add_parser("pull", parents=[common], help="Pull REAL Google results, crawl the pages, train the mini engine")
     pull_cmd.add_argument("name")
     pull_cmd.add_argument("--skip-google", action="store_true", help="Reuse the REAL results already saved")
@@ -661,6 +677,70 @@ def _project(settings, database: str, args) -> int:
         for search in updated.searches:
             print(f"  {search} ({updated.intents.get(search, '')})")
         print("New searches get REAL results on the next project pull.")
+        return 0
+    if command == "import-capture":
+        import gzip
+
+        from aeo.ranksim.preindex_serp import import_serp_capture
+
+        source = Path(args.file)
+        opener = gzip.open if source.suffix.lower() == ".gz" else open
+        try:
+            with opener(source, "rb") as stream:
+                raw = stream.read(32 * 1024 * 1024 + 1)
+            if len(raw) > 32 * 1024 * 1024:
+                raise ValueError("Capture exceeds 32 MiB.")
+            payload = json.loads(raw)
+        except (OSError, EOFError, RecursionError, UnicodeError, ValueError) as exc:
+            raise ValueError(f"Could not read capture {source}. {exc}") from exc
+        report = import_serp_capture(project, payload, captured_at=args.captured_at, add_searches=args.add_searches)
+        print(f"Imported {report.rows} organic results across {len(report.searches_imported)} searches in {report.pull_id}.")
+        if report.searches_missing:
+            print("Searches missing from this capture: " + ", ".join(report.searches_missing))
+        return 0
+    if command == "preindex":
+        from aeo.ranksim.preindex import run_preindex
+        from aeo.ranksim.preindex_bundle import read_site_path, read_site_preview
+        from aeo.ranksim.preindex_ui import render_preindex_report
+
+        notices = []
+        if args.source.startswith(("http://", "https://")):
+            if args.url:
+                raise ValueError("--url applies to a local HTML file.")
+            pages, notices = read_site_preview(args.source, project.site, settings, max_pages=args.max_pages)
+        else:
+            pages = read_site_path(args.source, project.site, url=args.url)
+        board = run_preindex(project, pages, settings=settings, database=database)
+        board["preview_notices"] = notices
+        if args.html_out:
+            try:
+                Path(args.html_out).write_text(render_preindex_report(board), encoding="utf-8")
+            except OSError as exc:
+                raise ValueError(f"Could not write the HTML report. {exc}") from exc
+        if args.json:
+            print(json.dumps(board, indent=2))
+        else:
+            print(f"{project.name} | {len(pages)} pages | {len(board['queries'])} searches | {board['method']}")
+            print(board["limitation"])
+            for notice in notices:
+                print(notice)
+            for row in board["queries"]:
+                slot = (f"{row['slot_low']}–{row['slot_high']}" if row["slot_low"] is not None else "unknown")
+                print(f"\n{row['query']} | {row['best_url'] or 'no eligible page'} | conditional slot {slot}")
+                print(f"  {row['reason']} Source: {row['source'] or 'no capture'}.")
+                history = row.get("cold_site_prior")
+                if history:
+                    print(f"  Site-history estimate if the page enters: {history['position']} of {history['of']}.")
+                excerpt = row.get("snippet_comparison")
+                if excerpt:
+                    print(f"  Title and description match: {excerpt['slot_low']} to {excerpt['slot_high']} "
+                          f"among {excerpt['scored_count']} rival excerpts, using {excerpt['url']}.")
+                for rival in row["observed"]:
+                    print(f"  {rival['position']:>3}  {rival['role']}  {rival['url']}  "
+                          f"[page: {rival['comparison']}, excerpt: {rival.get('snippet_comparison', 'unknown')}]")
+                absent = [r["domain"] for r in row["competitors"] if r["observed_position"] is None]
+                if absent:
+                    print("  Named rivals outside this capture: " + ", ".join(absent))
         return 0
     if command == "import-serp":
         report = proj.import_serp_csv(project, args.file, args.snapshot_date, args.source, add_searches=args.add_searches)
@@ -879,8 +959,9 @@ def _competitors(settings, database: str, args) -> None:
 
     domains: list[str] = []
     source_bits = []
+    target_domain = resolve_target_domain(getattr(args, "domain", None) or settings.ranksim_domain)
     if args.from_serps:
-        domains.extend(domains_from_labels(load_serp_file(args.serp), "smartcrewhq.com"))
+        domains.extend(domains_from_labels(load_serp_file(args.serp), target_domain))
         source_bits.append("labeled_top10")
     if args.file:
         domains.extend(parse_competitor_text(Path(args.file).read_text(encoding="utf-8")))
@@ -915,10 +996,11 @@ def _space(database: str, args) -> None:
     from pathlib import Path
 
     labels = load_serp_file(args.serp)
+    target_domain = resolve_target_domain(getattr(args, "domain", None))
     competitors = read_competitors(args.competitors)
     source = args.competitors
     if not competitors:
-        competitors = domains_from_labels(labels, "smartcrewhq.com")
+        competitors = domains_from_labels(labels, target_domain)
         source = "labeled top 10 (no competitors file)"
     intents = {row.query: row.intent for row in build_keywords()}
     session = open_session(database)
@@ -926,12 +1008,12 @@ def _space(database: str, args) -> None:
         pages = load_corpus_docs(session)
     finally:
         session.close()
-    graph_path = Path("smartcrew/linkgraph.json")
+    graph_path = Path("data/linkgraph.json")
     if graph_path.is_file():
         attach_graph(pages, load_graph(str(graph_path)))
     examples, uncovered, _withheld = build_examples(labels, pages, intents)
     fit = loo_fit(examples, keep_models=True)
-    report = build_space(labels, pages, fit.models, competitors)
+    report = build_space(labels, pages, fit.models, competitors, our_domain=target_domain)
     print(f"Competitors from {source}. Uncovered labeled rows: {uncovered}.")
     if fit.pairwise is not None:
         print(f"PREDICTED backtest pairwise {fit.pairwise:.3f} on {fit.n_pairs} pairs.")
@@ -1233,12 +1315,15 @@ def _serve(settings, database: str, args) -> None:
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
 
-def _keywords(refresh: bool) -> None:
+def _keywords(refresh: bool, domain: str | None = None) -> None:
     if refresh:
-        response = httpx.get("https://www.smartcrewhq.com/sitemap.xml", timeout=30.0, follow_redirects=True)
+        if not domain:
+            raise SystemExit("Pass --domain (or set RANKSIM_DOMAIN) to refresh a sitemap.")
+        sitemap_url = f"https://{domain}/sitemap.xml"
+        response = httpx.get(sitemap_url, timeout=30.0, follow_redirects=True)
         response.raise_for_status()
         refresh_sitemap(response.text)
-        print("Refreshed sitemap snapshot from https://www.smartcrewhq.com/sitemap.xml")
+        print(f"Refreshed sitemap snapshot from {sitemap_url}")
     path = write_keywords_csv()
     summary = gap_summary()
     print(f"Wrote {path}")
@@ -1249,7 +1334,7 @@ def _gaps() -> None:
     rows = build_keywords()
     summary = gap_summary(rows)
     print(f"{summary['queries']} queries")
-    print(f"{summary['with_page']} map to a URL in the 2026-10-29 sitemap")
+    print(f"{summary['with_page']} map to a URL in the sitemap")
     print(f"{summary['gaps']} page gaps")
     for row in page_gaps(rows):
         print(f"GAP\t{row.query}\t{row.suggested_target_page}")
@@ -1384,7 +1469,7 @@ def _test_regression(database: str, args) -> None:
     finally:
         session.close()
     text = render_regression(reports["live"], reports["v2"], reports["v3"])
-    target = Path(args.out) if args.out else Path("smartcrew") / "pr8-v3-compare.txt"
+    target = Path(args.out) if args.out else Path("data") / "bundle-v3-compare.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text)
     print(text, end="")
@@ -1427,7 +1512,7 @@ def _test_three_way(database: str, args) -> None:
     finally:
         session.close()
     text = render_three_way(reports["live"], reports["v1"], reports["v2"])
-    target = Path(args.out) if args.out else Path("smartcrew") / "pr8-v2-compare.txt"
+    target = Path(args.out) if args.out else Path("data") / "bundle-v2-compare.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text)
     print(text, end="")
@@ -1488,7 +1573,7 @@ def _test_bundle(database: str, args) -> None:
         )
     finally:
         session.close()
-    target = Path(args.out) if args.out else Path("smartcrew") / "pr8-predicted.txt"
+    target = Path(args.out) if args.out else Path("data") / "bundle-predicted.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text)
     print(text, end="")
@@ -1526,7 +1611,7 @@ def _track(settings, database: str, args) -> None:
     print(f"Recorded {len(rows)} queries from {kind}.")
     if provider.synthetic:
         print("Synthetic mock tracker. Not a Google rank check.")
-    print(f"SmartCrew was inside the fetched results for {found} queries.")
+    print(f"Target site was inside the fetched results for {found} queries.")
     print("A blank position means the domain was outside this fetch, not a made-up rank.")
 
 
@@ -1607,19 +1692,19 @@ def _print_accuracy(report) -> None:
     print(f"Spearman: {_num(report.spearman)}")
     print(f"Top-3 hit rate: {_num(report.top3_hit_rate)}")
     if report.query_scores:
-        print("query\tn\tpairwise\tndcg10\tspearman\ttop3\tsmartcrew_real\tsmartcrew_predicted")
+        print("query\tn\tpairwise\tndcg10\tspearman\ttop3\ttarget_real\ttarget_predicted")
         for row in report.query_scores:
             print(
                 f"{row.query}\t{row.n_urls}\t{_num(row.pairwise_accuracy)}\t{_num(row.ndcg_at_10)}\t"
-                f"{_num(row.spearman)}\t{_num(row.top3_hit)}\t{_cell(row.smartcrew_real_position)}\t"
-                f"{_cell(row.smartcrew_predicted_rank)}"
+                f"{_num(row.spearman)}\t{_num(row.top3_hit)}\t{_cell(row.target_real_position)}\t"
+                f"{_cell(row.target_predicted_rank)}"
             )
     print("These figures describe the labeled file under query holdout. They are not a live Google rank.")
 
 
 def _report(database: str, out: str | None) -> None:
     html = render_report(database)
-    target = Path(out) if out else Path("smartcrew") / "report.html"
+    target = Path(out) if out else Path("data") / "report.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html)
     print(f"Wrote {target}")

@@ -1,14 +1,14 @@
 """Site history: the PREDICTED slot that won the accuracy lab, and its measured backtest.
 
-Toy REAL result lists built here, plus one check on the committed SmartCrew
-Google file (smartcrew/serp.csv). No network.
+Toy REAL result lists built here, plus one check on the committed benchmark
+Google file (evals/forward-2026-11-09/baseline_serp.csv). No network.
 """
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
-from aeo.ranksim.groundtruth import load_serp_file
 from aeo.ranksim.site_history import (
     RealList,
     SiteIndex,
@@ -46,7 +46,7 @@ def test_site_key_folds_www_and_subdomains():
     assert site_key("https://www.hcss.com/x") == "hcss.com"
     assert site_key("https://learn.g2.com/a") == "g2.com"
     assert site_key("https://shop.example.co.uk/") == "example.co.uk"
-    assert site_key("www.smartcrewhq.com") == "smartcrewhq.com"
+    assert site_key("www.fieldops.example") == "fieldops.example"
 
 
 def test_counts_respect_excluded_searches_and_urls():
@@ -106,13 +106,13 @@ def test_slot_errors_summary():
     assert "the content model put a hidden page within 2 places" in summary.text
 
 
-def test_beats_the_middle_on_the_committed_smartcrew_file():
+def test_beats_the_middle_on_the_committed_benchmark_file():
     """The lab's finding, re-measured on REAL data: site history beats always guessing the middle."""
-    path = Path(__file__).resolve().parents[1] / "smartcrew" / "serp.csv"  # works from any folder
-    labels = load_serp_file(path)
+    path = Path(__file__).resolve().parents[1] / "evals" / "forward-2026-11-09" / "baseline_serp.csv"
     grouped: dict[str, list[tuple[int, str]]] = {}
-    for row in labels:
-        grouped.setdefault(row.query, []).append((int(round(row.position)), row.url))
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            grouped.setdefault(row["query"], []).append((int(round(float(row["position"]))), row["link"]))
     result = site_history_backtest(SiteIndex(lists_from_pairs(grouped.items())))
-    assert result.n_searches == 16 and result.n >= 120
+    assert result.n_searches == 30 and result.n >= 250
     assert result.mae < result.middle_mae

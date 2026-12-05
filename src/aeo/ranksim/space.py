@@ -132,11 +132,21 @@ def build_space(
     models: dict,
     competitors: list[str],
     *,
-    our_domain: str = "smartcrewhq.com",
+    our_domain: str | None = None,
     today: date | None = None,
 ) -> SpaceReport:
+    from aeo.ranksim import resolve_target_domain
+
     today = today or date.today()
-    players = [our_domain] + [domain for domain in competitors if domain != our_domain]
+    resolved_domain = resolve_target_domain(our_domain)
+    if not resolved_domain:
+        for doc in pages.values():
+            if getattr(doc, "is_ours", False):
+                resolved_domain = domain_of(doc.url)
+                if resolved_domain:
+                    break
+    our_domain = resolved_domain
+    players = ([our_domain] if our_domain else []) + [domain for domain in competitors if domain != our_domain]
     queries = list(dict.fromkeys(row.query for row in labels))
     boards: list[QueryBoard] = []
     real_best: dict[tuple[str, str], tuple[float, str]] = {}

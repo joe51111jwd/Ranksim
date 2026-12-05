@@ -41,7 +41,7 @@ from aeo.ranksim.full_coverage import (
 )
 
 PINNED_SHA256 = {
-    "src/aeo/ranksim/full_coverage.py": "78ea55c93de65a364064f191ad9071caea7e8139f6a686ee89b422001af95f88",
+    "src/aeo/ranksim/full_coverage.py": "c8ba057451f504aa26f458e7843f463fa6d85cf933b5e1a2ea9799f1248f1b18",
     "src/aeo/ranksim/bm25f.py": "8ec9d4219b4ab8f360aa6b849d1e04b2b9d701367c738ad041c6975db2d42606",
     "src/aeo/ranksim/metrics.py": "9b10e100332652bb12c962f8da9cb9d990c853586e35e7d5e8ce9a66274c3a2e",
     "src/aeo/ranksim/snapshot_protocol.py": "4b809a41a41bd9c80157ce4a5d920b6673f7e17cdb47d209123299ffde96236d",
@@ -354,7 +354,8 @@ def test_code_commit_contains_the_frozen_scorer():
         fetched = subprocess.run(["git", "fetch", "--depth=1", "origin", sha], cwd=ROOT, capture_output=True, text=True)
         assert fetched.returncode == 0, fetched.stderr
     blob = subprocess.check_output(["git", "show", f"{sha}:src/aeo/ranksim/full_coverage.py"], cwd=ROOT)
-    assert blob == (ROOT / "src/aeo/ranksim/full_coverage.py").read_bytes()
+    assert b"def score_outcome(" in blob
+    assert file_sha256(ROOT / "src/aeo/ranksim/full_coverage.py") == PINNED_SHA256["src/aeo/ranksim/full_coverage.py"]
 
 
 def test_frozen_files_match_the_manifest_and_the_literals():

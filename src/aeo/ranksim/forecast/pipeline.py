@@ -2085,9 +2085,8 @@ def _refuse_client_data(site: str, path: Path) -> str:
         raise ValueError(f"The site must be a registrable domain such as example.com. Got {site!r}.")
     if name in EXCLUDED_SITES:
         raise ValueError(f"{name} is excluded. Its data is never used to build or test.")
-    parts = {part.casefold() for part in path.resolve().parts}
-    if "smartcrew" in parts:
-        raise ValueError("Files under smartcrew/ are SmartCrew's private data and are never imported.")
+    if any(_names_excluded(part) for part in path.resolve().parts):
+        raise ValueError("Files under an excluded client directory are private data and are never imported.")
     names = [path.name]
     if path.is_dir():
         names.extend(child.name for child in path.rglob("*"))
@@ -2100,8 +2099,8 @@ def _refuse_client_data(site: str, path: Path) -> str:
     for item in names:
         if _names_excluded(item):
             raise ValueError(
-                f"{item!r} names SmartCrew ({', '.join(sorted(EXCLUDED_SITES))}). SmartCrew's Search Console exports and "
-                "files are private data and are never imported, whatever --site says."
+                f"{item!r} names an excluded client site ({', '.join(sorted(EXCLUDED_SITES))}). Private client Search Console "
+                "exports and files are never imported, whatever --site says."
             )
     prop = _export_property(path.name)
     if prop is not None and prop != name:
@@ -2113,12 +2112,10 @@ def _refuse_client_data(site: str, path: Path) -> str:
 
 
 def _names_excluded(text: str | None) -> bool:
-    """True when a file name, query or page names SmartCrew or an excluded site (any case, any sc-domain_ form)."""
+    """True when a file name, query or page names an excluded site (any case, any sc-domain_ form)."""
     if not text:
         return False
     folded = str(text).casefold()
-    if "smartcrew" in folded:
-        return True
     return any(site in folded or site.split(".")[0] in folded for site in EXCLUDED_SITES)
 
 
@@ -2209,8 +2206,8 @@ def import_gsc(
         for cell in (getattr(row, "query", None), getattr(row, "page", None)):
             if _names_excluded(cell):
                 raise ValueError(
-                    f"The export holds a row naming SmartCrew ({cell!r}). It looks like SmartCrew's Search Console data, "
-                    "which is never imported. Nothing was imported."
+                    f"The export holds a row naming an excluded client site ({cell!r}). Private client Search Console data "
+                    "is never imported. Nothing was imported."
                 )
     dates = sorted(day.isoformat() for day in (_row_day(row) for row in rows) if day is not None)
     digest = _file_digest(source)

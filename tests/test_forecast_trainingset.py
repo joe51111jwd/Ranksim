@@ -117,7 +117,7 @@ def test_nrd_daily_diff_from_git_history_raw_and_git_modes(tmp_path):
 
 def test_excluded_site_never_enters_registrations(tmp_path):
     out = tmp_path / "d.txt.gz"
-    out.write_bytes(gzip.compress(b"smartcrewhq.com\nokay.com\n"))
+    out.write_bytes(gzip.compress(b"excluded-client.example\nokay.com\n"))
     daily = [ns.DailyList("r", date(2025, 10, 27), "a", "b", None, 2, {"com": 2}, str(out))]
     assert [r.site for r in ns.registrations_from(daily, cap_per_day=None)] == ["okay.com"]
 
@@ -777,12 +777,12 @@ def test_tied_difficulty_values_share_one_third():
 
 
 # ----------------------------------------------------------------------------------------------
-# Review fixes: SmartCrew however spelled, dry run = reservation, order-free resume, the 80/20 share.
+# Review fixes: Excluded client however spelled, dry run = reservation, order-free resume, the 80/20 share.
 # ----------------------------------------------------------------------------------------------
 
 
-def test_training_set_pulls_samples_targets_and_cells_drop_smartcrew_however_it_is_spelled():
-    spellings = ["www.smartcrewhq.com", "SmartCrewHQ.com", "https://smartcrewhq.com/", " smartcrewhq.com "]
+def test_training_set_pulls_samples_targets_and_cells_drop_excluded_site_however_it_is_spelled():
+    spellings = ["www.excluded-client.example", "Excluded-Client.example", "https://excluded-client.example/", " excluded-client.example "]
     assert ts.pull_traffic_curves(None, spellings).units == 0
     assert ts.pull_exact_positions(None, spellings).units == 0
     assert all(answer.planned_units == 0 for answer in ts.run_samples(None, small_sites=spellings, keywords=[]).answers)
@@ -979,7 +979,7 @@ def test_the_spam_filter_uses_only_registration_and_launch_facts_and_counts_each
 
 
 def test_cohort_never_takes_an_excluded_site_however_it_is_spelled(tmp_path):
-    regs = [ns.Registration("WWW.SmartCrewHQ.com", date(2025, 10, 27), "t", "com"), ns.Registration("ok.com", date(2025, 10, 27), "t", "com")]
+    regs = [ns.Registration("WWW.Excluded-Client.example", date(2025, 10, 27), "t", "com"), ns.Registration("ok.com", date(2025, 10, 27), "t", "com")]
     result = ns.cohort(regs, http=httpx.Client(transport=httpx.MockTransport(refuse_all)), plan=ns.CrawlPlan((), ()), crawls={},
                        cache_root=tmp_path / "c", public_root=tmp_path / "p", use_rdap=False, use_dns=False, use_cc=False)
     assert [row.site for row in result.rows] == ["ok.com"]
@@ -1008,7 +1008,7 @@ def test_page_text_without_a_capture_date_is_never_written_and_excluded_sites_ar
     path = tmp_path / "page_text.jsonl"
     with pytest.raises(ValueError, match="no capture date"):
         ts.write_page_texts(path, [{"site": "ok.com", "captured_on": None, "title": "t"}])
-    ts.write_page_texts(path, [{"site": "www.SmartCrewHQ.com", "captured_on": date(2025, 1, 1), "title": "x"},
+    ts.write_page_texts(path, [{"site": "www.Excluded-Client.example", "captured_on": date(2025, 1, 1), "title": "x"},
                                {"site": "https://www.ok.com/", "captured_on": date(2025, 1, 2), "title": "Ok"}])
     texts = ts.load_page_texts(path)
     assert list(texts) == ["ok.com"] and texts["ok.com"][0]["captured_on"] == date(2025, 1, 2)

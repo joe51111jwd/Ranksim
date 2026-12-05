@@ -154,8 +154,8 @@ def _site(value: Any) -> str:
 
     Every site a pull, a sample or the target selection receives goes through
     this before the EXCLUDED_SITES check and before de-duplicating, so
-    "www.SmartCrewHQ.com" or "https://smartcrewhq.com/" are dropped like
-    "smartcrewhq.com". An already-normalised site comes back unchanged.
+    "www.Excluded-Client.example" or "https://excluded-client.example/" are dropped like
+    "excluded-client.example". An already-normalised site comes back unchanged.
     """
     text = str(value or "").strip().lower()
     return site_key(text) if text else ""

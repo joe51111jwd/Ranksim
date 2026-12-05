@@ -2,7 +2,7 @@
 
 Found 22 November 2026 by nine hunters, each followed by a skeptic that downloaded a fresh sample and tried to refute the find. Every source below was opened and parsed in this environment without an account. Corrections from the skeptics are folded in.
 
-James's instruction of 22 November: licence terms do not limit which public data is used for this internal training work. So nothing was dropped for its licence. Each row records where the data comes from. Four limits were kept: no keys or passwords found in public places, no sign-ups or spending, no datasets that are personal data about individuals, and no SmartCrew private data.
+James's instruction of 22 November: licence terms do not limit which public data is used for this internal training work. So nothing was dropped for its licence. Each row records where the data comes from. Four limits were kept: no keys or passwords found in public places, no sign-ups or spending, no datasets that are personal data about individuals, and no private client data.
 
 ## The short answer
 

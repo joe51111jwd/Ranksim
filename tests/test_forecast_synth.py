@@ -197,7 +197,7 @@ def test_source_is_a_serp_source_and_returns_one_pull_per_spec_in_order():
     for pull in good:
         for hit in pull.hits:
             assert hit.url.startswith(f"https://www.{hit.site}/")
-            assert hit.site.endswith(".example") and "smartcrew" not in hit.site
+            assert hit.site.endswith(".example") and "excluded-client" not in hit.site
     if pulls[4].ok:
         assert len(pulls[4].hits) <= 10
     outside = SyntheticSource(world, fixed_clock(datetime(2030, 1, 1, tzinfo=timezone.utc))).fetch([specs[0]])
@@ -339,7 +339,7 @@ def test_synthetic_label_is_on_every_output():
     assert all(pull.provider == "synthetic" and "SYNTHETIC" in pull.status_message for pull in pulls)
     assert all(cell.label == SYNTHETIC for cell in world.day90_truth())
     assert all(point.source.startswith("synthetic-") for point in world.strength_list(date(2025, 6, 1)).values())
-    assert all("smartcrew" not in site.site for site in world.sites)
+    assert all("excluded-client" not in site.site for site in world.sites)
 
 
 def test_median_of_five_pulls_is_closer_to_truth_than_one_pull():

@@ -113,7 +113,7 @@ Swap rows (new class, pooled design plus emulation) by site, top 6:
 
 | site | swap rows (incl. emulation) | of which pooled design | within 1 of swapped slot | band3 swapped slot | band3 c9 |
 |---|---|---|---|---|---|
-| smartcrewhq.com | 19 | 17 | 8 | 8 | 5 |
+| site-client.example | 19 | 17 | 8 | 8 | 5 |
 | reddit.com | 19 | 16 | 12 | 13 | 3 |
 | youtube.com | 19 | 18 | 10 | 10 | 8 |
 | myquoteiq.com | 9 | 8 | 5 | 5 | 2 |
@@ -454,9 +454,9 @@ Removes every pulled day between the cut and the outcome, as the a70 searches wi
 | outcome | truth | new | new mean landing | new 1-3 | new 8-10 | new band3 c9 | reentrant | reentrant mean landing |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-16 | three-pull consensus | 30 | 6.77 | 5 | 17 | 17 | 32 | 6.16 |
-| 2026-11-16 | single pull smartcrew-noise-a:2026-11-16 | 91 | 6.38 | 18 | 40 | 40 | 39 | 5.74 |
-| 2026-11-16 | single pull smartcrew-noise-b:2026-11-16 | 59 | 7.15 | 8 | 35 | 35 | 42 | 5.57 |
-| 2026-11-16 | single pull smartcrew-q100:2026-11-16 | 56 | 6.07 | 14 | 24 | 24 | 32 | 6.25 |
+| 2026-11-16 | single pull primary-noise-a:2026-11-16 | 91 | 6.38 | 18 | 40 | 40 | 39 | 5.74 |
+| 2026-11-16 | single pull primary-noise-b:2026-11-16 | 59 | 7.15 | 8 | 35 | 35 | 42 | 5.57 |
+| 2026-11-16 | single pull primary-q100:2026-11-16 | 56 | 6.07 | 14 | 24 | 24 | 32 | 6.25 |
 | 2026-11-17 | three-pull consensus | 5 | 7.00 | 0 | 2 | 2 | 41 | 6.98 |
 | 2026-11-17 | single pull daily:2026-11-17:pull-a | 14 | 6.50 | 3 | 6 | 6 | 60 | 6.93 |
 | 2026-11-17 | single pull daily:2026-11-17:pull-b | 21 | 6.33 | 4 | 9 | 9 | 61 | 6.70 |

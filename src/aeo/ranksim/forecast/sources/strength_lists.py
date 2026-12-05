@@ -41,7 +41,7 @@ How each publication date is set:
   forecast may use it.
 
 Every download is recorded in a SOURCES.json beside the cache with its URL,
-fetch time, size and sha256. Rows for excluded sites (SmartCrew) are dropped.
+fetch time, size and sha256. Rows for excluded client sites are dropped.
 """
 
 from __future__ import annotations

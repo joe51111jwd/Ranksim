@@ -16,7 +16,7 @@ from scripts.claude import rsdata  # noqa: E402
 from scripts.claude import t1_placement as t1  # noqa: E402
 
 DESIGN_DAYS = ["2026-11-09", "2026-11-11", "2026-11-13", "2026-11-16", "2026-11-17"]
-EMU_SOURCES = ("smartcrew-q100:2026-11-16", "smartcrew-index-deep:2026-11-16:abspos")
+EMU_SOURCES = ("primary-q100:2026-11-16", "primary-index-deep:2026-11-16:abspos")
 
 
 @lru_cache(maxsize=1)

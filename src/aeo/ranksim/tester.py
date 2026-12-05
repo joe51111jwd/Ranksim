@@ -118,7 +118,7 @@ def load_sim_context(
     database: str,
     serp_file: str,
     today: date | None = None,
-    graph_path: str | None = "smartcrew/linkgraph.json",
+    graph_path: str | None = "data/linkgraph.json",
 ) -> SimContext:
     """Load labels, stored pages, the link graph, and the leave-one-query-out fit.
 
@@ -526,11 +526,11 @@ def seed_origin(url: str, html: str) -> str:
 
     A seeded row is a copy of a file in the repo, not a crawl of the live site.
     """
-    from aeo.ranksim.bootstrap import PR8_V3
+    from aeo.ranksim.bootstrap import SEED_DIR
     from aeo.ranksim.saved_html import saved_html_dir
 
     key = _key(url)
-    for folder in (PR8_V3, saved_html_dir()):
+    for folder in (SEED_DIR, saved_html_dir()):
         manifest = Path(folder) / "manifest.csv"
         if not manifest.is_file():
             continue

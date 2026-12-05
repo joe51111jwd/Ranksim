@@ -118,8 +118,8 @@ class OpenRouterLlm(OpenAiLlm):
             model,
             OPENROUTER_BASE,
             {
-                "HTTP-Referer": "https://www.smartcrewhq.com",
-                "X-Title": "SmartCrew rank check",
+                "HTTP-Referer": "https://github.com/joe51111jwd/Ranksim",
+                "X-Title": "RankSim",
             },
         )
 

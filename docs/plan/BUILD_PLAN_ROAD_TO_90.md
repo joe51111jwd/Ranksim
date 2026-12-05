@@ -131,7 +131,7 @@ Each paid source gets a $1 sample first. Two answers are needed before the big p
 
 ### What stays out
 
-- SmartCrew's data. It is a client and is not used to build or test.
+- Any private client's data (configured via `RANKSIM_EXCLUDED_SITES`). It is not used to build or test.
 - Any other company's private Search Console.
 - The Semrush and Ahrefs exports sitting in public repos. They carry no licence.
 - Bought click data. Its value is unproven. Revisit after marker 5.
@@ -255,8 +255,8 @@ Seven things in this plan are still assumptions. The markers exist to test them.
 - [ ] Approve about $310, with a ceiling of $500.
 - [ ] Pick the 3 niches.
 - [ ] Connect Search Console for the seed sites and pilots. This is decision D2 in the repo.
-- [ ] Name 2–3 pilot agencies. SmartCrew's data stays out of training and tests.
-- [ ] Set the Ranksim repo to private. It holds SmartCrew material and your revenue plan.
+- [ ] Name 2–3 pilot agencies. Private client data stays out of training and tests.
+- [ ] Set the Ranksim repo to private. It holds internal planning material and your revenue plan.
 
 ## Sources
 

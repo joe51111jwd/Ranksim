@@ -6,8 +6,8 @@
 
 ## 1. TL;DR
 
-- **The product is the project tester, and it is built.** The founder's version: "these are my key searches. It runs the searches through Google, pulls the top 10 pages for all those searches ... now you upload your page and you can see how it fares on all those searches." That is what exists. You add key searches. One button (Pull now) records Google's REAL top 10 for each, stores every page on them and trains a mini search engine. You upload or paste a page and see, on every search, whether it is on topic, where it is PREDICTED to land among the REAL results, which pages and sites sit above it and why, and what ChatGPT, Claude, Perplexity and Gemini cite. Versions are saved and compared, and CI can fail a version that stops being on topic. It runs as a CLI and a local web UI (`project.py`, `serve.py`). On SmartCrew's 16 searches a test takes about 3 s, a repeat pull about 10 s and a cold pull 37.7 s, well inside the founder's five-minute goal.
-- **Honest accuracy: it predicts and proves its hit rate. It does not know.** No tool can know Google's ranking before Google ranks a page, because Google uses links, site reputation and clicks that are not on the page. The accuracy lab's insertion backtest hides a REAL result, predicts its slot, and never trains on that search. On SmartCrew the headline slot (site history) misses by 1.83 places on average [1.60, 2.02] and lands within 2 places 68% of the time. Always guessing the middle misses by 2.02 (62%), and the old content-model slot by 2.57. For brand-new sites: 1.43 against 2.39 for the middle. For a new page on an established site, which is SmartCrew's case: 1.88 against 1.92, no better than the middle. No on-page model beats guessing the middle, so the tester cannot yet say whether an edit moves you up. The board prints all of this.
+- **The product is the project tester, and it is built.** The founder's version: "these are my key searches. It runs the searches through Google, pulls the top 10 pages for all those searches ... now you upload your page and you can see how it fares on all those searches." That is what exists. You add key searches. One button (Pull now) records Google's REAL top 10 for each, stores every page on them and trains a mini search engine. You upload or paste a page and see, on every search, whether it is on topic, where it is PREDICTED to land among the REAL results, which pages and sites sit above it and why, and what ChatGPT, Claude, Perplexity and Gemini cite. Versions are saved and compared, and CI can fail a version that stops being on topic. It runs as a CLI and a local web UI (`project.py`, `serve.py`). On the 16-search benchmark a test takes about 3 s, a repeat pull about 10 s and a cold pull 37.7 s, well inside the founder's five-minute goal.
+- **Honest accuracy: it predicts and proves its hit rate. It does not know.** No tool can know Google's ranking before Google ranks a page, because Google uses links, site reputation and clicks that are not on the page. The accuracy lab's insertion backtest hides a REAL result, predicts its slot, and never trains on that search. On the benchmark the headline slot (site history) misses by 1.83 places on average [1.60, 2.02] and lands within 2 places 68% of the time. Always guessing the middle misses by 2.02 (62%), and the old content-model slot by 2.57. For brand-new sites: 1.43 against 2.39 for the middle. For a new page on an established site, which is an established client's case: 1.88 against 1.92, no better than the middle. No on-page model beats guessing the middle, so the tester cannot yet say whether an edit moves you up. The board prints all of this.
 - **The scorecard is how it earns the right to say it knows.** Publish, then track: freeze each tested version's PREDICTED slots, pull again after publishing, and grade each call against the REAL position and against the middle guess, misses included. This is the Change Ledger of earlier drafts, now graded with the insertion metric. It is not built yet; it is the next build, together with a SERP key and deeper results.
 - **Not run yet.** No Google, AI engine or LLM key exists in this environment. The live Google pull, the four engines and the simulation have run only against fakes. Bing Copilot has no public citation API and is not covered. The web UI runs on one computer with no login.
 - **Base case unchanged: $1.00M recurring MRR at month 33 (Aug 2029).** That is 1,205 logos at about $833 ARPA (930 Team, 185 Growth, 60 Agency, 30 Enterprise), plus about $70K a month of migration project revenue that is not counted as MRR. M24 is about $626K. Reaching $1M at M24 is a stretch case only. Tester checks and optimize runs are metered limits inside each tier. Gross margin is about 71% on data and infrastructure, and about 66% once support staff are counted. **One cost decision is open (section 5):** the cost lines assume DataForSEO's LLM scraper for AI answers. The engine APIs built now cost at least 3.65 times as much per answer in search fees alone, which would take the M33 blended margin from about 71% to about 61% before token costs.
@@ -22,18 +22,18 @@ On 2026-11-04 `src/aeo/ranksim` is 20,196 lines. All of it is committed on the b
 
 | Component | Files | Status | Evidence |
 |---|---|---|---|
-| **Project tester (the product)** | `project.py` `create_project` :847, `import_serp_csv` :1052, `pull` :1176, `borrow_real_results` :1461, `_crawl_step` :1628, `load_project_context` :2044, `test_page` :2217, `_score_search` :2521, `_summary` :3003; `cli.py` `_add_project_parser` :284, `_project` :364 | Built and committed. CLI and local web UI | A pull runs timed steps (google, engines, crawl, train, save) and saves `google.json`, `pull.json` and the trained engine per pull. On SmartCrew: repeat pull 10.1 s, cold pull 37.7 s, `project test` 3.0 to 3.4 s wall for all 16 searches. REAL results keep their source and pull time; the committed file is labeled "pull date not recorded". Without a Google key, a pull reuses saved, imported or another project's REAL results and says Google was not asked. |
-| **On-topic check** | `relevance.py` `TopicModel` :152, `todo_list` :383 | Built | Calibrated per project from the REAL top 10 pages: search words used, TF-IDF topic match, repetition. Leave-one-out on SmartCrew: 119 of 120 readable REAL pages pass. A cake recipe is off topic on 16 of 16 searches, SmartCrew's homepage on 3 of 16. Never tested on pages that failed to rank, because the data holds none. |
+| **Project tester (the product)** | `project.py` `create_project` :847, `import_serp_csv` :1052, `pull` :1176, `borrow_real_results` :1461, `_crawl_step` :1628, `load_project_context` :2044, `test_page` :2217, `_score_search` :2521, `_summary` :3003; `cli.py` `_add_project_parser` :284, `_project` :364 | Built and committed. CLI and local web UI | A pull runs timed steps (google, engines, crawl, train, save) and saves `google.json`, `pull.json` and the trained engine per pull. On the 16-search benchmark: repeat pull 10.1 s, cold pull 37.7 s, `project test` 3.0 to 3.4 s wall for all 16 searches. REAL results keep their source and pull time; the committed file is labeled "pull date not recorded". Without a Google key, a pull reuses saved, imported or another project's REAL results and says Google was not asked. |
+| **On-topic check** | `relevance.py` `TopicModel` :152, `todo_list` :383 | Built | Calibrated per project from the REAL top 10 pages: search words used, TF-IDF topic match, repetition. Leave-one-out on the benchmark: 119 of 120 readable REAL pages pass. A cake recipe is off topic on 16 of 16 searches, the homepage on 3 of 16. Never tested on pages that failed to rank, because the data holds none. |
 | **Site-history slot (the headline)** | `site_history.py` `fit_site_history` :128, `site_history_position` :200, `site_history_backtest` :320; `project.py` `_site_slot` :2674 | Built | A two-parameter pairwise logistic on how many of the project's other searches list each site in their REAL top 10. Needs only REAL result lists, so results with no stored HTML still count. Content blind: editing the page does not move it. Reproduces the lab on the 128 stored pages: miss 1.836 vs 2.023 for the middle guess. |
 | **Content-model slot** | `project.py` `insertion_position` :2206, `content_insertion_backtest` :2132; `confidence.py` `loo_fit` :49; `lambdamart.py`; `features.py` (34 features) | Kept, labeled "content model (unvalidated)" | Insertion miss 2.5 places vs 2.0 for the middle guess (128 stored results). Order backtest pairwise 0.528 on 458 pairs. Every call UNSURE. Drives version-to-version changes and `--fail-on-content-regression` only. |
 | **AI engines, REAL** | `engines.py` `ENGINE_SPECS` :107, rate tables :149 to :163, `ask_engine` :909, `ask_engines` :1150; `project_engines.py` `run_engines_step` :111, `latest_engines` :242 | Built. Tested only against mocks | ChatGPT (OpenAI Responses API, web search), Claude (Messages API, web search tool), Perplexity (Agent API, Sonar), Gemini (Interactions API, Google Search). Without a key: `not run: needs <ENV VAR>` and no call. Empty or refused answers are errors, never "not cited". Bing Copilot is not covered. |
-| **AI simulation, PREDICTED** | `engines.py` `simulate_citations` :1865, `agreement_with_real` :1792; `project_engines.py` `attach_ai` :361 | Built. Fake LLM only | Our LLM answers from the stored Google top 10 plus your page, all page text fenced as data, labeled as our model. 96 LLM calls per SmartCrew test at the default 3 runs. Ungraded until REAL engine answers exist; `agreement_with_real` is the grading hook. |
+| **AI simulation, PREDICTED** | `engines.py` `simulate_citations` :1865, `agreement_with_real` :1792; `project_engines.py` `attach_ai` :361 | Built. Fake LLM only | Our LLM answers from the stored Google top 10 plus your page, all page text fenced as data, labeled as our model. 96 LLM calls per 16-search test at the default 3 runs. Ungraded until REAL engine answers exist; `agreement_with_real` is the grading hook. |
 | **Web UI** | `serve.py` `create_app` :624, routes :656 to :903, `GuardMiddleware` :502, `JobManager` :282 | Built. One computer, no login | Pull now with a progress bar per step; Test a page (upload, paste, or preview URL); results, versions, compare, AI engines, CSV import. Binds 127.0.0.1 with a Host allowlist, CSRF on every POST, 5 MB cap, strict CSP. Measured: Pull now 10.8 s, Test a page 3.6 s from click to results. |
 | Older single-page tester | `tester.py` `load_sim_context` :116, `pick_targets` :255, `score_page` :361, `TesterHistory` :551, `board_dict` :670, `watch` :887; `cli.py` `_tester` :748 | Works. Superseded by `project test` | Up to 5 target queries per page. Backtest pairwise 0.528 on 458 pairs. |
 | Optimize loop | `optimize.py` `Guards` :108, `check_guards` :225, `judge_candidate` :438, `LlmRewriter` :498, `RulesRewriter` :545, `optimize` :762; `cli.py` `_optimize` :860 | Works. Parked as a product claim | It rewrites toward the content model, which the insertion backtest puts behind the middle guess. Not wired into projects. The LLM rewriter has run only against fakes. |
 | Bundle what-if | `whatif.py` `score_many` :150, `worse_than_live` :846, `render_regression` :945 | Works, text only | Unchanged since 2026-11-03. |
 | SERP ingestion | `serp.py` `resolve_serp` :277; depth cap of 20 at :122, :144 and :198 | Wired, never run live | SerpAPI, then DataForSEO, then Serper. Brave is refused for projects because it is not Google. No cost metering. No AI Overview parsing. Positions 11 to 100 need the cap raised. |
-| Rank tracker | `loop.py` `track_ranks` :386, `is_our_url` :65 | Partial | Stores only our best position, through a SmartCrew-bound `is_our_url`. Not linked to tested versions, so the scorecard does not exist yet. |
+| Rank tracker | `loop.py` `track_ranks` :386, `is_our_url` :65 | Partial | Stores only our best position, through a single-domain `is_our_url`. Not linked to tested versions, so the scorecard does not exist yet. |
 | LLM layer | `llm.py` `LIST_RATES` :21, Anthropic reply cap :145, `CachingLlm` :167, `resolve_llm` :273 | Works | `LIST_RATES` prices only gpt-4o-mini and claude-3-5-haiku; any other model logs as unpriced. |
 | Crawler | `crawl/fetch.py` `_get_capped` :245; `crawl/urls.py` `assert_safe_url` :63 | Works | Respects robots.txt, refuses private, CGNAT and IPv4-mapped addresses, streams with a 2 MB cap. One gap remains: the host is resolved and checked at `urls.py:94`, then httpx resolves it again to connect, so DNS rebinding is still possible. |
 | Queue and store | `jobs.py`, `worker.py`, `db.py` | Works | Postgres `SKIP LOCKED`, tsvector and pgvector. Used by the older AEO API, not by projects yet. |
@@ -42,11 +42,11 @@ On 2026-11-04 `src/aeo/ranksim` is 20,196 lines. All of it is committed on the b
 
 **Tests and reproducibility**
 - 2026-11-04: `python -m pytest -q .` passes **265 tests** in 11.5 s, with no network.
-- `python -m aeo.ranksim evaluate smartcrew/serp.csv` gives pairwise **0.524** on 458 pairs, NDCG at 10 0.725, Spearman 0.080, top-3 0.562, on 128 of 135 labeled rows. Seven rows are uncovered (two g2.com HTTP 403, capterra HTTP 404, thedigitalprojectmanager HTTP 403, facebook blocked by robots.txt).
-- `data/` is gitignored, so a fresh clone has no stored pages and no projects. The README quickstart rebuilds the SmartCrew project from the committed file in about a minute. A cold crawl today stores fewer pages than the shared database holds (30 of 137 REAL results had no stored HTML in the cold run, and its content backtest was pairwise 0.516 on 306 pairs instead of 0.528 on 458), so a fresh clone does not reproduce the numbers above exactly.
+- `python -m aeo.ranksim evaluate data/serp.csv` gives pairwise **0.524** on 458 pairs, NDCG at 10 0.725, Spearman 0.080, top-3 0.562, on 128 of 135 labeled rows. Seven rows are uncovered (two g2.com HTTP 403, capterra HTTP 404, thedigitalprojectmanager HTTP 403, facebook blocked by robots.txt).
+- `data/` is gitignored, so a fresh clone has no stored pages and no projects. The README quickstart rebuilds a local project from your SERP CSV in about a minute. A cold crawl today stores fewer pages than the shared database holds (30 of 137 REAL results had no stored HTML in the cold run, and its content backtest was pairwise 0.516 on 306 pairs instead of 0.528 on 458), so a fresh clone does not reproduce the numbers above exactly.
 - The accuracy lab's scripts live outside the repo. The simple versions of its two insertion backtests run in the product at every engine load.
 
-**Accuracy** (SmartCrew, 16 searches, REAL file with no pull date; full protocol in section 6):
+**Accuracy** (16-search benchmark, REAL file with no pull date; full protocol in section 6):
 
 | Measure | Value |
 |---|---|
@@ -59,7 +59,7 @@ On 2026-11-04 `src/aeo/ranksim` is 20,196 lines. All of it is committed on the b
 | Content-model order, `evaluate` | Pairwise 0.524 on 458 pairs (0.5 is a coin flip) |
 | On-topic check | 119 of 120 readable REAL pages pass; untested on pages that failed to rank |
 
-**Single-tenant hardcodes.** The project flow has none: `project.py`, `site_history.py`, `relevance.py`, `project_engines.py` and the project routes in `serve.py` take any site and any searches. The only SmartCrew string there is the source label for the committed file (`project.py:79` and `:1166`). Hardcodes remain in the older commands:
+**Single-tenant hardcodes.** The project flow has none: `project.py`, `site_history.py`, `relevance.py`, `project_engines.py` and the project routes in `serve.py` take any site and any searches. Legacy single-domain hardcodes were removed in favor of `--domain` / `RANKSIM_DOMAIN`:
 
 - `__init__.py:6` (`OUR_DOMAIN`, used by `loop.py:65`)
 - `check.py:262`, `space.py:135`
@@ -83,7 +83,7 @@ On 2026-11-04 `src/aeo/ranksim` is 20,196 lines. All of it is committed on the b
 **Core loop.** Steps 1 to 4 are built. Steps 5 to 7 are the scorecard, which is next.
 
 1. **Project.** A site plus its key searches, from the web form or `project create`. Searches can be added or removed later.
-2. **Pull now.** One button. The REAL Google top 10 for every search (SerpAPI, DataForSEO or Serper), a crawl of every result page and of your own site's pages, the mini search engine trained on exactly those pages, and the AI engines asked every search. Each step is timed and shown with a progress bar. Measured on SmartCrew: about 10 s for a repeat pull, 37.7 s for a cold one; the Google API step itself has not been timed because no key is set.
+2. **Pull now.** One button. The REAL Google top 10 for every search (SerpAPI, DataForSEO or Serper), a crawl of every result page and of your own site's pages, the mini search engine trained on exactly those pages, and the AI engines asked every search. Each step is timed and shown with a progress bar. Measured on the 16-search benchmark: about 10 s for a repeat pull, 37.7 s for a cold one; the Google API step itself has not been timed because no key is set.
 3. **Test a page.** Upload, paste or give a preview URL, plus the URL the page will live at. About 3 s for 16 searches. Per search: the on-topic check, the PREDICTED slot among the REAL results with a likely range, the REAL top 10 with your page marked, the pages above you and why, the content model's slot (labeled unvalidated), the REAL AI citations per engine, and an optional PREDICTED AI answer simulation. A to-do list ranks the fixes from the on-topic check.
 4. **Iterate.** Every version is saved (v1, v2, and so on) and rescored against the stored copy of the URL and the previous version on the same engine. The compare page puts two versions side by side. `--fail-on-regression` fails a CI build when a version stops being on topic for a search.
 5. **Publish.** A person ships the version. Nothing publishes itself.
@@ -117,10 +117,10 @@ Provable facts (noindex, a canonical moved, a 404 without a redirect, an inlink 
 | Marketing-site engineer (Growth tier) | Every PR or preview deploy | `project test --json --fail-on-regression` on the changed pages, provable facts, blast radius |
 | Agency account manager | Client work; monthly report; migration pitch | One project per client workspace, white-label report, Snapshot, Migration Sign-off |
 
-**What the tester shows** (a `project test` run on SmartCrew's stored data on 2026-11-04, `--no-save --no-sim`. Everything below is real output. Lines are shortened with [...] and some lines are left out.)
+**What the tester shows** (a `project test` run on stored benchmark data on 2026-11-04, `--no-save --no-sim`. Everything below is real output. Lines are shortened with [...] and some lines are left out.)
 
 ```
-$ python -m aeo.ranksim project test smartcrew smartcrew/pr8_v3/compare-hcss-heavyjob-alternative.html --url https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/ --no-save --no-sim
+$ python -m aeo.ranksim project test example data/drafts/compare-hcss-heavyjob-alternative.html --url https://www.example.com/compare/hcss-heavyjob-alternative/ --no-save --no-sim
 PREDICTED: your page is on topic for 16 of your 16 key searches. Where it is on topic, your site's track record puts it in Google's top 3 on 0 (that slot comes from your site, not the page text). REAL (pull date not recorded): this exact URL is in the top 10 for 1 of them; some page of your site is for 5.
 
 PREDICTED top 3 on 0 of 16 searches, top 10 on 16 of 16. REAL (pull date not recorded): top 10 on 1 of 16. [...]
@@ -134,14 +134,14 @@ How accurate it is: In backtests this predictor put a hidden page within 2 place
    Content model (unvalidated) PREDICTED #5 of 9 [...]. Confidence UNSURE. Linear check PREDICTED #1.
    REAL (pull date not recorded): this URL is #7.
    Check (site history): PREDICTED #4 but REAL #7 (pull date not recorded), 3 places optimistic here.
-   REAL top 9 (smartcrew/serp.csv (committed 2026-10-29, pull date not recorded)):
+   REAL top 9 (data/serp.csv (pull date not recorded)):
       #1   getonecrew.com  10 HCSS HeavyJob Alternatives: Top Picks for 2026 - OneCrew  (stored)
       #2   reddit.com  Estimating software options? : r/estimators  (stored)
       #3   truein.com  7 Best Heavy Civil Construction Time Tracking Software (2026  (stored)
       >>  YOUR PAGE (PREDICTED #4)
       #4   constructionbids.ai  HCSS Alternatives for Heavy Civil Contractors (2026)  (stored)
       [...]
-      #7   smartcrewhq.com [this URL]  HCSS Alternative for Dirtwork Contractors | SmartCrew  (stored)
+      #7   example.com [this URL]  HCSS Alternative for Dirtwork Contractors | Example  (stored)
       [...]
    Why these pages sit above your slot (site history, REAL counts; editing the page does not change it):
       REAL #2 reddit.com: Site history: its site is in the REAL top 10 of 13 other searches, yours in 4, so it gets a 58% PREDICTED chance of outranking you. [...]
@@ -346,7 +346,7 @@ $72K enterprise ACV is upside, available only once the ledger shows measured lif
   - Enterprise: $706.28 instead of $193.50 (77,400 answers), cost to serve about $1,716 instead of about $1,203, 62% GM instead of 73.3%.
   - Blended at M33: about $94.7K a month more (Team, Growth and Enterprise; the Agency panel is not broken out), about $390K in total, so about 61% GM instead of about 71%, before token costs.
   - **Founder decision:** run the hosted panel through DataForSEO (keeps this plan's math, but its answers must first be checked against the engine APIs), or use the engine APIs with cheaper models and fewer prompts or repeats, or reprice. Until that is decided, the plan keeps the DataForSEO line.
-- **The PREDICTED AI answer simulation.** One SmartCrew test with the simulation on is 96 LLM calls (16 searches × 3 runs × with and without your page). At gpt-4o-mini's list price and the token sizes the web UI assumes (3,000 in and 300 out per call, `serve.py:1509-1511`), that is about $0.06 per test, against a $0.005 budget per tester check. So the simulation is off by default, as built, and is not part of a tester check. It would be sold as its own metered unit.
+- **The PREDICTED AI answer simulation.** One 16-search test with the simulation on is 96 LLM calls (16 searches × 3 runs × with and without your page). At gpt-4o-mini's list price and the token sizes the web UI assumes (3,000 in and 300 out per call, `serve.py:1509-1511`), that is about $0.06 per test, against a $0.005 budget per tester check. So the simulation is off by default, as built, and is not part of a tester check. It would be sold as its own metered unit.
 
 **Funding and team** (assumption: a $3.5M seed; the repo says nothing about funding)
 
@@ -376,7 +376,7 @@ $72K enterprise ACV is upside, available only once the ledger shows measured lif
 
 The PREDICTED slot is always labeled PREDICTED and printed next to its own backtest. It is never sold as a Google forecast.
 
-**Why no on-page model works yet.** Google's top 10 is already filtered for relevance, so relevance features cannot order pages inside it. Pairwise agreement with Google's order over the 458 SmartCrew pairs, where 0.5 is a coin flip:
+**Why no on-page model works yet.** Google's top 10 is already filtered for relevance, so relevance features cannot order pages inside it. Pairwise agreement with Google's order over the 458 benchmark pairs, where 0.5 is a coin flip:
 - Content signals: title BM25 0.465, embedding similarity 0.463, hand content weights 0.445, LambdaMART 0.524
 - Site and link signals: how many other searches list the site 0.684 [0.622, 0.744], corpus PageRank 0.585, corpus domain rank 0.586, Tranco popularity 0.562
 
@@ -388,7 +388,7 @@ More training searches do not help the content model: its pairwise was 0.531 wit
 3. **Settings.**
    - **New URL (S1)** is the headline: every row of the hidden URL is removed from training and from the priors.
    - **New site:** the hidden page's site appears in no other search. This is the honest number for a new customer.
-   - **Known site:** a new page on a site that ranks for other searches. This is the honest number for SmartCrew.
+   - **Known site:** a new page on a site that ranks for other searches. This is the honest number for an established client.
    - **S2:** every row of the hidden page's domain removed. This is a stress test for content models.
 4. **Metrics per hidden page:** miss in places (MAE), exact, within 1, within 2, and top-3 correct. Always saying "not top 3" already scores 62% on top-3, so that metric is reported but never gated alone.
 5. **Baselines:** always the middle slot, (n + 1) // 2, and a random slot.
@@ -396,7 +396,7 @@ More training searches do not help the content model: its pairwise was 0.531 wit
 7. **Live version (the scorecard):** the same metrics on frozen slots, graded against the REAL position at +28 days, leave-one-site-out, next to the noise band from repeated pulls.
 8. **In the product today:** `site_history_backtest` (`site_history.py:320`) and `content_insertion_backtest` (`project.py:2132`) recompute the simple version (no nesting, no intervals) for each project at engine load and print it on every board. The lab's nested, bootstrapped version is a set of scripts outside the repo; committing it is a G0 item.
 
-**Where it stands** (accuracy lab, 2026-11-04, SmartCrew's 16 searches, 128 stored REAL pages, setting S1):
+**Where it stands** (accuracy lab, 2026-11-04, 16 benchmark searches, 128 stored REAL pages, setting S1):
 
 | Method | Miss in places [95% CI] | Within 2 places | Difference vs middle [95% CI] |
 |---|---|---|---|
@@ -420,7 +420,7 @@ The stacker's LambdaMART weight came out slightly negative, so the headline is t
 **What grows it, in order**
 1. **Positions 11 to 100 per search.** About 10 times more pages per search, real negatives, and the only way to test "will it make the top 10" and the on-topic check's false-pass rate.
 2. **Before and after observations of the same URL.** Repeated pulls of the same searches, and Search Console positions for the customer's own pages. This is the only way to validate content edits and to measure the noise floor, which is unknown today: with 16 searches, differences under about 0.2 places cannot be detected.
-3. **Hundreds of searches across distinct topics.** SmartCrew's 16 are near duplicates of one topic, which is why the site signal's learning curve flattens.
+3. **Hundreds of searches across distinct topics.** The 16 benchmark searches are near duplicates of one topic, which is why the site signal's learning curve flattens.
 4. **Backlink and authority data per URL and domain.** Link and site signals are the only family with measured signal, and the corpus link graph is sparse (PageRank takes only 18 distinct values).
 
 **The Goodhart risk.** An optimizer pointed at a model that is worse than guessing the middle will game it. That describes today's content model, so `optimize` stays out of the project flow and out of marketing until G1c passes. The headline slot cannot be gamed by page edits, because it ignores the page. The on-topic check can be gamed (a page can repeat search words), which is why it has a repetition floor and why the guards in `optimize.py` (`check_guards` :225, `judge_candidate` :438) stay in force for any automated rewrite:
@@ -459,8 +459,8 @@ A version chosen because a model scored it highest looks better to that model th
 
 | Gate | Target date | Bar | Unlocks | Status on 2026-11-04 |
 |---|---|---|---|---|
-| G0 | M1 | The lab is a committed script that reruns on any project. `evaluate` and the site-history backtest reproduce from a fresh clone (committed snapshot or rebuild script). Two pulls of the same searches at least 7 days apart measure the noise floor. Positions 11 to 100 are pulled for every SmartCrew search | Publishing any accuracy number outside the product | Not met: no SERP key, no repeat pull, lab scripts outside the repo, `data/` gitignored |
-| G1 | M3 | Pooled over at least 300 searches from at least 10 projects in different topics, setting S1: the headline slot's miss is below always-middle (whole paired 95% interval below 0) overall **and** in the known-site group; within 2 places at least 70% | The measured hit rate, with its interval and the middle baseline, may be quoted outside the product; the PREDICTED slot appears in paid reports | SmartCrew alone (16 searches, one topic): overall passes at -0.20 [-0.32, -0.09], within 2 places 68%; known-site group fails at -0.04 [-0.18, +0.08] |
+| G0 | M1 | The lab is a committed script that reruns on any project. `evaluate` and the site-history backtest reproduce from a fresh clone (committed snapshot or rebuild script). Two pulls of the same searches at least 7 days apart measure the noise floor. Positions 11 to 100 are pulled for every benchmark search | Publishing any accuracy number outside the product | Not met: no SERP key, no repeat pull, lab scripts outside the repo, `data/` gitignored |
+| G1 | M3 | Pooled over at least 300 searches from at least 10 projects in different topics, setting S1: the headline slot's miss is below always-middle (whole paired 95% interval below 0) overall **and** in the known-site group; within 2 places at least 70% | The measured hit rate, with its interval and the middle baseline, may be quoted outside the product; the PREDICTED slot appears in paid reports | The 16-search single-topic benchmark alone: overall passes at -0.20 [-0.32, -0.09], within 2 places 68%; known-site group fails at -0.04 [-0.18, +0.08] |
 | G1c | M6 | On the G1 data, a page-dependent predictor (its slot moves when the text changes) beats the site-history slot beyond noise in the known-site group and beats always-middle in S2 | "Edit the page and see the slot move"; CLEARER tags on content calls; optimize marketed as a PREDICTED rank lever | Not met: no tested content model beats the middle (best: ridge, +0.02 [-0.06, +0.10]) |
 | G2 | M6 to M9 | Live scorecard: at least 300 published pages with frozen slots, graded at +28 days, leave-one-site-out. The frozen slot's miss is below always-middle beyond noise on pages that reached the REAL top 10. The share of PREDICTED on-topic pages that reach the REAL top 10, and of PREDICTED off-topic pages that do (from positions 11 to 100), are measured and published | The measured live hit rate is printed next to every PREDICTED slot | Scorecard not built |
 | G3 | ~M15 | Edit direction: on at least 500 live frozen before and after pairs of the same URL, the PREDICTED change in slot has the right sign beyond the noise band at least 80% of the time on CLEARER calls, at coverage of at least 30%, with the optimize slice reported apart | Opt-in predictive BLOCK in CI (`--fail-on-content-regression` as a failed status); the predicted half of Migration Sign-off | Not started |
@@ -501,7 +501,7 @@ In year 1 the moat is workflow plus trust. The data advantage only exists if G1 
 | **Keep** | `confidence.py`, `noise.py`, `score.py` | UNSURE and CLEARER for content calls; the noise band once repeated pulls exist; `score.py` as the independent linear check |
 | **Kill** | `sim/fanout.py`, `pipeline.py` synthetic share, `providers/search.py`, `examples/run_local.py` | No longer sold as a product claim; the code stays parked |
 | **Kill** | `scripts/ai_eval.sh`; `check.py` `_fix_loop` :481, which discards the HTML it writes; any PREDICTED slot shown without its backtest | |
-| **Kill** | The SmartCrew hardcodes in the older commands (section 2) | Projects already take any site; SmartCrew is project #1 |
+| **Kill** | Legacy single-domain hardcodes in the older commands (section 2) | Projects already take any site |
 | **Build** | New | Tenancy (tenant, project, page versions, pulls, frozen slots, observations) with RLS and auth; GitHub App and Vercel/Netlify hooks that run `project test --json --fail-on-regression` on changed pages; a free Snapshot with one project test on the domain's top page; white-label reports; Stripe with metered tester checks |
 
 **What is built now (2026-11-04).** Steps 1 to 4 of the core loop in section 3, end to end, on one computer: project, Pull now, Test a page, versions. 265 tests pass. Nothing has run against a live Google, AI engine or LLM API.
@@ -510,14 +510,14 @@ In year 1 the moat is workflow plus trust. The data advantage only exists if G1 
 
 **Days 0-30 (to Dec 2, 2026)**
 - Commit the project tester, the web UI and the review fixes.
-- Buy a SERP key, run the first live pull on SmartCrew, raise the depth cap and pull positions 11 to 100.
+- Buy a SERP key, run the first live pull on the design-partner project, raise the depth cap and pull positions 11 to 100.
 - Pull the same searches again a week later and measure the noise floor.
 - Commit the accuracy lab as a script, and make `evaluate` reproducible from a fresh clone (G0).
 - Put a key on one AI engine and the simulation, and measure cost per answer and per test.
 - Decide the AI panel data path (section 5).
 
 **Days 31-60 (to Jan 1, 2027)**
-- Scorecard v1 on SmartCrew: mark published versions, freeze slots, grade on later pulls.
+- Scorecard v1 on the design-partner project: mark published versions, freeze slots, grade on later pulls.
 - Tenancy, auth and RLS; host the web UI.
 - Close DNS rebinding in the crawler.
 - Search Console OAuth plus the 16-month backfill.
@@ -545,9 +545,9 @@ In year 1 the moat is workflow plus trust. The data advantage only exists if G1 
 ## 8. Go-to-market
 
 **First 10 customers (M0-M3)**
-- SmartCrew converts to paid.
+- First design partner converts to paid.
 - Add 9 B2B and vertical SaaS content teams at $500-1,000 a month, chosen because they ship 15+ pages a month or have a migration on the calendar.
-- **Do not sign SmartCrew's direct competitors** (hcss.com, stackct.com and others in its SERP) without SmartCrew's agreement.
+- **Do not sign a design partner's direct competitors** in its SERP without its agreement.
 - Every design partner agrees to let us publish anonymized ledger accuracy, including the tester's misses.
 
 **First 100 (M3-M12)**
@@ -575,10 +575,10 @@ In year 1 the moat is workflow plus trust. The data advantage only exists if G1 
 | GitHub/Vercel marketplaces | M5 | Growth tier and developer installs |
 | AEs (enterprise, then Growth) | M6 / M9 | Sales-assisted pipeline |
 
-**SmartCrew case study** (publish only with permission)
+**Design-partner case study** (publish only with permission)
 - Accuracy going from 16 to 300 queries, re-measured, misses included.
-- Tester calls on SmartCrew pages vs what REAL ranks did at +28 days.
-- If PR8 ships: what the tester said about v2 and v3 vs what REAL ranks did at +28 days.
+- Tester calls on design-partner pages vs what REAL ranks did at +28 days.
+- When a draft bundle ships: what the tester said about v2 and v3 vs what REAL ranks did at +28 days.
 
 ---
 
@@ -639,9 +639,9 @@ In year 1 the moat is workflow plus trust. The data advantage only exists if G1 
 
 ## 11. Sources
 
-**Repo:** `docs/accuracy.md`, `ACCURACY_PLAN.md`, `smartcrew/pr8-v2-compare.txt`, `smartcrew/pr8-v3-compare.txt`, the code audits cited by file and line above, and `tester` and `optimize` runs on the stored SmartCrew data on 2026-11-03.
+**Repo:** `docs/accuracy.md`, `ACCURACY_PLAN.md`, `data/bundle-v2-compare.txt`, `data/bundle-v3-compare.txt`, the code audits cited by file and line above, and `tester` and `optimize` runs on the stored benchmark data on 2026-11-03.
 
-**2026-11-04 revision:** `project create`, `import-serp`, `pull`, `test`, `show` and `evaluate` runs on SmartCrew's stored data and on scratch copies of it on 2026-11-04; `python -m pytest -q .` (265 passed); the accuracy lab of 2026-11-04 (leave-one-search-out insertion backtest with nested tuning and a 4,000-resample search bootstrap; its scripts are outside the repo, and `site_history.py` reproduces its headline numbers on the stored pages); the engine API shapes and rate tables recorded in `engines.py` (checked against each vendor's documentation on 2026-11-04, never called live).
+**2026-11-04 revision:** `project create`, `import-serp`, `pull`, `test`, `show` and `evaluate` runs on stored benchmark data and on scratch copies of it on 2026-11-04; `python -m pytest -q .` (265 passed); the accuracy lab of 2026-11-04 (leave-one-search-out insertion backtest with nested tuning and a 4,000-resample search bootstrap; its scripts are outside the repo, and `site_history.py` reproduces its headline numbers on the stored pages); the engine API shapes and rate tables recorded in `engines.py` (checked against each vendor's documentation on 2026-11-04, never called live).
 
 **Semrush and Adobe**
 - https://www.businesswire.com/news/home/20260302904076/en/Semrush-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results

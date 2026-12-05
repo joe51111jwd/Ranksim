@@ -60,9 +60,9 @@ def test_confidence_stays_unsure_when_gaps_do_not_help():
 
 def test_link_graph_respects_depth_and_records_orphans():
     pages = {
-        "https://www.smartcrewhq.com/": "<html><title>Home</title><a href='/a'>hcss alternative</a></html>",
-        "https://www.smartcrewhq.com/a": "<html><title>A</title><a href='https://other.example/z'>out</a></html>",
-        "https://www.smartcrewhq.com/orphan": "<html><title>Orphan</title><p>alone</p></html>",
+        "https://target.example/": "<html><title>Home</title><a href='/a'>workflow alternative</a></html>",
+        "https://target.example/a": "<html><title>A</title><a href='https://other.example/z'>out</a></html>",
+        "https://target.example/orphan": "<html><title>Orphan</title><p>alone</p></html>",
         "https://other.example/z": "<html><title>Out</title></html>",
     }
 
@@ -72,19 +72,20 @@ def test_link_graph_respects_depth_and_records_orphans():
         return "", "error"
 
     graph = crawl_link_graph(
-        ["https://www.smartcrewhq.com/", "https://www.smartcrewhq.com/orphan"],
+        ["https://target.example/", "https://target.example/orphan"],
         fetch=fetch,
+        our_domain="target.example",
         our_internal_depth=2,
         outbound_depth=1,
         max_fetches=10,
         max_per_host=10,
         our_host_cap=10,
     )
-    assert graph.nodes["https://www.smartcrewhq.com/a"].depth == 1
-    assert graph.nodes["https://www.smartcrewhq.com/orphan"].orphan is True
-    assert graph.nodes["https://www.smartcrewhq.com/"].orphan is False
+    assert graph.nodes["https://target.example/a"].depth == 1
+    assert graph.nodes["https://target.example/orphan"].orphan is True
+    assert graph.nodes["https://target.example/"].orphan is False
     assert any(dst == "https://other.example/z" for _src, dst, _anchor in graph.edges)
-    assert "hcss alternative" in graph.nodes["https://www.smartcrewhq.com/a"].anchors
+    assert "workflow alternative" in graph.nodes["https://target.example/a"].anchors
 
 
 def test_cheap_model_defaults_and_disk_cache(tmp_path, monkeypatch):
@@ -136,26 +137,26 @@ def test_space_does_not_invent_a_rank_for_missing_html():
 
     examples = []
     for index in range(2):
-        query = f"dirtwork software {index}"
+        query = f"workflow software {index}"
         for position, url, title in (
             (1, f"https://rival.example/{index}", query),
-            (2, f"https://www.smartcrewhq.com/{index}", "notes"),
+            (2, f"https://target.example/{index}", "notes"),
         ):
-            page = PageDoc(url=url, title=title, h1=title, body=(title + " ") * 40, word_count=80, is_ours="smartcrewhq" in url)
+            page = PageDoc(url=url, title=title, h1=title, body=(title + " ") * 40, word_count=80, is_ours="target.example" in url)
             examples.append(RankExample(query, url, position, {"bm25_title": 1.0 if position == 1 else 0.0}))
     fit = loo_fit(examples, feature_names=["bm25_title"], keep_models=True)
     labels = [
-        SerpLabel("dirtwork software 0", "https://rival.example/0", 1, None, "manual_csv"),
-        SerpLabel("dirtwork software 0", "https://www.smartcrewhq.com/0", 2, None, "manual_csv"),
-        SerpLabel("dirtwork software 0", "https://missing.example/hidden", 3, None, "manual_csv"),
-        SerpLabel("dirtwork software 1", "https://rival.example/1", 1, None, "manual_csv"),
-        SerpLabel("dirtwork software 1", "https://www.smartcrewhq.com/1", 2, None, "manual_csv"),
+        SerpLabel("workflow software 0", "https://rival.example/0", 1, None, "manual_csv"),
+        SerpLabel("workflow software 0", "https://target.example/0", 2, None, "manual_csv"),
+        SerpLabel("workflow software 0", "https://missing.example/hidden", 3, None, "manual_csv"),
+        SerpLabel("workflow software 1", "https://rival.example/1", 1, None, "manual_csv"),
+        SerpLabel("workflow software 1", "https://target.example/1", 2, None, "manual_csv"),
     ]
     pages = {}
     for row in examples:
-        pages[row.url] = PageDoc(url=row.url, title=row.url, body="x " * 40, word_count=40, is_ours="smartcrewhq" in row.url)
+        pages[row.url] = PageDoc(url=row.url, title=row.url, body="x " * 40, word_count=40, is_ours="target.example" in row.url)
     report = build_space(labels, pages, fit.models, ["rival.example", "missing.example"])
-    board = next(item for item in report.boards if item.query == "dirtwork software 0")
+    board = next(item for item in report.boards if item.query == "workflow software 0")
     missing = next(player for player in board.players if player.domain == "missing.example")
     assert missing.real_position == 3
     assert missing.predicted_rank is None
@@ -184,8 +185,8 @@ def test_demo_page_labels_predicted_ranks():
     from aeo.ranksim.demo import render_page
 
     result = CheckResult(
-        query="hcss alternative",
-        url="https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/",
+        query="workflow alternative",
+        url="https://target.example/compare/workflow-alternative/",
         predicted_rank=2,
         predicted_of=6,
         confidence="UNSURE",
@@ -195,8 +196,8 @@ def test_demo_page_labels_predicted_ranks():
         fix_note="AI rewrite did not run.",
     )
     html = render_page(
-        queries=["hcss alternative"],
-        selected="hcss alternative",
+        queries=["workflow alternative"],
+        selected="workflow alternative",
         url_value="",
         html_value="",
         result=result,

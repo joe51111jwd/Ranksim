@@ -132087,8 +132087,8 @@
     "2026-11-16"
    ],
    "emu_history_sources": [
-    "smartcrew-index-deep:2026-11-16:abspos",
-    "smartcrew-q100:2026-11-16"
+    "primary-index-deep:2026-11-16:abspos",
+    "primary-q100:2026-11-16"
    ],
    "equal_to_table_path": true,
    "nov16_no_deep_features": true,

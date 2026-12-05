@@ -128,20 +128,20 @@ Entrants take the vacated slot exactly in 10 of 34 cases. More often they land a
 
 - Swaps outnumber additions 84 to 17 among new rows whose site was already on page one. So the frozen rule's site anchor (dp) mostly works as a swap detector. The swapped slot beats c9 on 6 of 7 slices. It loses on o30 Nov 16 (3 against 6 of 13), the only three-pull, three-day-gap slice.
 - Additions are rare (17) and do not cluster next to the incumbent: 1 landed directly below it, 10 landed two or more below, 6 above. "Host clustering" is not supported, and dp+1 is no better than dp (5 against 7).
-- In 6 swap rows two URLs of the same site claim the same old slot (for example two smartcrewhq.com pages replacing one, or two YouTube videos replacing one). Only one can take it.
+- In 6 swap rows two URLs of the same site claim the same old slot (for example two site-client.example pages replacing one, or two YouTube videos replacing one). Only one can take it.
 
 Swap rows by site (new rows, pooled design plus emulation, top 6):
 
 | site | swap rows | within 1 of swapped slot | band3 swapped slot | band3 c9 |
 |---|---|---|---|---|
-| smartcrewhq.com | 19 | 8 | 8 | 5 |
+| site-client.example | 19 | 8 | 8 | 5 |
 | reddit.com | 19 | 12 | 13 | 3 |
 | youtube.com | 19 | 10 | 10 | 8 |
 | myquoteiq.com | 9 | 5 | 5 | 2 |
 | fieldwire.com | 4 | 1 | 1 | 2 |
 | agtek.com | 3 | 0 | 0 | 1 |
 
-Reddit thread rotation is the cleanest swap: the new thread takes the old thread's slot. The client's own site (smartcrewhq.com) swaps often, which is consistent with its page and URL changes in this period (RESULTS-claude.md, section 3.4).
+Reddit thread rotation is the cleanest swap: the new thread takes the old thread's slot. The client's own site (site-client.example) swaps often, which is consistent with its page and URL changes in this period (RESULTS-claude.md, section 3.4).
 
 ### (c) First unstable position across yesterday's pulls
 

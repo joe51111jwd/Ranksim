@@ -140,7 +140,7 @@ def intent_match(intent: str, url: str, title: str) -> float:
         if "/features/" in haystack:
             return 0.3
         return 0.0
-    if any(marker in haystack for marker in ("/industries/", "/dirtwork", "/features/", "/blog/best", "software")):
+    if any(marker in haystack for marker in ("/industries/", "/solutions/", "/features/", "/blog/best", "software")):
         return 1.0
     return 0.4
 

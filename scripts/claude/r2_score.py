@@ -140,12 +140,12 @@ def score_t3(directory: Path, day_a: str, day_b: str, force: bool, allow_incompl
         "pulls_day_a": counts_a,
         "pulls_day_b": counts_b,
         "pairs_dropped_other_previous_day": dropped,
-        "slices": {"smartcrew_100": ho.t3_summary(main)},
+        "slices": {"primary_100": ho.t3_summary(main)},
     }
     print(f"R2 T3 {directory.name} held-out transition {day_a} -> {day_b} (PREDICTED)")
     print(f"  pulls day_a: {json.dumps(counts_a)}")
     print(f"  pulls day_b: {json.dumps(counts_b)}")
-    sh._print_t3("smartcrew_100 (decision population)", report["slices"]["smartcrew_100"])
+    sh._print_t3("primary_100 (decision population)", report["slices"]["primary_100"])
     for group, part in frame.groupby("grp"):
         report["slices"][group] = ho.t3_summary(part)
         sh._print_t3(group, report["slices"][group])

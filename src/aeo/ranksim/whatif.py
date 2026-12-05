@@ -12,12 +12,12 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from aeo.crawl.urls import domain_of, normalize_url
+from aeo.ranksim import resolve_target_domain
 from aeo.ranksim.attribution import LABELS
 from aeo.ranksim.features import FEATURE_NAMES, PageDoc, raw_features
 from aeo.ranksim.groundtruth import SerpLabel
 from aeo.ranksim.lambdamart import (
     RankExample,
-    _is_smartcrew,
     _lookup_page,
     build_examples,
     cross_validate,
@@ -26,12 +26,6 @@ from aeo.ranksim.lambdamart import (
     predict_scores,
 )
 from aeo.ranksim.loop import page_from_html
-
-FOCUS_QUERIES = (
-    "all in one heavy civil software",
-    "all in one dirt work software",
-    "hcss alternative",
-)
 
 
 @dataclass
@@ -108,9 +102,14 @@ class WhatIfReport:
     bundle_urls: list[str]
 
 
-def overrides_from_html(html_by_url: dict[str, str], pages: dict[str, PageDoc]) -> list[Override]:
+def overrides_from_html(
+    html_by_url: dict[str, str],
+    pages: dict[str, PageDoc],
+    *,
+    target_domain: str | None = None,
+) -> list[Override]:
     """Build page docs from supplied HTML. Missing corpus pages are not invented elsewhere."""
-    donor = _domain_donor(pages, "smartcrewhq.com")
+    explicit_domain = resolve_target_domain(target_domain)
     overrides: list[Override] = []
     for url, html in html_by_url.items():
         key = normalize_url(url)
@@ -120,6 +119,8 @@ def overrides_from_html(html_by_url: dict[str, str], pages: dict[str, PageDoc]) 
             _copy_graph(existing, doc)
             overrides.append(Override(url=key, doc=doc, in_corpus=True))
             continue
+        donor_domain = domain_of(url) or explicit_domain
+        donor = _domain_donor(pages, donor_domain) if donor_domain else None
         doc.pagerank = 0.0
         doc.authority = 0.0
         doc.anchors = ""
@@ -138,12 +139,20 @@ def score_whatif(
     intents: dict[str, str] | None = None,
     *,
     today: date | None = None,
+    target_domain: str | None = None,
 ) -> WhatIfReport:
     """Score every labeled query before the bundle and after it.
 
     Each query is scored by a model trained on the other queries only.
     """
-    reports = score_many(labels, pages, {"bundle": overrides}, intents, today=today)
+    reports = score_many(
+        labels,
+        pages,
+        {"bundle": overrides},
+        intents,
+        today=today,
+        target_domain=target_domain,
+    )
     return reports["bundle"]
 
 
@@ -155,6 +164,7 @@ def score_many(
     *,
     today: date | None = None,
     compute_accuracy: bool = True,
+    target_domain: str | None = None,
 ) -> dict[str, WhatIfReport]:
     """Score several HTML bundles with one leave-one-query-out fit per query.
 
@@ -163,9 +173,11 @@ def score_many(
     """
     today = today or date.today()
     intents = intents or {}
+    target_domains = _resolve_target_domains(target_domain, pages, variants)
+    cv_domain = next(iter(target_domains)) if len(target_domains) == 1 else target_domain
     examples, uncovered, withheld = build_examples(labels, pages, intents, today=today)
     if compute_accuracy:
-        accuracy = cross_validate(examples, real_google=True, folds_mode="loo")
+        accuracy = cross_validate(examples, real_google=True, folds_mode="loo", target_domain=cv_domain)
         accuracy.uncovered_urls = uncovered
         accuracy.navboost_withheld = withheld
         pairwise = accuracy.pairwise_accuracy
@@ -203,6 +215,7 @@ def score_many(
                 models[query],
                 today,
                 withhold=withheld,
+                target_domains=target_domains,
             )
             for query in by_query
         ]
@@ -225,6 +238,8 @@ def score_many(
 def render_whatif(
     report: WhatIfReport,
     statuses: dict[str, tuple[str, str | None]] | None = None,
+    *,
+    focus_queries: tuple[str, ...] = (),
 ) -> str:
     """Plain-text report. Every rank line is labeled predicted."""
     lines: list[str] = []
@@ -241,7 +256,7 @@ def render_whatif(
     )
     lines.append(
         "Confidence: use the cross-validated numbers above. Pairwise accuracy is the one to trust first. "
-        "Spearman and the top-3 hit rate move around on a 16-query file. A predicted slot is a score inside "
+        "Spearman and the top-3 hit rate move around on a small labeled file. A predicted slot is a score inside "
         "the crawled set."
     )
     lines.append(
@@ -255,7 +270,7 @@ def render_whatif(
         "content_page_predicted\tcontent_page_url\tbefore_n\tafter_n"
     )
     lines.append(
-        "content_page_predicted is the best SmartCrew URL whose extracted body has at least 150 words. "
+        "content_page_predicted is the best target-site URL whose extracted body has at least 150 words. "
         "A page under 150 words is gated behind those."
     )
     for row in report.queries:
@@ -275,14 +290,45 @@ def render_whatif(
                 ]
             )
         )
-    focus = [row for row in report.queries if row.query in FOCUS_QUERIES]
-    rest = [row for row in report.queries if row.query not in FOCUS_QUERIES]
+    focus = [row for row in report.queries if row.query in focus_queries]
+    rest = [row for row in report.queries if row.query not in focus_queries]
     lines.append("")
-    lines.append("Detail. Focus queries are first. Ranks are predicted.")
+    lines.append("Detail. Ranks are predicted.")
     for row in focus + rest:
-        lines.extend(_render_query(row, statuses or {}))
+        lines.extend(_render_query(row, statuses or {}, focus_queries=focus_queries))
     text = "\n".join(lines) + "\n"
     return text.replace("\u2014", " - ").replace("\u2013", "-")
+
+
+def _resolve_target_domains(
+    target_domain: str | None,
+    pages: dict[str, PageDoc],
+    variants: dict[str, list[Override]],
+) -> set[str]:
+    explicit = resolve_target_domain(target_domain)
+    if explicit:
+        return {explicit}
+    domains: set[str] = set()
+    for overrides in variants.values():
+        for row in overrides:
+            host = domain_of(row.doc.url)
+            if host:
+                domains.add(host)
+    if domains:
+        return domains
+    for doc in pages.values():
+        if getattr(doc, "is_ours", False):
+            host = domain_of(doc.url)
+            if host:
+                domains.add(host)
+    return domains
+
+
+def _is_target(url: str, target_domains: set[str]) -> bool:
+    if not target_domains:
+        return False
+    host = domain_of(url)
+    return any(host == domain or host.endswith("." + domain) for domain in target_domains)
 
 
 def _score_query(
@@ -295,6 +341,7 @@ def _score_query(
     today: date,
     *,
     withhold: bool,
+    target_domains: set[str],
 ) -> QueryWhatIf:
     intent = _intent(query, intents)
     labeled: list[tuple[SerpLabel, PageDoc]] = []
@@ -330,11 +377,11 @@ def _score_query(
     swap_rank = _ranks(swap_scores)
     after_rank = _ranks(after_scores)
     gain = _gains(model)
-    smart_labels = [label for label in labels if _is_smartcrew(domain_of(label.url))]
-    real_label = min(smart_labels, key=lambda label: (label.position, label.url)) if smart_labels else None
+    target_labels = [label for label in labels if _is_target(label.url, target_domains)]
+    real_label = min(target_labels, key=lambda label: (label.position, label.url)) if target_labels else None
     pages_out: list[PageMove] = []
     for index, (label, page) in enumerate(labeled):
-        if not _is_smartcrew(domain_of(page.url)):
+        if not _is_target(page.url, target_domains):
             continue
         key = normalize_url(page.url)
         override = overrides.get(key)
@@ -365,10 +412,10 @@ def _score_query(
             )
         )
     for offset, (override, doc) in enumerate(extras):
-        if not _is_smartcrew(domain_of(doc.url)):
+        if not _is_target(doc.url, target_domains):
             continue
         index = len(swap_docs) + offset
-        role = "inserted from the crawl, PR HTML" if override.in_corpus else "new URL, not in the crawl"
+        role = "inserted from the crawl, bundle HTML" if override.in_corpus else "new URL, not in the crawl"
         feature_lines = _new_page_lines(model, after_raw[index]) if model is not None else []
         if not override.in_corpus:
             feature_lines.insert(0, "Crawl PageRank is 0. This URL has no inlinks in the stored crawl.")
@@ -430,12 +477,12 @@ def _score_query(
                 title=title,
                 rival_rank=after_rank[rival_index] if rival_index is not None else None,
                 our_rank=our_after.after_rank if our_after else None,
-                is_ours=_is_smartcrew(domain_of(rival.url)),
+                is_ours=_is_target(rival.url, target_domains),
                 same_as_best=same_as_best,
                 feature_lines=feature_lines,
             )
         )
-    order = [(after_rank[index], doc.url, _is_smartcrew(domain_of(doc.url))) for index, doc in enumerate(after_docs)]
+    order = [(after_rank[index], doc.url, _is_target(doc.url, target_domains)) for index, doc in enumerate(after_docs)]
     order.sort(key=lambda item: item[0])
     return QueryWhatIf(
         query=query,
@@ -459,7 +506,12 @@ def _score_query(
     )
 
 
-def _render_query(row: QueryWhatIf, statuses: dict[str, tuple[str, str | None]]) -> list[str]:
+def _render_query(
+    row: QueryWhatIf,
+    statuses: dict[str, tuple[str, str | None]],
+    *,
+    focus_queries: tuple[str, ...] = (),
+) -> list[str]:
     lines = ["", f"Query: {row.query}", "Predicted. Not a live Google rank."]
     if row.real_position is None:
         lines.append("Real Google position: not in the labeled file.")
@@ -467,14 +519,14 @@ def _render_query(row: QueryWhatIf, statuses: dict[str, tuple[str, str | None]])
         crawled = "that URL was crawled" if row.real_crawled else "that URL was not crawled, so it has no before score"
         lines.append(f"Real Google position: {row.real_position:g} at {row.real_url} ({crawled}).")
     lines.append(
-        f"Best predicted SmartCrew page before: {_rank_cell(row.before_rank, row.before_n)} {row.before_url or '(none in the crawled labeled set)'}."
+        f"Best predicted target-site page before: {_rank_cell(row.before_rank, row.before_n)} {row.before_url or '(none in the crawled labeled set)'}."
     )
     if row.swap_rank is not None and row.swap_n != row.after_n:
         lines.append(
-            f"Best predicted SmartCrew page after HTML replacement only: {_rank_cell(row.swap_rank, row.swap_n)}."
+            f"Best predicted target-site page after HTML replacement only: {_rank_cell(row.swap_rank, row.swap_n)}."
         )
     lines.append(
-        f"Best predicted SmartCrew page after the bundle: {_rank_cell(row.after_rank, row.after_n)} {row.after_url or '(none)'}."
+        f"Best predicted target-site page after the bundle: {_rank_cell(row.after_rank, row.after_n)} {row.after_url or '(none)'}."
     )
     if row.after_words is not None and row.after_words < 150:
         lines.append(
@@ -483,13 +535,13 @@ def _render_query(row: QueryWhatIf, statuses: dict[str, tuple[str, str | None]])
         )
     if row.content_url and row.content_url != row.after_url:
         lines.append(
-            f"Best predicted SmartCrew page with at least 150 extracted words: {_rank_cell(row.content_rank, row.after_n)} {row.content_url}."
+            f"Best predicted target-site page with at least 150 extracted words: {_rank_cell(row.content_rank, row.after_n)} {row.content_url}."
         )
     if row.before_rank is None and row.after_rank is not None:
         lines.append(
-            "The after rank inserts SmartCrew into a set where the labeled file has no crawled SmartCrew URL. It is not a move from a Google position."
+            "The after rank inserts the target site into a set where the labeled file has no crawled target URL. It is not a move from a Google position."
         )
-    lines.append("SmartCrew pages in this query:")
+    lines.append("Target-site pages in this query:")
     for page in sorted(row.pages, key=lambda item: (item.after_rank or 999, item.url)):
         words = f"{page.words_after} words" if page.words_before is None else f"words {page.words_before} -> {page.words_after}"
         tables = f"{page.tables_after} tables" if page.tables_before is None else f"tables {page.tables_before} -> {page.tables_after}"
@@ -507,7 +559,7 @@ def _render_query(row: QueryWhatIf, statuses: dict[str, tuple[str, str | None]])
             lines.append("    thin-content gate: ranked behind every page with at least 150 words")
         for feature in page.feature_lines:
             lines.append(f"    feature {feature}")
-    lines.append("Real Google top 3, and the remaining gap versus the best predicted SmartCrew page:")
+    lines.append("Real Google top 3, and the remaining gap versus the best predicted target-site page:")
     if not row.gaps:
         lines.append("  This query has no labeled position 1 to 3.")
     for gap in row.gaps:
@@ -518,43 +570,43 @@ def _render_query(row: QueryWhatIf, statuses: dict[str, tuple[str, str | None]])
             continue
         if gap.same_as_best:
             lines.append(
-                f"  Google #{gap.position:g} is the best predicted SmartCrew page, at {_rank_cell(gap.rival_rank, row.after_n)}. "
+                f"  Google #{gap.position:g} is the best predicted target-site page, at {_rank_cell(gap.rival_rank, row.after_n)}. "
                 f"{_plain(gap.title)} | {gap.url}"
             )
             continue
         if gap.is_ours:
             lines.append(
-                f"  Google #{gap.position:g} is another SmartCrew URL, predicted {_rank_cell(gap.rival_rank, row.after_n)}. "
+                f"  Google #{gap.position:g} is another target-site URL, predicted {_rank_cell(gap.rival_rank, row.after_n)}. "
                 f"{_plain(gap.title)} | {gap.url}"
             )
             if gap.feature_lines:
-                lines.append("    Features where this SmartCrew URL is higher than the best predicted SmartCrew page:")
+                lines.append("    Features where this target-site URL is higher than the best predicted target-site page:")
                 for feature in gap.feature_lines:
                     lines.append(f"    {feature}")
             continue
         ahead = ""
         if gap.rival_rank is not None and gap.our_rank is not None:
             if gap.our_rank < gap.rival_rank:
-                ahead = "Model places SmartCrew ahead of this crawled page."
+                ahead = "Model places the target site ahead of this crawled page."
             elif gap.our_rank > gap.rival_rank:
-                ahead = "Model places this crawled page ahead of SmartCrew."
+                ahead = "Model places this crawled page ahead of the target site."
             else:
-                ahead = "Model ties SmartCrew with this crawled page."
+                ahead = "Model ties the target site with this crawled page."
         lines.append(
             f"  Google #{gap.position:g} predicted rank {_rank_cell(gap.rival_rank, row.after_n)} | {_plain(gap.title)} | {gap.url}"
         )
         if ahead:
             lines.append(f"    {ahead}")
         if gap.feature_lines:
-            lines.append("    Features where this page is still higher than the best predicted SmartCrew page:")
+            lines.append("    Features where this page is still higher than the best predicted target-site page:")
             for feature in gap.feature_lines:
                 lines.append(f"    {feature}")
         else:
-            lines.append("    No scored feature is higher on this page than on the best predicted SmartCrew page.")
-    if row.query in FOCUS_QUERIES:
+            lines.append("    No scored feature is higher on this page than on the best predicted target-site page.")
+    if row.query in focus_queries:
         lines.append("Predicted order after the bundle (crawled labeled URLs plus bundle URLs):")
         for rank, url, ours in row.order:
-            mark = " SmartCrew" if ours else ""
+            mark = " [target]" if ours else ""
             lines.append(f"  {rank}. {url}{mark}")
     return lines
 
@@ -622,7 +674,7 @@ def _gap_lines(ours: dict[str, float], rival: dict[str, float], gain: dict[str, 
     for _weighted, _delta, name, rival_value, our_value in rows[:limit]:
         label = LABELS.get(name, name)
         lines.append(
-            f"{label} Google page {_fmt_feature(rival_value)}, SmartCrew {_fmt_feature(our_value)}"
+            f"{label} Google page {_fmt_feature(rival_value)}, target page {_fmt_feature(our_value)}"
         )
     return lines
 
@@ -791,58 +843,6 @@ def _rank_cell(rank: int | None, total: int) -> str:
     return f"{rank} of {total}"
 
 
-# Queries each PR URL is written to rank for, among the labeled 16.
-PAGE_TARGETS: dict[str, tuple[str, ...]] = {
-    "https://www.smartcrewhq.com": (
-        "all in one dirtwork software",
-        "all in one dirt work software",
-        "all in one excavation software",
-        "all in one heavy civil software",
-        "all-in-one heavy civil construction software",
-        "best all in one heavy civil software",
-        "best all-in-one dirtworks software",
-        "best heavy civil construction software",
-        "best heavy construction software",
-        "heavy civil field management software",
-        "excavation contractor software",
-    ),
-    "https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative": (
-        "hcss alternative",
-        "hcss heavyjob alternative",
-        "hcss heavybid alternative",
-        "b2w alternative",
-    ),
-    "https://www.smartcrewhq.com/all-in-one-heavy-civil-software": (
-        "all in one heavy civil software",
-        "all-in-one heavy civil construction software",
-        "best all in one heavy civil software",
-        "best heavy civil construction software",
-        "best heavy construction software",
-        "heavy civil field management software",
-    ),
-    "https://www.smartcrewhq.com/all-in-one-dirt-work-software": (
-        "all in one dirt work software",
-        "all in one dirtwork software",
-        "best all-in-one dirtworks software",
-        "dirt work contractor software",
-        "all in one excavation software",
-    ),
-    "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees": (
-        "all in one dirt work software",
-        "all in one dirtwork software",
-        "best all-in-one dirtworks software",
-        "all in one excavation software",
-        "excavation contractor software",
-        "best heavy construction software",
-    ),
-    "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors": (
-        "dirt work contractor software",
-        "best all-in-one dirtworks software",
-        "all in one dirt work software",
-    ),
-}
-
-
 def worse_than_live(live_rank: int | None, new_rank: int | None) -> bool:
     """A higher rank number is worse. A page that was not on the live set cannot regress."""
     if live_rank is None:
@@ -852,8 +852,14 @@ def worse_than_live(live_rank: int | None, new_rank: int | None) -> bool:
     return new_rank > live_rank
 
 
-def render_three_way(live: WhatIfReport, v1: WhatIfReport, v2: WhatIfReport) -> str:
-    """Predicted live vs PR v1 vs PR v2. A v2 rank worse than live is a ship blocker."""
+def render_three_way(
+    live: WhatIfReport,
+    v1: WhatIfReport,
+    v2: WhatIfReport,
+    *,
+    page_targets: dict[str, tuple[str, ...]] | None = None,
+) -> str:
+    """Predicted live vs v1 vs v2. A v2 rank worse than live is a ship blocker."""
     lines = [
         "Predicted positions. Not live Google ranks.",
         "Model: LambdaMART, leave-one-query-out. The query being scored was not in that model.",
@@ -897,10 +903,27 @@ def render_three_way(live: WhatIfReport, v1: WhatIfReport, v2: WhatIfReport) -> 
             )
         )
     lines.append("")
-    lines.append("Per SmartCrew URL. A row is included when the query is a target, the URL is on the live set, or the URL is the best predicted SmartCrew page.")
+    lines.append(
+        "Per target URL. A row is included when the query is a target, the URL is on the live set, or the URL is the best predicted target-site page."
+    )
     lines.append("page\tquery\trole\tlive\tv1\tv2\tship")
-    for url in PAGE_TARGETS:
-        targets = set(PAGE_TARGETS[url])
+    target_map = {_key(url): set(qs) for url, qs in (page_targets or {}).items()}
+    urls: list[str] = list(target_map)
+    seen_urls = set(urls)
+    for report in (live, v1, v2):
+        for raw_url in report.bundle_urls:
+            key = _key(raw_url)
+            if key and key not in seen_urls:
+                seen_urls.add(key)
+                urls.append(key)
+        for row in report.queries:
+            for page in row.pages:
+                key = _key(page.url)
+                if key and key not in seen_urls:
+                    seen_urls.add(key)
+                    urls.append(key)
+    for url in urls:
+        targets = target_map.get(url, set())
         for query in live_by:
             left = _page_rank(live_by[query], url)
             mid = _page_rank(v1_by[query], url)
@@ -936,7 +959,7 @@ def render_three_way(live: WhatIfReport, v1: WhatIfReport, v2: WhatIfReport) -> 
         lines.append(f"Ship blockers: {len(blockers)}. v2 predicts worse than live.")
         lines.extend(blockers)
     else:
-        lines.append("Ship blockers: 0. No SmartCrew page or query has a v2 predicted rank worse than live.")
+        lines.append("Ship blockers: 0. No target-site page or query has a v2 predicted rank worse than live.")
     lines.append("These ranks are predicted slots in the crawled set.")
     text = "\n".join(lines) + "\n"
     return text.replace("\u2014", " - ").replace("\u2013", "-")
@@ -946,10 +969,12 @@ def render_regression(live: WhatIfReport, v2: WhatIfReport, v3: WhatIfReport) ->
     """Short predicted check of live, v2, and v3. Same-set ranks omit new URLs."""
     lines = [
         "Predicted positions. Not live Google ranks.",
-        "Same leave-one-query-out fit as the v2 run. Cross-validation was not rerun.",
-        "CV from that fit: pairwise 0.534, NDCG at 10 0.695, Spearman 0.075, top-3 hit rate 0.500.",
-        "Coverage: 122 of 135 labeled rows, 13 uncovered, 414 pairs.",
-        "Full-set ranks can include new SmartCrew URLs. Same-set ranks use only the live competitor set.",
+        "Same leave-one-query-out fit as the baseline run. Cross-validation was not rerun.",
+        (
+            f"Coverage: {live.n_labeled_urls} labeled URLs with HTML, {live.uncovered_urls} uncovered, "
+            f"{live.n_queries} queries."
+        ),
+        "Full-set ranks can include new target-site URLs. Same-set ranks use only the live competitor set.",
         "A CLEAR line is a same-set rank number worse than live.",
         "",
         "query\tlive\tv2\tv3",
@@ -971,7 +996,7 @@ def render_regression(live: WhatIfReport, v2: WhatIfReport, v3: WhatIfReport) ->
             )
         )
     lines.append("")
-    lines.append("Same-set check. Each live SmartCrew URL, v3 HTML, no new SmartCrew pages.")
+    lines.append("Same-set check. Each live target-site URL, v3 HTML, no new target-site pages.")
     lines.append("query\tpage\tlive\tv3_same_set")
     for query in live_by:
         right = v3_by[query]
@@ -998,7 +1023,7 @@ def render_regression(live: WhatIfReport, v2: WhatIfReport, v3: WhatIfReport) ->
         lines.append(f"Clearly worse than live: {len(clear)}.")
         lines.extend(clear)
     else:
-        lines.append("Clearly worse than live: none. No live SmartCrew URL lost a same-set rank under v3.")
+        lines.append("Clearly worse than live: none. No live target-site URL lost a same-set rank under v3.")
     lines.append("These ranks are predicted.")
     return ("\n".join(lines) + "\n").replace("\u2014", " - ").replace("\u2013", "-")
 

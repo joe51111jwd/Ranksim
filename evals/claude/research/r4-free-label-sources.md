@@ -229,6 +229,6 @@ Reading for this plan: many searches with moderate depth beat a few searches wit
 
 - Credits per call: the `credits` field of every stored response in the `serp_raw` table, grouped by `num`, `page` and whether the search starts with `site:`.
 - Scrape costs: the `credits` column of `/workspace/ranksim-scrape-2026-11-10/manifest.csv` (64 rows, 1 without a value).
-- Depth yields and the Majestic test: rows of source `smartcrew-index-deep:2026-11-16:abspos` in `serp_results`. Domains are registrable domains (last two labels, three for common two-part country suffixes). Small means not in the Majestic Million. Bootstrap: 2,000 draws over searches, seed 20261119.
+- Depth yields and the Majestic test: rows of source `primary-index-deep:2026-11-16:abspos` in `serp_results`. Domains are registrable domains (last two labels, three for common two-part country suffixes). Small means not in the Majestic Million. Bootstrap: 2,000 draws over searches, seed 20261119.
 - Common Crawl: CC-MAIN-2026-21, -25, -30, -34, -39, -43 `cluster.idx` and index blocks from `data.commoncrawl.org`. Samples seeded (20261120 and 7). User-content platforms (Reddit, Quora, Facebook, LinkedIn, YouTube, Instagram, Pinterest, TikTok, X) left out.
 - The scripts were run inline and not saved, as this run may only create this memo. Each step can be rebuilt from the description above.

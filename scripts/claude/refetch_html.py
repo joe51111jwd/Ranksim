@@ -44,7 +44,7 @@ SIDECAR_DIR = REPO / "evals" / "claude" / "pipeline"
 NY = ZoneInfo("America/New_York")
 
 # Same exclusions as scripts/claude/rsdata.py.
-SKIP_SOURCES = ("smartcrew-index-deep:2026-11-16",)
+SKIP_SOURCES = ("primary-index-deep:2026-11-16",)
 SKIP_PREFIX = "keyword-sample:"
 
 SELECT_SQL = """

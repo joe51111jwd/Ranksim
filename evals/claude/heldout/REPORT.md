@@ -175,7 +175,7 @@ Verdict: the prediction **held** on both transitions. The falsifier did not fire
 
 Rule (preregistration): diagnostic, no Target passes on it. The prediction holds when BM25F and the seven-feature text vote each order same-site top-10 pairs at a rate between 0.55 and 0.65 (point estimate, ties half) and above their own cross-site rate on the same lists. Scorer outputs PREDICTED, orders REAL.
 
-Pairs: 182 same-site pairs on Nov 18 and 19 together. 125 lacked usable HTML for both pages, 6 were duplicate content. 51 scored, on 25 searches and 10 sites (46 distinct URL pairs). The top 5 sites hold 88% of them (hcss.com 20, smartcrewhq.com 10, slashdot.org 8, trimble.com 4, agtek.com 3). 1,761 cross-site pairs scored on 91 searches.
+Pairs: 182 same-site pairs on Nov 18 and 19 together. 125 lacked usable HTML for both pages, 6 were duplicate content. 51 scored, on 25 searches and 10 sites (46 distinct URL pairs). The top 5 sites hold 88% of them (hcss.com 20, site-client.example 10, slashdot.org 8, trimble.com 4, agtek.com 3). 1,761 cross-site pairs scored on 91 searches.
 
 | Days | Same-site pairs / searches / sites | BM25F same-site | BM25F cross-site | BM25F same minus cross | Text vote same-site | Text vote cross-site | Text vote same minus cross |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -113,7 +113,7 @@ def test_unknown_social_profiles_stay_none_not_zero():
         ({"filled_on": datetime(2026, 11, 25, 9, tzinfo=UTC)}, "filled_on must be a calendar date"),
         ({"filled_on": "2026-11-25T09:00:00Z"}, "filled_on must be a date like"),
         ({"site": "not a domain"}, "is not a domain"),
-        ({"site": "smartcrewhq.com"}, "excluded"),
+        ({"site": "excluded-client.example"}, "excluded"),
     ],
 )
 def test_form_errors_name_the_field(change, message):
@@ -434,7 +434,7 @@ def test_client_refuses_bad_requests_before_sending():
 
     client, _ = make_client(handler)
     with pytest.raises(GscError, match="excluded"):
-        client.query("sc-domain:smartcrewhq.com", "2026-12-01", "2026-12-02")
+        client.query("sc-domain:excluded-client.example", "2026-12-01", "2026-12-02")
     with pytest.raises(ValueError):
         client.query("https://a.example/", "2026-12-03", "2026-12-02")
     with pytest.raises(ValueError):
@@ -532,7 +532,7 @@ def test_early_signals_on_a_hand_made_series():
 def test_early_signals_one_complete_week_has_no_slope_and_drops_excluded_rows():
     # Fetched on 6 December, so the rows are knowable on both as_of dates below.
     rows = [replace(item, fetched_at="2026-12-06T06:00:00Z")
-            for item in (row("2026-12-01", 3), row("2026-12-02", 4, page="https://www.smartcrewhq.com/x"))]
+            for item in (row("2026-12-01", 3), row("2026-12-02", 4, page="https://www.excluded-client.example/x"))]
     # as_of 9 December: cutoff 7 December, days 0 to 7, so 8 days and 1 complete week.
     result = gsc.early_signals(rows, launch_date=LAUNCH, as_of=date(2026, 12, 9), target_searches=[])
     assert result["sc_complete_weeks"] == 1.0

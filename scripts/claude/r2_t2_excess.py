@@ -19,7 +19,7 @@ Method (the same as Q1 of scripts/claude/r2_t2_signal.py)
   consensus position, crossed (the row left or entered the top 10). Interval: 95% cluster bootstrap,
   2000 draws, seed 20261119, clusters sorted, control means re-estimated inside every draw. Clusters:
   search (primary), URL and site. Cuts: all rows, start 2 to 10, both without the client site
-  (smartcrewhq.com, treated and control rows alike), material against rows with no change at all,
+  (site-client.example, treated and control rows alike), material against rows with no change at all,
   and any change against none.
 
 Prediction checked (theory.md, stated before scoring, PREDICTED): the difference in P(moved),
@@ -69,7 +69,7 @@ DESIGN_MAX_DATE = "2026-11-17"
 assert rs.DESIGN_MAX_DATE == DESIGN_MAX_DATE, "design cutoff changed"
 FIRST_HELDOUT_DAY = sh.FIRST_HELDOUT_DAY  # "2026-11-18"
 DECISION_GROUPS = sh.DECISION_GROUPS  # ("o30", "a70")
-CLIENT_SITE = sh.T2_OWN_SITE  # "smartcrewhq.com"
+CLIENT_SITE = sh.T2_OWN_SITE  # "site-client.example"
 ABSENT = rs.ABSENT
 
 OUT_HELDOUT = ROOT / "evals" / "claude" / "heldout-r2"

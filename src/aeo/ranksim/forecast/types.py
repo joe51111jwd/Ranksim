@@ -49,7 +49,7 @@ def _site_of(value: str) -> str:
 def is_excluded_site(value: str | None) -> bool:
     """True when a site, domain or URL belongs to config.EXCLUDED_SITES once normalised.
 
-    "www.SmartCrewHQ.com" and "https://blog.smartcrewhq.com/x" are excluded like "smartcrewhq.com".
+    "www.Excluded-Client.example" and "https://blog.excluded-client.example/x" are excluded like "excluded-client.example".
     A raw string is never compared as it comes.
     """
     if not value:

@@ -1328,7 +1328,7 @@ def sample_keywords(keywords: pd.DataFrame, count: int, seed: int) -> list[str]:
 
 def excluded_site_mask(sites: pd.Series) -> pd.Series:
     """True where a site value names an excluded site (config.EXCLUDED_SITES) once normalised: lower case and
-    site_key (www and subdomains folded), so 'WWW.SmartCrewHQ.com ' cannot slip through a raw isin."""
+    site_key (www and subdomains folded), so 'WWW.Excluded-Client.example ' cannot slip through a raw isin."""
     from ..site_history import site_key
 
     bad = set()

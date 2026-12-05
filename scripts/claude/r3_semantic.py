@@ -743,7 +743,7 @@ def sigmoid(x: np.ndarray) -> np.ndarray:
 SANITY_TRIPLES: list[tuple[str, str, str]] = [
     (
         "free alternative to raken",
-        "Looking for a free alternative to Raken? SmartCrew has a free plan for small "
+        "Looking for a free alternative to Raken? FieldApp has a free plan for small "
         "construction crews with daily reports, time cards and crew scheduling, while Raken "
         "starts at a paid per user price.",
         "Our company was founded in 2009 in Denver. We believe in hard work, honest "

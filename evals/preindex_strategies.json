@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "id": "preindex-independent-candidate-membership",
+      "method": "Select sites returned by Bing or DuckDuckGo. Use Google membership as the outcome; predict from publisher title and description, holding out both query and site.",
+      "sample": {
+        "test_query_sites": 793,
+        "google_top_ten_members": 249,
+        "test_queries": 221,
+        "test_sites": 337,
+        "all_candidate_query_sites": 7571,
+        "all_scorable_query_sites": 7419,
+        "all_observed_google_query_sites": 5788,
+        "all_google_query_sites_in_candidate_pool": 2848
+      },
+      "outcome": {
+        "measure": "Brier loss (lower is better)",
+        "native_content": 0.22711413613836523,
+        "training_prevalence": 0.22708359299852984,
+        "estimated_gain": -3.054313983538554e-05,
+        "decision": "No observed improvement."
+      },
+      "limitations": [
+        "Cross-sectional German trending queries, May\u2013June 2025.",
+        "Every candidate already appeared on another engine; Google-only sites cannot be candidates.",
+        "Established sites; no launch date or day-90 outcome."
+      ],
+      "evidence": [
+        "evals/preindex_candidates/README.md",
+        "evals/preindex_candidates/result.json",
+        "evals/preindex_candidates/benchmark.py"
+      ]
+    },
+    {
+      "id": "preindex-flight-rival-order",
+      "method": "Compare the frozen logistic ranker with BM25F on the same observed target\u2013rival pairs, withholding whole queries and target domain families from training.",
+      "sample": {
+        "test_queries": 79,
+        "country_query_boards": 158,
+        "observed_directed_pairs": 13776,
+        "scored_directed_pairs": 13618,
+        "target_rows": 1580,
+        "scorable_targets": 1571,
+        "high_gap_directed_pairs": 3394
+      },
+      "outcome": {
+        "pairwise_accuracy": 0.6133059186370979,
+        "lexical_pairwise_accuracy": 0.5306946688206785,
+        "gain_query_bootstrap_95": [
+          0.05515499826719941,
+          0.10949886830410495
+        ],
+        "high_gap_accuracy": 0.6826753093694755,
+        "high_gap_fraction_all_pairs": 0.2463704994192799,
+        "conditional_slot_mae": 2.6785486950986632,
+        "midpoint_slot_mae": 2.4073838319541694,
+        "decision": "Candidate improves flight rival ordering. Midpoint has lower slot error."
+      },
+      "limitations": [
+        "Only returned Google Custom Search results, March 2020; no launch or non-entry outcomes.",
+        "Publisher page captures followed ranks by ten days.",
+        "The high-gap decision is uncalibrated; pairs may reappear in both directions."
+      ],
+      "evidence": [
+        "evals/preindex_benchmark/DESIGN.md",
+        "evals/preindex_benchmark/results.json",
+        "evals/preindex_benchmark/benchmark.py",
+        "evals/preindex_benchmark/flight_weights.json",
+        "src/aeo/ranksim/preindex_flights.py"
+      ]
+    },
+    {
+      "id": "preindex-offline-product-replay",
+      "method": "Run the application's preindex entry point for a preselected target in each external board. Hide the target family and preserve the remaining observed rival order.",
+      "sample": {
+        "country_query_boards": 12,
+        "eligible_target_rival_comparisons": 106,
+        "scored_target_rival_comparisons": 86,
+        "point_slot_outputs": 7,
+        "conditional_ranges": 10
+      },
+      "outcome": {
+        "backend": "bm25f-v1",
+        "correct_rival_calls": 42,
+        "conditional_accuracy": 0.4883720930232558,
+        "coverage": 0.8113207547169812,
+        "point_slot_mae": 3.2857142857142856,
+        "observed_slots_in_returned_ranges": 1,
+        "decision": "The small real-board replay does not establish dependable slot accuracy."
+      },
+      "limitations": [
+        "Same historical flight source; deliberately small, deterministic sample.",
+        "HTML was reconstructed from publisher page fields; original markup is unavailable.",
+        "Range bounds describe ordering constraints rather than forecast uncertainty."
+      ],
+      "evidence": [
+        "evals/preindex_benchmark/DESIGN.md",
+        "evals/preindex_benchmark/product_check.py",
+        "evals/preindex_benchmark/product_results.json",
+        "src/aeo/ranksim/preindex.py"
+      ]
+    },
+    {
+      "id": "preindex-news-rival-context-and-native-match",
+      "method": "Select sites from Brave for English news headlines. Use a disjoint Mojeek competitor panel and its pre-period Tranco popularity as the benchmark. Add candidate H1/body semantic relevance to predict contemporaneous Google top-ten membership on held-out sites and queries.",
+      "sample": {
+        "test_query_sites": 1491,
+        "google_top_ten_members": 393,
+        "test_queries": 773,
+        "test_sites": 422,
+        "all_candidate_query_sites": 20359,
+        "all_scorable_query_sites": 12155,
+        "all_observed_google_query_sites_except_source": 18946,
+        "all_google_query_sites_in_candidate_pool": 4140
+      },
+      "outcome": {
+        "measure": "Brier loss (lower is better)",
+        "rival_context": 0.1983344547740621,
+        "rival_context_and_native_relevance": 0.1938719213228881,
+        "training_prevalence": 0.19755845180795117,
+        "gain_over_rival_context": 0.004462533451173991,
+        "gain_query_bootstrap_95": [
+          0.0029985005235387825,
+          0.005933873511430569
+        ],
+        "gain_site_bootstrap_95": [
+          -0.002218075204083193,
+          0.011890998508767516
+        ],
+        "auc_rival_context": 0.5133854289779706,
+        "auc_with_native_relevance": 0.6153821196994766,
+        "average_precision_rival_context": 0.29244418766359426,
+        "average_precision_with_native_relevance": 0.3808764457819319,
+        "decision": "Native relevance improved average discrimination in this archive. The site-resampled Brier interval crosses zero. Keep the probability model research-only."
+      },
+      "limitations": [
+        "Candidates are existing publishers returned by Brave for Guardian-derived English news headlines. Source publisher excluded.",
+        "The semantic inputs are published all-MiniLM-L6-v2 bi-encoder cosines on native H1 and body, distinct from the product cross-encoder.",
+        "Filtered snapshots exclude pages with missing features. No launch dates, prelaunch measurements, or day-90 outcomes. Historical calibration understates membership in both populated bins."
+      ],
+      "evidence": [
+        "evals/preindex_candidates/SEMANTIC_DESIGN.md",
+        "evals/preindex_candidates/semantic_result.json",
+        "evals/preindex_candidates/semantic_news.py"
+      ]
+    }
+  ]
+}

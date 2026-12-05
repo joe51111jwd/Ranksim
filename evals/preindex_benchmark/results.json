@@ -1,0 +1,157 @@
+{
+  "source": "https://www.kaggle.com/api/v1/datasets/download/eliasdabbas/flights-serps-and-landing-pages/flights_serp_scrape.csv",
+  "source_sha256": "0d00327448683a4b14db327015f1d62f985bc35f8419b63f63737d58cb105a4d",
+  "features": [
+    "page",
+    "head",
+    "passage",
+    "title_match",
+    "h1_match",
+    "meta_match",
+    "path_match",
+    "body_match",
+    "title_phrase",
+    "h1_phrase",
+    "title_length",
+    "path_length",
+    "body_length",
+    "depth",
+    "parameters",
+    "homepage"
+  ],
+  "split": "Held-out whole query and target family across TLDs, all eligible rivals.",
+  "unique_queries_train": 121,
+  "unique_queries_test": 79,
+  "country_boards_test": 158,
+  "country_boards_scored": 158,
+  "test_families": 161,
+  "scored_families": 158,
+  "rows_in_train_query_boards": 2420,
+  "rows_in_test_query_boards": 1580,
+  "scorable_targets": 1571,
+  "targets_with_every_cross_family_rival_scorable": 1492,
+  "duplicate_board_url_rows_removed_all": 0,
+  "directed_rank_ties_all": 0,
+  "observed_cross_family_directed_pairs": 13776,
+  "scored_directed_pairs": 13618,
+  "pair_coverage": 0.9885307781649245,
+  "chance_on_pairs": 0.5,
+  "pairs": {
+    "lex_hit": {
+      "accuracy": 0.5306946688206785,
+      "query_interval": [
+        0.5075853699191095,
+        0.5542684628209019
+      ],
+      "target_family_interval": [
+        0.5136959399790725,
+        0.5454311515175011
+      ]
+    },
+    "model_hit": {
+      "accuracy": 0.6133059186370979,
+      "query_interval": [
+        0.5995730486146419,
+        0.6263637502546278
+      ],
+      "target_family_interval": [
+        0.5965006330628377,
+        0.6318689822168053
+      ]
+    },
+    "gain": {
+      "accuracy": 0.08261124981641944,
+      "query_interval": [
+        0.05515499826719941,
+        0.10949886830410495
+      ],
+      "target_family_interval": [
+        0.06021725517299154,
+        0.11095488375856279
+      ]
+    }
+  },
+  "at_probability_075": {
+    "pairs": 3394,
+    "fraction_all_test_pairs": 0.2463704994192799,
+    "fraction_of_scorable": 0.24922896166838007,
+    "queries": 79,
+    "families": 147,
+    "metrics": {
+      "lex_hit": {
+        "accuracy": 0.5347672362993517,
+        "query_interval": [
+          0.5066877999976003,
+          0.5654318021353422
+        ],
+        "target_family_interval": [
+          0.5123892563172219,
+          0.5569223657789126
+        ]
+      },
+      "model_hit": {
+        "accuracy": 0.6826753093694755,
+        "query_interval": [
+          0.6533059679873648,
+          0.7089651720556023
+        ],
+        "target_family_interval": [
+          0.659002382561419,
+          0.7091228336887978
+        ]
+      },
+      "gain": {
+        "accuracy": 0.14790807307012374,
+        "query_interval": [
+          0.11061476514849464,
+          0.18651370051319646
+        ],
+        "target_family_interval": [
+          0.11349553655831648,
+          0.1854488214814332
+        ]
+      }
+    }
+  },
+  "slots_among_scorable_rivals": {
+    "midpoint": {
+      "mean_absolute_error": 2.4073838319541694,
+      "within_one": 0.22788033099936347
+    },
+    "lexical": {
+      "mean_absolute_error": 2.9993634627625716,
+      "within_one": 0.3112667091024825
+    },
+    "candidate": {
+      "mean_absolute_error": 2.6785486950986632,
+      "within_one": 0.33800127307447486
+    }
+  },
+  "fits": [
+    {
+      "fold": 0,
+      "train_directed_pairs": 15744,
+      "test_directed_pairs": 1751
+    },
+    {
+      "fold": 1,
+      "train_directed_pairs": 19428,
+      "test_directed_pairs": 478
+    },
+    {
+      "fold": 2,
+      "train_directed_pairs": 6146,
+      "test_directed_pairs": 6038
+    },
+    {
+      "fold": 3,
+      "train_directed_pairs": 17938,
+      "test_directed_pairs": 1024
+    },
+    {
+      "fold": 4,
+      "train_directed_pairs": 9318,
+      "test_directed_pairs": 4327
+    }
+  ]
+}

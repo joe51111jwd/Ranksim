@@ -17,7 +17,7 @@ def test_prediction_hash_changes_when_the_position_changes():
     left = prediction_sha256(
         source_head="cbb50da",
         model_sha256="abc",
-        url="https://www.smartcrewhq.com/compare/workyard-alternative/",
+        url="https://www.example.com/compare/workyard-alternative/",
         query="workyard alternative",
         position=4,
         low=2,
@@ -27,7 +27,7 @@ def test_prediction_hash_changes_when_the_position_changes():
     right = prediction_sha256(
         source_head="cbb50da",
         model_sha256="abc",
-        url="https://www.smartcrewhq.com/compare/workyard-alternative/",
+        url="https://www.example.com/compare/workyard-alternative/",
         query="workyard alternative",
         position=5,
         low=3,

@@ -18,7 +18,7 @@ Status: IN PROGRESS (round 3 started Nov 19, 19:20 ET). This file is updated aft
 - Tests before any change: 463 passed, 6 failed. The 6 failures are all in `tests/test_layered_fetch.py` and come from this machine's DNS (every host resolves to a 198.18.x.x proxy address, which the fetch ladder refuses as non-public). They fail the same way on the untouched checkout. Not caused by this run.
 - Serper balance at start: 1,209 credits. Reserve kept: 250 (scripts refuse to go under 260).
 - Raw store at start: 7 pulled days for the original 30 searches (Nov 6, 9, 11, 13 single pulls; Nov 16, 17 three-pull consensus; Nov 18 two to three pulls, sealed), one day (Nov 16) for the 70 added searches plus a top-20/30 deep list, three single-pull days for the 15 Revorion searches.
-- A Google core update is running through about Nov 24 (noted in the SmartCrew PR 41 ledger). Every day in this run sits inside it.
+- A Google core update is running through about Nov 24 (noted in the PR 41 ledger). Every day in this run sits inside it.
 
 ## 2. How much target data exists (design days, REAL counts)
 
@@ -95,12 +95,12 @@ Yield: 0.018 material changes per URL per day (0.008 without the client's site).
 
 ### 3.4 Could the client's own edits fill the gap? No. Done.
 
-Scout note: `evals/claude/t2-edits/smartcrew_scout.md` (read-only, days through Nov 17).
+Scout note: `evals/claude/t2-edits/client_scout.md` (read-only, days through Nov 17, archived externally).
 
-- The SmartCrew site repo on this machine has exact before and after content for every edit, and 68 commits touched page copy between Oct 25 and Nov 18.
+- The client site repo on this machine has exact before and after content for every edit, and 68 commits touched page copy between Oct 25 and Nov 18.
 - But only about 12 (search, page) rows have a material edit, at least 20 hours before the next pull, a rank before and after, and a move. They sit on 4 pages and 2 edit days. 10 of the 12 are a page entering or leaving the top 10.
 - Edits ship in sitewide batches during a Google core update (Nov 10 to about Nov 24). Rows with no edit moved as often (85%) as rows with one (84%). A model that always says "up" would win.
-- One fact for the earlier team: SmartCrew PR 41 was merged and deployed on Nov 17 at 22:05 ET. The PR 41 draft ledger in this repo still says "not merged". This run does not touch that ledger.
+- One fact for the earlier team: PR 41 was merged and deployed on Nov 17 at 22:05 ET. The PR 41 draft ledger still says "not merged". This run does not touch that ledger.
 
 ### 3.5 Counterfactual pairwise diagnostic. DIAGNOSTIC ONLY, not proof. Done.
 

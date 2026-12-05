@@ -69,7 +69,7 @@ def test_history_parser_reads_real_layout(sample_root: Path):
     assert stats.snapshots == 5
     assert stats.dropped_no_rank == 1
     assert stats.dropped_excluded_site == 1
-    assert all(row["site"] != "smartcrewhq.com" for row in rows)
+    assert all(row["site"] != "excluded-client.example" for row in rows)
     first = [row for row in rows if row["snapshot_time"] == datetime(2025, 6, 1, 10, 0, 0, 123456, tzinfo=timezone.utc)]
     assert [row["rank"] for row in first] == [1, 2, 4, 5, 60]
     beta = next(row for row in first if row["rank"] == 2)
@@ -197,7 +197,7 @@ def test_build_and_load_panel_round_trip(sample_root: Path, tmp_path: Path):
     panel = pn.load_panel(panel_dir=out)
     assert tuple(panel.columns) == pn.PANEL_COLUMNS
     assert len(panel) == 16
-    assert "smartcrewhq.com" not in set(panel["site"])
+    assert "excluded-client.example" not in set(panel["site"])
     only = pn.load_panel(["keyword_id", "rank"], datasets=["dfs_history"], panel_dir=out)
     assert list(only.columns) == ["keyword_id", "rank"] and len(only) == 14
     assert pn.load_panel(["rank"], locales=["GB_en"], panel_dir=out).empty
@@ -571,13 +571,13 @@ def _write_part(folder: Path, sites: list[str]) -> None:
 
 
 def test_loaders_drop_an_excluded_site_however_a_writer_spelled_it(tmp_path: Path):
-    _write_part(tmp_path, ["WWW.SmartCrewHQ.com", "SmartCrewHQ.com", "blog.smartcrewhq.com", "ok.com"])
+    _write_part(tmp_path, ["WWW.Excluded-Client.example", "Excluded-Client.example", "blog.excluded-client.example", "ok.com"])
     panel = pn.load_panel(["keyword_id", "snapshot_time", "site", "rank"], panel_dir=tmp_path)
     assert list(panel["site"]) == ["ok.com"]
     raw = pd.DataFrame({"keyword_id": ["id"] * 2, "snapshot_time": [pd.Timestamp("2025-01-01", tz="UTC")] * 2,
-                        "site": ["Www.SmartCrewHQ.com", "ok.com"], "rank": [1, 2], pn.POISON_RISK_COLUMN: [False, False]})
+                        "site": ["Www.Excluded-Client.example", "ok.com"], "rank": [1, 2], pn.POISON_RISK_COLUMN: [False, False]})
     assert list(pn.site_positions(raw)["site"]) == ["ok.com"]
-    assert list(pn.excluded_mask(pd.Series(["SMARTCREWHQ.COM", "x.com", None]))) == [True, False, False]
+    assert list(pn.excluded_mask(pd.Series(["EXCLUDED-CLIENT.EXAMPLE", "x.com", None]))) == [True, False, False]
 
 
 def test_a_failed_panel_rebuild_leaves_the_old_panel_in_place(tmp_path: Path, sample_root: Path, monkeypatch):

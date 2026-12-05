@@ -467,11 +467,11 @@
         "https://bidsyncai.com/blog/heavy-civil-construction-software": "0 up, 1 down, 0 static",
         "https://ownrops.com/guides/best-land-clearing-software": "0 up, 1 down, 0 static",
         "https://www.hcss.com/products/construction-project-management-software": "0 up, 0 down, 1 static",
-        "https://www.smartcrewhq.com/all-in-one-dirt-work": "0 up, 2 down, 1 static",
-        "https://www.smartcrewhq.com/all-in-one-dirt-work-software": "1 up, 1 down, 0 static",
-        "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors": "0 up, 1 down, 0 static",
-        "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative": "1 up, 0 down, 0 static",
-        "https://www.smartcrewhq.com/dirt-work-software-with-crm": "0 up, 1 down, 0 static"
+        "https://www.site-client.example/all-in-one-dirt-work": "0 up, 2 down, 1 static",
+        "https://www.site-client.example/all-in-one-dirt-work-software": "1 up, 1 down, 0 static",
+        "https://www.site-client.example/blog/best-software-small-dirt-work-contractors": "0 up, 1 down, 0 static",
+        "https://www.site-client.example/compare/hcss-heavybid-alternative": "1 up, 0 down, 0 static",
+        "https://www.site-client.example/dirt-work-software-with-crm": "0 up, 1 down, 0 static"
       }
     },
     "material_summary": {
@@ -548,7 +548,7 @@
       },
       {
         "query": "all in 1 dirt work software",
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+        "key": "https://www.site-client.example/all-in-one-dirt-work",
         "window": "2026-11-09>2026-11-11",
         "pos_a": 8,
         "pos_b": 9,
@@ -556,7 +556,7 @@
       },
       {
         "query": "all in 1 dirt work software",
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+        "key": "https://www.site-client.example/all-in-one-dirt-work",
         "window": "2026-11-11>2026-11-13",
         "pos_a": 9,
         "pos_b": 9,
@@ -564,7 +564,7 @@
       },
       {
         "query": "best all-in-one dirtworks software",
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+        "key": "https://www.site-client.example/all-in-one-dirt-work",
         "window": "2026-11-11>2026-11-13",
         "pos_a": 5,
         "pos_b": 10,
@@ -572,7 +572,7 @@
       },
       {
         "query": "best all-in-one dirtworks software",
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+        "key": "https://www.site-client.example/all-in-one-dirt-work-software",
         "window": "2026-11-09>2026-11-11",
         "pos_a": 3,
         "pos_b": 1,
@@ -580,7 +580,7 @@
       },
       {
         "query": "all in one dirtwork software",
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+        "key": "https://www.site-client.example/all-in-one-dirt-work-software",
         "window": "2026-11-11>2026-11-16",
         "pos_a": 4,
         "pos_b": 10,
@@ -588,7 +588,7 @@
       },
       {
         "query": "dirt work management software",
-        "key": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors",
+        "key": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors",
         "window": "2026-11-09>2026-11-11",
         "pos_a": 6,
         "pos_b": 7,
@@ -596,7 +596,7 @@
       },
       {
         "query": "hcss heavybid alternative",
-        "key": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative",
+        "key": "https://www.site-client.example/compare/hcss-heavybid-alternative",
         "window": "2026-11-09>2026-11-11",
         "pos_a": 10,
         "pos_b": 9,
@@ -604,7 +604,7 @@
       },
       {
         "query": "dirt work software with crm",
-        "key": "https://www.smartcrewhq.com/dirt-work-software-with-crm",
+        "key": "https://www.site-client.example/dirt-work-software-with-crm",
         "window": "2026-11-09>2026-11-11",
         "pos_a": 2,
         "pos_b": 6,
@@ -2461,7 +2461,7 @@
         "strict_event_urls": 2,
         "strict_event_sites": 2,
         "event_examples": [
-          "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors: 'Best All-in-One Software for Small Dirtwork Contractors (2026)' -> 'Best all-in-one software for small dirtwork contractors'"
+          "https://www.site-client.example/blog/best-software-small-dirt-work-contractors: 'Best All-in-One Software for Small Dirtwork Contractors (2026)' -> 'Best all-in-one software for small dirtwork contractors'"
         ]
       },
       "2026-11-11>2026-11-13": {
@@ -2551,7 +2551,7 @@
         "strict_event_urls": 1,
         "strict_event_sites": 1,
         "event_examples": [
-          "https://www.smartcrewhq.com/compare/hcss-alternative: 'hcss alternative' -> 'HCSS Alternative: Read This Before You Sign'"
+          "https://www.site-client.example/compare/hcss-alternative: 'hcss alternative' -> 'HCSS Alternative: Read This Before You Sign'"
         ]
       }
     },
@@ -3609,7 +3609,7 @@
             "first_new": "2026-11-16"
           },
           {
-            "query": "smartcrew vs heavyjob",
+            "query": "client-site vs heavyjob",
             "days": [
               "2026-11-16"
             ],
@@ -3619,8 +3619,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/all-in-one-dirt-work",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-11",
         "old_title": "Best all in one dirtworks software",
@@ -3769,8 +3769,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/all-in-one-dirt-work",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-11",
         "fetch_new_day": "2026-11-13",
         "old_title": "Best All in One Dirtworks Software (2026): Honest Contractor Guide",
@@ -3918,8 +3918,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/all-in-one-dirt-work-software",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-11",
         "old_title": "Best all in one dirtworks software",
@@ -4013,8 +4013,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/all-in-one-dirt-work-software",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-11",
         "fetch_new_day": "2026-11-16",
         "old_title": "Best All in One Dirtworks Software (2026): Honest Contractor Guide",
@@ -4106,8 +4106,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/best-all-in-one-dirt-work-software",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-13",
         "old_title": "Best all in one dirtworks software",
@@ -4198,8 +4198,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-11",
         "old_title": "Best dirt work software for small companies",
@@ -4288,8 +4288,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/compare/hcss-heavybid-alternative",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-11",
         "old_title": "HCSS HeavyBid alternative",
@@ -4369,7 +4369,7 @@
             "first_new": null
           },
           {
-            "query": "smartcrew vs hcss",
+            "query": "client-site vs hcss",
             "days": [
               "2026-11-16"
             ],
@@ -4379,8 +4379,8 @@
         ]
       },
       {
-        "key": "https://www.smartcrewhq.com/dirt-work-software-with-crm",
-        "site": "smartcrewhq.com",
+        "key": "https://www.site-client.example/dirt-work-software-with-crm",
+        "site": "site-client.example",
         "fetch_old_day": "2026-11-09",
         "fetch_new_day": "2026-11-11",
         "old_title": "Dirt work software with CRM",
@@ -4752,7 +4752,7 @@
         },
         {
           "query": "all in 1 dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 8,
           "pos_b": 9,
@@ -4761,7 +4761,7 @@
         },
         {
           "query": "all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -4770,7 +4770,7 @@
         },
         {
           "query": "all in one dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -4779,7 +4779,7 @@
         },
         {
           "query": "all in one dirtwork software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -4788,7 +4788,7 @@
         },
         {
           "query": "all in 1 dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 9,
           "pos_b": 9,
@@ -4797,7 +4797,7 @@
         },
         {
           "query": "all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 11,
@@ -4806,7 +4806,7 @@
         },
         {
           "query": "all in one dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 11,
@@ -4815,7 +4815,7 @@
         },
         {
           "query": "all in one dirtwork software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 8,
@@ -4824,7 +4824,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 5,
           "pos_b": 10,
@@ -4833,7 +4833,7 @@
         },
         {
           "query": "best all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -4842,7 +4842,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 3,
           "pos_b": 1,
@@ -4851,7 +4851,7 @@
         },
         {
           "query": "all in one dirtwork software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-11>2026-11-16",
           "pos_a": 4,
           "pos_b": 10,
@@ -4860,7 +4860,7 @@
         },
         {
           "query": "best all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-11>2026-11-16",
           "pos_a": 11,
           "pos_b": 11,
@@ -4869,7 +4869,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-11>2026-11-16",
           "pos_a": 1,
           "pos_b": 1,
@@ -4878,7 +4878,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/best-all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-13",
           "pos_a": 1,
           "pos_b": 2,
@@ -4887,7 +4887,7 @@
         },
         {
           "query": "dirt work management software",
-          "key": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors",
+          "key": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 6,
           "pos_b": 7,
@@ -4896,7 +4896,7 @@
         },
         {
           "query": "hcss heavybid alternative",
-          "key": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative",
+          "key": "https://www.site-client.example/compare/hcss-heavybid-alternative",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 10,
           "pos_b": 9,
@@ -4905,7 +4905,7 @@
         },
         {
           "query": "dirt work software with crm",
-          "key": "https://www.smartcrewhq.com/dirt-work-software-with-crm",
+          "key": "https://www.site-client.example/dirt-work-software-with-crm",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 2,
           "pos_b": 6,
@@ -5122,7 +5122,7 @@
       "material_detail": [
         {
           "query": "all in 1 dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 8,
           "pos_b": 9,
@@ -5131,7 +5131,7 @@
         },
         {
           "query": "all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -5140,7 +5140,7 @@
         },
         {
           "query": "all in one dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -5149,7 +5149,7 @@
         },
         {
           "query": "all in one dirtwork software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -5158,7 +5158,7 @@
         },
         {
           "query": "all in 1 dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 9,
           "pos_b": 9,
@@ -5167,7 +5167,7 @@
         },
         {
           "query": "all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 11,
@@ -5176,7 +5176,7 @@
         },
         {
           "query": "all in one dirt work software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 11,
@@ -5185,7 +5185,7 @@
         },
         {
           "query": "all in one dirtwork software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 11,
           "pos_b": 8,
@@ -5194,7 +5194,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work",
+          "key": "https://www.site-client.example/all-in-one-dirt-work",
           "fetch_window": "2026-11-11>2026-11-13",
           "pos_a": 5,
           "pos_b": 10,
@@ -5203,7 +5203,7 @@
         },
         {
           "query": "best all in one dirt work management software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 11,
           "pos_b": 11,
@@ -5212,7 +5212,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 3,
           "pos_b": 1,
@@ -5221,7 +5221,7 @@
         },
         {
           "query": "best all-in-one dirtworks software",
-          "key": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software",
+          "key": "https://www.site-client.example/best-all-in-one-dirt-work-software",
           "fetch_window": "2026-11-09>2026-11-13",
           "pos_a": 1,
           "pos_b": 2,
@@ -5230,7 +5230,7 @@
         },
         {
           "query": "dirt work management software",
-          "key": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors",
+          "key": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 6,
           "pos_b": 7,
@@ -5239,7 +5239,7 @@
         },
         {
           "query": "hcss heavybid alternative",
-          "key": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative",
+          "key": "https://www.site-client.example/compare/hcss-heavybid-alternative",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 10,
           "pos_b": 9,
@@ -5248,7 +5248,7 @@
         },
         {
           "query": "dirt work software with crm",
-          "key": "https://www.smartcrewhq.com/dirt-work-software-with-crm",
+          "key": "https://www.site-client.example/dirt-work-software-with-crm",
           "fetch_window": "2026-11-09>2026-11-11",
           "pos_a": 2,
           "pos_b": 6,

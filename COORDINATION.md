@@ -38,7 +38,7 @@ Tentative ownership, not a claim that the UI is being rewritten here:
 | Design and deployability assessment | SEO Tool Builder | Written in `docs/MVP_EOD_2026-11-05.md` on `cursor/mvp-eod-design-175f`. Waiting on James. |
 | New frontend or a second app | Nobody | Do not start until James approves. Do not build a parallel UI on top of `main` while Claude's branch owns `serve.py`. |
 | Provider-env test isolation required so a demo cannot spend money by accident | SEO Tool Builder | Not started in this commit. Will stay off Claude's files (`serve.py`, `cli.py`, `project.py`). |
-| Public deployment URL | Nobody today | Blocked. See the design doc. Do not buy hosting. Do not publish the SmartCrew corpus. |
+| Public deployment URL | Nobody today | Blocked. See the design doc. Do not buy hosting. Do not publish any private client corpus. |
 
 Daily weekday improvement sessions are scheduled around 9am Eastern.
 
@@ -65,7 +65,7 @@ James moved the UI and end-to-end web flow to Claude at about 3:30pm Eastern and
 - Claimed: the web UI and the browser flow. Setup screen (project, site, competitor domains, CSV import with validation, keyless demo), comparison screen (observed order next to PREDICTED order for one query), draft test screen (original vs draft against the same candidates).
 - Files Claude is editing: `src/aeo/ranksim/serve.py` (page shell, CSS, route hookup), new `src/aeo/ranksim/workspace.py` (comparison, draft run, competitor list, CSV validation, synthetic demo fixture), new `src/aeo/ranksim/workspace_ui.py` (the three screens), `tests/test_serve_project.py`, new `tests/test_workspace.py`, `README.md` run section, this file.
 - Not touching: the ranking engine (`lambdamart.py`, `features.py`, `confidence.py`, `site_history.py`), provider code, `tests/conftest.py`, the provider-env isolation work. Reads from `project.py` through its public functions only; no change to `project.json` or pull file formats. Competitor domains live in a new sidecar file `data/projects/<slug>/workspace.json`.
-- Data rule: the one-click public demo uses a synthetic fixture with `.example` domains, labeled SYNTHETIC on every page. The historical SmartCrew file is offered only on a loopback bind and is labeled "historical observed export, pull date not recorded". `RANKSIM_PUBLIC_DEMO=1` hides it and the old `/demo` pages.
+- Data rule: the one-click public demo uses a synthetic fixture with `.example` domains, labeled SYNTHETIC on every page. A local historical export file (`data/serp.csv`) is offered only on a loopback bind and is labeled "historical observed export, pull date not recorded". `RANKSIM_PUBLIC_DEMO=1` hides it and the old `/demo` pages.
 - Integration needs for SEO Tool Builder: listed under the handoff Claude adds when this work stops.
 
 ### 2026-11-05 — Claude (handoff, EOD web MVP)
@@ -80,7 +80,7 @@ James moved the UI and end-to-end web flow to Claude at about 3:30pm Eastern and
 - Run: `pip install -e ".[dev]" && python -m aeo.ranksim serve`, then open http://127.0.0.1:8765/. No keys needed.
 - Deployed: https://ranksim-demo.vercel.app, a public synthetic demo only.
   - Vercel project `ranksim-demo` in James's personal team. It is not linked to the repo, so pushes do not deploy. Deploys so far were made by Claude from this branch through the Vercel API.
-  - `app.py` forces public mode and switches every provider key off. `.vercelignore` keeps `smartcrew/` out (the build log shows 81 ignored files removed).
+  - `app.py` forces public mode and switches every provider key off. `.vercelignore` keeps local data out.
   - LightGBM needs `libgomp.so.1`, which Vercel's image lacks, so `app.py` preloads `vendor/libgomp/libgomp.so.1`. Provenance is in its README.
   - Data is per-instance `/tmp`, so saved draft tests on the public demo are not durable. The UI says so.
 - Files: new `src/aeo/ranksim/workspace.py`, `src/aeo/ranksim/workspace_ui.py`, `tests/test_workspace.py`, `app.py`, `vercel.json`, `.vercelignore`, `vendor/libgomp/`. Edited: `src/aeo/ranksim/serve.py` (shell, CSS, JS, routes, public mode, CSV check on import), `tests/test_serve_project.py` and `tests/test_review_fixes.py` (old-page assertions now hit `/advanced`), `README.md`.
@@ -92,7 +92,7 @@ James moved the UI and end-to-end web flow to Claude at about 3:30pm Eastern and
     - whitespace draft refused, then saved result, then reload;
     - bad CSV refused (form keeps input), then a real CSV of 13 rows, then a live crawl and build (53 s), then a comparison;
     - historical export (25 pages with saved HTML, 63 without);
-    - the public bundle with no `smartcrew/` folder;
+    - the public bundle with no local private data folder;
     - the deployed URL end to end.
 - Integration needs for SEO Tool Builder (backend):
   1. Provider-env isolation: `tests/test_workspace.py` passes explicit `None` keys and does not rely on it. A shared fixture from your branch would be welcome.

@@ -5,7 +5,7 @@ signals, does the repo's frozen ranker (evals/preregistered/forward-pair-2026-11
 model-next.json, monotone LambdaMART, sha256 bc4de502...) score the edited page higher?
 
 Queries: the 70 searches added on 2026-11-16 (rsdata group 'a70'), single top-10 pull
-'smartcrew-q100:2026-11-16'. The frozen ranker was fit on transitions of the five
+'primary-q100:2026-11-16'. The frozen ranker was fit on transitions of the five
 30-query snapshot files (Nov 6, 9, 11, 13, 16); this script re-checks that those files
 hold no a70 query (it reads only their query column and sha256, never their rows as data).
 
@@ -64,7 +64,7 @@ from scripts.claude.t2_common import OUT_DIR, fetch_table  # noqa: E402
 FREEZE = ROOT / "evals/preregistered/forward-pair-2026-11-16"
 MODEL_SHA = "bc4de5022a44c91bdb481c46f28c5374ee5477d1990d55931a21a4ce0e2a8ea7"
 OUTCOME_DAY = "2026-11-16"
-OUTCOME_SOURCE = "smartcrew-q100:2026-11-16"
+OUTCOME_SOURCE = "primary-q100:2026-11-16"
 HISTORY_DAYS = ("2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13")
 TRAINING_SERPS = {
     "2026-11-06": ("/workspace/ranksim-live-baseline-2026-11-06/serp_serper_live.csv",
@@ -197,7 +197,7 @@ def main() -> int:
     scorer = FrozenScorer(FREEZE / "model-next.json")
     offpage = load_offpage_cache(FREEZE / "offpage.tsv")
     top = rows[rows["kind"] == "top10"]
-    history = [_snap(top[top["source"] == f"smartcrew-snapshot:{day}"], day) for day in HISTORY_DAYS]
+    history = [_snap(top[top["source"] == f"primary-snapshot:{day}"], day) for day in HISTORY_DAYS]
     outcome_rows = top[(top["source"] == OUTCOME_SOURCE) & top["query"].isin(a70)]
     outcome_rows = outcome_rows.sort_values(["query", "position"]).drop_duplicates(["query", "key"], keep="first")
     pages, page_source = _pages(set(outcome_rows["key"]))

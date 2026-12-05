@@ -216,7 +216,7 @@ The idea is kept, with repairs. Each repair answers an objection that the resear
 
 **Objection 3: within a site, order is not only content.** Site quality cancels in a same-site pair. What remains is topic match (body, anchors, clicks per search) and page-level links. Only the page's own text and URL can be read from its HTML. Internal links can be read from the site's other pages. Clicks and outside links cannot be seen. So content alone has a ceiling well under the label ceiling, and the scorer is built in tiers so the report can say how much comes from the page itself.
 
-**Objection 4: settled order is not edit response.** A settled page carries months of clicks and links. An edit changes the text at once and the rest slowly. So accuracy on settled pairs is an upper bound for edit direction, not edit accuracy. The first real check is a ledger of PREDICTED directions for the SmartCrew PR 45 edit, frozen from before and after HTML before any after-merge result is read. PR 45 outcomes are a later confirmation, not part of this test.
+**Objection 4: settled order is not edit response.** A settled page carries months of clicks and links. An edit changes the text at once and the rest slowly. So accuracy on settled pairs is an upper bound for edit direction, not edit accuracy. The first real check is a ledger of PREDICTED directions for the ClientSite PR 45 edit, frozen from before and after HTML before any after-merge result is read. PR 45 outcomes are a later confirmation, not part of this test.
 
 ## R3.2 Mechanism
 

@@ -364,7 +364,7 @@ def test_public_demo_mode_only_serves_the_synthetic_demo(tmp_path, monkeypatch):
     client = TestClient(create_app(settings=settings, projects_root=tmp_path / "projects", public_demo=True))
     home = client.get("/")
     csrf = token(client)
-    assert "Load historical SmartCrew export" not in home.text and "public demo" in home.text
+    assert "Load historical export" not in home.text and "public demo" in home.text
     assert client.post("/demo/historical", data={"csrf": csrf}).status_code == 404
     assert client.post("/projects", data={"csrf": csrf, "name": "X", "site": "x.example", "searches": "a"}).status_code == 403
     assert client.get("/demo").status_code == 404

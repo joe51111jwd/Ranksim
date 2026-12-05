@@ -29,7 +29,7 @@ def render_report(database_url: str | None = None, keywords: list[Keyword] | Non
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartCrew rank simulator</title>
+<title>RankSim</title>
 <style>
   body {{ font-family: Georgia, serif; margin: 0; background: #f4f1ea; color: #1c1915; }}
   main {{ max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }}
@@ -48,7 +48,7 @@ def render_report(database_url: str | None = None, keywords: list[Keyword] | Non
 </head>
 <body>
 <main>
-  <h1>SmartCrew rank simulator</h1>
+  <h1>RankSim</h1>
   <p class="banner">Predicted positions are model scores on our index. They are not live Google ranks. LambdaMART accuracy is omitted until a file of real Google positions is provided. See docs/accuracy.md.</p>
   <div class="stats">
     <div class="stat"><b>{summary["queries"]}</b>target queries</div>
@@ -62,7 +62,7 @@ def render_report(database_url: str | None = None, keywords: list[Keyword] | Non
   <h2>Real rank tracker</h2>
   {track_block}
   <h2>Page gap list</h2>
-  <p>A gap means the suggested URL is not in the sitemap snapshot from 2026-10-29. The list is the keyword map, not a rank.</p>
+  <p>A gap means the suggested URL is not in the sitemap snapshot. The list is the keyword map, not a rank.</p>
   <table>
     <thead><tr><th>Query</th><th>Intent</th><th>Suggested page</th><th>Note</th></tr></thead>
     <tbody>
@@ -142,7 +142,7 @@ def _track_block(database_url: str | None) -> str:
     synthetic = " Synthetic." if sample.synthetic else ""
     return (
         f"<p>Latest check {escape(sample.checked_on)} via {escape(kind)}.{synthetic} "
-        f"SmartCrew appeared in {found} of {len(rows)} stored queries. "
+        f"The target site appeared in {found} of {len(rows)} stored queries. "
         "A blank position means the domain was outside the fetched results, not that it ranks at the bottom.</p>"
     )
 

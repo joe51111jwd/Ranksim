@@ -2,7 +2,7 @@
 
 Predicted agreement with labeled Google results. These are not live ranks.
 
-The current backtest is leave-one-query-out on the SmartCrew file from 2026-10-29: 16 queries, 122 stored rows out of 135, 414 pairs. Pairwise accuracy is 0.534. NDCG at 10 is 0.695. Spearman is 0.075. Top-3 hit rate is 0.500. Pairwise is the number that has to move. 0.70 is the bar for a product that can say a draft beats a competitor without a shrug.
+The current backtest is leave-one-query-out on the benchmark SERP file from 2026-10-29: 16 queries, 122 stored rows out of 135, 414 pairs. Pairwise accuracy is 0.534. NDCG at 10 is 0.695. Spearman is 0.075. Top-3 hit rate is 0.500. Pairwise is the number that has to move. 0.70 is the bar for a product that can say a draft beats a competitor without a shrug.
 
 ## Why 0.534 is the start
 
@@ -42,7 +42,7 @@ A pre-publish check asks a pairwise question: after the edit, does our page outs
 
 ## 5. Calibrated confidence
 
-The ranker always emits a score. On the rebuilt crawl, pairs whose score gap is at least 2.00 had pairwise accuracy 0.716, and that is 33% of backtest pairs. Smaller gaps stay UNSURE. The SmartCrew sample draft on `hcss heavyjob alternative` is one of those: PREDICTED 1 of 7, labeled UNSURE. CLEARER is only the high-gap slice, and the page still says PREDICTED. Until the labeled set is larger, most checks should land on UNSURE.
+The ranker always emits a score. On the rebuilt crawl, pairs whose score gap is at least 2.00 had pairwise accuracy 0.716, and that is 33% of backtest pairs. Smaller gaps stay UNSURE. The sample draft on `hcss heavyjob alternative` is one of those: PREDICTED 1 of 7, labeled UNSURE. CLEARER is only the high-gap slice, and the page still says PREDICTED. Until the labeled set is larger, most checks should land on UNSURE.
 
 ## LLM relevance
 

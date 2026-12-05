@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from html import escape
 
+from urllib.parse import urlparse
+
+from aeo.ranksim import is_target_domain, resolve_target_domain
 from aeo.ranksim.check import CheckResult, LinkFix, SiteRow
 from aeo.ranksim.linkgraph import LinkGraph
 from aeo.ranksim.space import SpaceReport
@@ -25,11 +28,13 @@ def render_page(
     fixes: list[LinkFix],
     error: str = "",
     csrf: str = "",
+    target_domain: str | None = None,
 ) -> str:
     options = "\n".join(
         f'<option value="{escape(query)}"{" selected" if query == selected else ""}>{escape(query)}</option>'
         for query in queries
     )
+    domain_placeholder = resolve_target_domain(target_domain) or "example.com"
     body = [
         "<!doctype html>",
         "<html lang=\"en\"><head><meta charset=\"utf-8\">",
@@ -37,7 +42,7 @@ def render_page(
         "<title>Pre-publish rank check</title>",
         f"<style>{CSS}</style></head><body>",
         "<main>",
-        "<p class=\"eyebrow\">SmartCrew demo <span class=\"pill\">PREDICTED</span> <a href=\"/space\">Space view</a></p>",
+        "<p class=\"eyebrow\">RankSim demo <span class=\"pill\">PREDICTED</span> <a href=\"/space\">Space view</a></p>",
         "<h1>Pre-publish rank check</h1>",
         "<p class=\"lead\">Score a draft against the stored Google results for one query. Same-set: the crawled competitors, plus this draft only.</p>",
         f"<section class=\"banner\"><p>{escape(accuracy_line)}</p><p>{escape(calibration_note)}</p><p>{escape(llm_note)}</p><p>{escape(relevance_note)}</p></section>",
@@ -50,16 +55,16 @@ def render_page(
     if csrf:
         body.append(f"<input type=\"hidden\" name=\"csrf\" value=\"{escape(csrf)}\">")
     body.append("<label>Query<select name=\"query\">" + options + "</select></label>")
-    body.append(f"<label>Draft URL<input name=\"url\" value=\"{escape(url_value)}\" placeholder=\"https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/\"></label>")
+    body.append(f"<label>Draft URL<input name=\"url\" value=\"{escape(url_value)}\" placeholder=\"https://{escape(domain_placeholder)}/your-draft-page/\"></label>")
     body.append(f"<label>Pasted HTML<textarea name=\"html\" rows=\"8\">{escape(html_value)}</textarea></label>")
     body.append("<label class=\"check\"><input type=\"checkbox\" name=\"ai\" value=\"1\"> Run the AI layer (needs an LLM key; each run costs money)</label>")
-    body.append("<div class=\"actions\"><button type=\"submit\">Score this draft</button> <a class=\"button\" href=\"/?demo=1\">Load SmartCrew sample</a></div>")
+    body.append("<div class=\"actions\"><button type=\"submit\">Score this draft</button> <a class=\"button\" href=\"/?demo=1\">Load sample draft</a></div>")
     body.append("</form>")
     body.append("<h2>Whole site</h2>")
-    body.append("<p>Each stored SmartCrew page, scored on the stored query its title matches best. PREDICTED.</p>")
+    body.append("<p>Each stored site page, scored on the stored query its title matches best. PREDICTED.</p>")
     body.append(_site_table(site_rows))
     body.append("<h2>Link map</h2>")
-    body.append(_map_svg(graph))
+    body.append(_map_svg(graph, target_domain=target_domain))
     body.append("<h2>Internal link fixes</h2>")
     body.append("<p>Shown only when rescoring predicts a better rank. PREDICTED.</p>")
     body.append(_fixes(fixes))
@@ -110,7 +115,7 @@ def render_space_page(report: SpaceReport, llm_note: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How you stack up</title>
 <style>{CSS}</style></head><body><main>
-<p class="eyebrow">SmartCrew demo <span class="pill">PREDICTED</span> <a href="/">Rank check</a></p>
+<p class="eyebrow">RankSim demo <span class="pill">PREDICTED</span> <a href="/">Rank check</a></p>
 <h1>How you stack up</h1>
 <p class="lead">Stored Google results are REAL. Model ranks are PREDICTED, and only for pages we stored.</p>
 <section class="banner"><p>{escape(llm_note)}</p></section>
@@ -191,7 +196,7 @@ def _result_html(result: CheckResult) -> str:
 
 def _site_table(rows: list[SiteRow]) -> str:
     if not rows:
-        return "<p>No SmartCrew pages are stored yet.</p>"
+        return "<p>No site pages are stored yet.</p>"
     body = ["<table><thead><tr><th>Page</th><th>Query</th><th>PREDICTED rank</th><th>Depth</th><th>Orphan</th></tr></thead><tbody>"]
     for row in rows[:40]:
         rank = "n/a" if row.predicted_rank is None else f"{row.predicted_rank} of {row.predicted_of}"
@@ -218,10 +223,14 @@ def _fixes(fixes: list[LinkFix]) -> str:
     return "<ul>" + "".join(items) + "</ul>"
 
 
-def _map_svg(graph: LinkGraph | None) -> str:
+def _map_svg(graph: LinkGraph | None, *, target_domain: str | None = None) -> str:
     if graph is None or not graph.nodes:
         return "<p>No link graph yet. Run <code>python -m aeo.ranksim graph</code>.</p>"
-    ours = [node for node in graph.nodes.values() if "smartcrewhq.com" in node.url]
+    domain = resolve_target_domain(target_domain)
+    if domain:
+        ours = [node for node in graph.nodes.values() if is_target_domain(node.url, domain)]
+    else:
+        ours = list(graph.nodes.values())
     ours.sort(key=lambda node: (node.depth, node.url))
     columns: dict[int, list] = {}
     for node in ours[:28]:
@@ -232,7 +241,7 @@ def _map_svg(graph: LinkGraph | None) -> str:
             pos[node.url] = (36 + depth * 210, 28 + index * 32)
     width = 40 + (max(columns) + 1) * 210 if columns else 400
     height = 40 + max((len(group) for group in columns.values()), default=1) * 32
-    parts = [f'<svg viewBox="0 0 {width} {height}" class="map" role="img" aria-label="SmartCrew link map">']
+    parts = [f'<svg viewBox="0 0 {width} {height}" class="map" role="img" aria-label="Site link map">']
     for src, dst, _anchor in graph.edges:
         if src in pos and dst in pos:
             x1, y1 = pos[src]
@@ -241,11 +250,12 @@ def _map_svg(graph: LinkGraph | None) -> str:
     for url, (x, y) in pos.items():
         node = graph.nodes[url]
         color = "#8f2d2d" if node.orphan else "#8f3d1b"
-        label = url.replace("https://www.smartcrewhq.com", "") or "/"
+        label = urlparse(url).path or "/"
         parts.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"><title>{escape(label)} depth {node.depth}</title></circle>')
         parts.append(f'<text x="{x + 10}" y="{y + 4}">{escape(label[:32])}</text>')
     parts.append("</svg>")
-    note = f"<p class=\"muted\">{len(graph.nodes)} pages in the crawl, {len(ours)} on SmartCrew, {graph.blocked} robots blocks, {graph.fetches} fetches.</p>"
+    scope = domain or "target site"
+    note = f"<p class=\"muted\">{len(graph.nodes)} pages in the crawl, {len(ours)} on {escape(scope)}, {graph.blocked} robots blocks, {graph.fetches} fetches.</p>"
     return note + "".join(parts)
 
 

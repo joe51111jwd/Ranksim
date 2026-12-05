@@ -1,6 +1,6 @@
 # Pre-registration: Target 1, new-URL placement (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19 before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the SmartCrew PR 41 ledger, or the product ranker. The earlier team's own Nov 19 hybrid gate (`evals/preregistered/hybrid-2026-11-19/`) is a different test and is not touched.
+Label: PREDICTED. Written 2026-11-19 before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the ClientSite PR 41 ledger, or the product ranker. The earlier team's own Nov 19 hybrid gate (`evals/preregistered/hybrid-2026-11-19/`) is a different test and is not touched.
 
 ## The target, from GOAL.md
 
@@ -49,7 +49,7 @@ Intervals: 95% query bootstrap, 2000 draws, seed 20261119, paired difference on 
 
 ## Searches and held-out days
 
-The pass decision uses the 100 SmartCrew searches only: the original 30 and the 70 added on 2026-11-16. They are also the only searches with a deep list, so they are the only ones that can have strict-new rows. Other searches in the raw store are printed on their own line and never enter the decision.
+The pass decision uses the 100 ClientSite searches only: the original 30 and the 70 added on 2026-11-16. They are also the only searches with a deep list, so they are the only ones that can have strict-new rows. Other searches in the raw store are printed on their own line and never enter the decision.
 
 Held-out days: 2026-11-18 (pulled by the earlier team before this run, two or three pulls per search, never read during design, original 30 searches) and every later day pulled in this run for the 100 searches with three pulls per search (2026-11-19, 2026-11-20, and 2026-11-21 if pulled). Every pulled day is scored and reported. None is dropped. The scorer refuses to score a day of this run until all three pulls are in, and it does not overwrite a scored file.
 

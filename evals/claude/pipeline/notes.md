@@ -4,7 +4,7 @@ Script: `scripts/claude/refetch_html.py`. Daily wrapper: `scripts/claude/collect
 
 ## What one pass does
 
-- URL list: every distinct URL in `serp_results` with position <= 10 and snapshot_date >= today (America/New_York) minus N days (default 5). It skips sources that start with `keyword-sample:` and the page-relative deep source `smartcrew-index-deep:2026-11-16`. The `:abspos` deep rows with position <= 10 are kept. The list includes held-out days, so nothing prints, logs, or saves a URL. Output is counts only.
+- URL list: every distinct URL in `serp_results` with position <= 10 and snapshot_date >= today (America/New_York) minus N days (default 5). It skips sources that start with `keyword-sample:` and the page-relative deep source `primary-index-deep:2026-11-16`. The `:abspos` deep rows with position <= 10 are kept. The list includes held-out days, so nothing prints, logs, or saves a URL. Output is counts only.
 - Fetch: one plain-HTTP attempt per URL through `lib/collect_snapshot.py` `http_fetch_one`. That means the bot UA, robots.txt (403 or 401 on robots means disallow all), the public-host check by hostname (so the 198.18.0.0/15 DNS proxy works), a 3 s per-host delay, a 10 s connect and 20 s read timeout, and a 5 MB body cap. One worker per host queue, 10 workers, longest host first. robots.txt is fetched with the same function under a per-origin lock, so one slow robots.txt does not stall every host.
 - Store: one new `pages` row per URL via `lib.db.insert_page`, in IMMEDIATE transactions of 20 rows, with the 60 s busy timeout and up to 12 retries with backoff on locked or busy. Success is `fetch_method='http'` with html. A failure is `http:<reason>` with html NULL, and status and hash kept as in the collector. `insert_page` only skips an exact (url, fetched_at_utc, sha256, fetch_method) repeat, so every pass inserts new dated rows, including for byte-identical pages.
 - Sidecar: `refetch-<UTCstamp>.jsonl` has one line per URL: url_sha1, fetched_at_utc (same value as the DB row), body sha256, http_status, fetch_method, bytes, page_id, same_sha256_as_prior_http. `refetch-<UTCstamp>.summary.json` holds the aggregate.
@@ -71,7 +71,7 @@ Plain loop alternative. It wakes every 10 minutes and runs once per New York dat
 nohup bash -c 'S=/workspace/ranksim-claude/evals/claude/pipeline/last-run-date; while true; do d=$(TZ=America/New_York date +%F); h=$(TZ=America/New_York date +%H); if [ "$d" != "$(cat $S 2>/dev/null)" ] && [ "$h" -ge 6 ]; then /workspace/ranksim-claude/scripts/claude/collect_day.sh >> /workspace/ranksim-claude/evals/claude/pipeline/cron.log 2>&1 && echo "$d" > $S; fi; sleep 600; done' >/dev/null 2>&1 &
 ```
 
-`collect_day.sh` runs the re-fetch, then prints (does not run) the three `scripts/claude/pull_serps.py` commands (pull-a, pull-b, pull-c). The query file defaults to `smartcrew-30-original.txt` and can be overridden with `RANKSIM_PULL_QUERIES`. The lead should confirm the query file.
+`collect_day.sh` runs the re-fetch, then prints (does not run) the three `scripts/claude/pull_serps.py` commands (pull-a, pull-b, pull-c). The query file defaults to `primary-30-original.txt` and can be overridden with `RANKSIM_PULL_QUERIES`. The lead should confirm the query file.
 
 ## Known limits
 

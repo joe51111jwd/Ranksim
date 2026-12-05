@@ -480,21 +480,21 @@ def q1_excess(data: pd.DataFrame) -> dict:
         "rows": int(len(inner_mat)), "moved": int(inner_mat["moved"].sum()),
         "up": int((inner_mat["move"] == "up").sum()), "down": int((inner_mat["move"] == "down").sum()),
         "urls": int(inner_mat["key"].nunique()), "sites": int(inner_mat["site"].nunique()),
-        "client_rows": int((inner_mat["site"] == "smartcrewhq.com").sum()),
+        "client_rows": int((inner_mat["site"] == "site-client.example").sum()),
         "by_url_up_down": {key: f"{int((g['move'] == 'up').sum())} up, {int((g['move'] == 'down').sum())} down, "
                                 f"{int((g['move'] == 'none').sum())} static" for key, g in inner_mat.groupby("key")},
     }
     out["material_summary"] = {
         "rows": int(mat.shape[0]), "urls": int(mat["key"].nunique()), "sites": int(mat["site"].nunique()),
         "url_pairs": int(mat.groupby(["key", "day_a"]).ngroups),
-        "client_rows": int((mat["site"] == "smartcrewhq.com").sum()),
+        "client_rows": int((mat["site"] == "site-client.example").sum()),
     }
     out["interior_material_rows"] = [
         {"query": r.query, "key": r.key, "window": r.date_pair, "pos_a": int(r.pos_a), "pos_b": int(r.pos_b),
          "reasons": r.material_reasons}
         for r in inner[inner["material"]].sort_values(["key", "date_pair"]).itertuples(index=False)]
     # Without the client's own site (deliberate edits during a sitewide trend), treated and control rows alike.
-    client = "smartcrewhq.com"
+    client = "site-client.example"
     other = data[data["site"] != client]
     out["material_vs_not_without_client"] = {outcome: strat_effect(other, "material", outcome, "stratum", "query")
                                              for outcome in ("moved", "absd", "crossed")}
@@ -989,10 +989,10 @@ def q4_lag(data: pd.DataFrame, after: dict) -> dict:
         res["anychange_moved"] = strat_effect(frame, "anychange", f"moved_{label}", f"stratum_{label}", "query")
         res["absd_url_cluster"] = strat_effect(frame, "material", f"absd_{label}", f"stratum_{label}", "key")
         res["moved_url_cluster"] = strat_effect(frame, "material", f"moved_{label}", f"stratum_{label}", "key")
-        other = frame[frame["site"] != "smartcrewhq.com"]
+        other = frame[frame["site"] != "site-client.example"]
         res["without_client"] = {outcome: strat_effect(other, "material", f"{outcome}_{label}", f"stratum_{label}", "query")
                                  for outcome in ("moved", "absd")}
-        client = frame[frame["site"] == "smartcrewhq.com"]
+        client = frame[frame["site"] == "site-client.example"]
         res["client_only"] = {outcome: strat_effect(client, "material", f"{outcome}_{label}", f"stratum_{label}", "query")
                               for outcome in ("moved", "absd")}
         mat = frame[frame["material"]]

@@ -45,7 +45,7 @@ DATASET_SYNTHETIC = "synthetic"
 DATASET_NONE = "none"
 
 SYNTHETIC_SOURCE = "SYNTHETIC example data, invented for this demo. Not Google results."
-HISTORICAL_SOURCE = "Historical SmartCrew export (smartcrew/serp.csv), pull date not recorded"
+HISTORICAL_SOURCE = "Historical export (data/serp.csv), pull date not recorded"
 SCOPE_NOTE = (
     "PREDICTED ranks order only the candidates listed here: the stored pages from the observed results for this query. "
     "They are not a Google rank and say nothing about the rest of Google's index."
@@ -1288,9 +1288,9 @@ def load_synthetic_demo(root, settings, database: str):
     return project, report
 
 
-def load_historical_demo(root, settings, database: str):
-    """The SmartCrew export with the HTML saved in the repository. Local only; never on a public deployment."""
-    from aeo.ranksim.bootstrap import PR8_V3, _bundle_html
+def load_historical_demo(root, settings, database: str, serp_path: str | Path = "data/serp.csv", domain: str | None = None):
+    """Load a local historical SERP export with saved HTML. Local only; never on a public deployment."""
+    from aeo.ranksim import resolve_target_domain
     from aeo.ranksim.groundtruth import load_serp_file
     from aeo.ranksim.loop import FetchResult, store_fetched_page
     from aeo.ranksim.project import (
@@ -1306,28 +1306,26 @@ def load_historical_demo(root, settings, database: str):
     from aeo.ranksim.saved_html import load_saved_html
     from aeo.ranksim.store import open_session
 
-    serp = Path("smartcrew/serp.csv")
+    serp = Path(serp_path)
     if not serp.is_file():
-        raise WorkspaceError("smartcrew/serp.csv is not in this checkout, so the historical demo is not available.")
-    slug = "smartcrew-historical"
+        raise WorkspaceError(f"{serp} is not in this checkout, so the historical export is not available.")
+    slug = "historical-export"
+    site = resolve_target_domain(domain or getattr(settings, "ranksim_domain", None)) or "www.example.com"
     try:
         project = load_project(slug, root=root)
     except (ProjectError, FileNotFoundError, OSError, ValueError):
         searches = clean_searches(label.query for label in load_serp_file(serp))
-        project = create_project("SmartCrew (historical export)", "www.smartcrewhq.com", searches, root=root, slug=slug, discover_sitemap=False, max_site_pages=0)
+        project = create_project("Historical export", site, searches, root=root, slug=slug, discover_sitemap=False, max_site_pages=0)
     meta = load_meta(project)
     meta.dataset = DATASET_HISTORICAL
     meta.dataset_label = HISTORICAL_SOURCE
-    if not meta.competitors:
-        meta.competitors = ["hcss.com", "getonecrew.com", "procore.com"]
     save_meta(project, meta)
-    # Store the saved HTML that ships in the repository. Pages already stored are left alone.
+    # Store any saved HTML found locally. Pages already stored are left alone.
     have = _stored_index(database)
     saved, _missing = load_saved_html()
-    bundled = _bundle_html(PR8_V3)
     session = open_session(database)
     try:
-        for url, html in {**saved, **bundled}.items():
+        for url, html in saved.items():
             if html.strip() and not (have.get(_key(url)) or {}).get("has_html"):
                 store_fetched_page(session, FetchResult(url=url, html=html, status="fetched"))
     finally:

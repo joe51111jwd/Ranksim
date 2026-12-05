@@ -48,7 +48,7 @@ Err3 (secondary): for new rows the spec is significantly worse than constant 7 (
 
 ## a70 emulation
 
-Setup: o30 queries, outcome Nov 17 3-pull consensus. History is only the `smartcrew-q100:2026-11-16` pull plus the Nov 16 deep list. This was checked in code: history sources = those two, history days = Nov 16.
+Setup: o30 queries, outcome Nov 17 3-pull consensus. History is only the `primary-q100:2026-11-16` pull plus the Nov 16 deep list. This was checked in code: history sources = those two, history days = Nov 16.
 
 Results:
 - new (n=19): band3 16/19 against dp 9/19 (+0.368 [+0.176, +0.571]) and against c9 10/19.

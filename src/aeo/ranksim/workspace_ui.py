@@ -4,7 +4,7 @@ Routes (registered by serve.create_app)
   GET  /                                  projects, or an empty state with the demo buttons
   GET  /go?p=SLUG                         project switcher target
   POST /demo/synthetic                    build the synthetic demo (no keys, no network)
-  POST /demo/historical                   build the SmartCrew historical demo (loopback only)
+  POST /demo/historical                   build the local historical export demo (loopback only)
   GET  /p/{slug}                          1. Setup: data source, coverage by query, competitors, import
   POST /p/{slug}/index                    build this project's page index in the background
   GET  /p/{slug}/index                    coverage of that index (JSON)
@@ -78,7 +78,7 @@ def data_strip(meta: ws.WorkspaceMeta | None) -> str:
     if meta.dataset == ws.DATASET_HISTORICAL:
         return (
             '<div class="strip strip-hist" role="note"><div class="page">'
-            "<b>Historical observed export.</b> SmartCrew positions from smartcrew/serp.csv. Pull date not recorded. "
+            "<b>Historical observed export.</b> Observed positions from data/serp.csv. Pull date not recorded. "
             "Not a live Google result. Local use only.</div></div>"
         )
     return ""
@@ -249,10 +249,10 @@ def _demo_panel(ui, *, empty: bool) -> str:
     historical = ""
     if historical_allowed(ui):
         historical = (
-            '<form method="post" action="/demo/historical" data-busy="Loading the SmartCrew export...">'
+            '<form method="post" action="/demo/historical" data-busy="Loading the historical export...">'
             + csrf
-            + '<button type="submit" class="btn">Load historical SmartCrew export</button></form>'
-            '<p class="small muted">Local only. Positions from smartcrew/serp.csv (pull date not recorded) and the HTML saved in this repository. '
+            + '<button type="submit" class="btn">Load historical export</button></form>'
+            '<p class="small muted">Local only. Positions from data/serp.csv (pull date not recorded) and locally saved HTML. '
             "Pages without saved HTML stay missing; nothing is fetched.</p>"
         )
     return (
@@ -290,7 +290,7 @@ def _create_form(ui, values) -> str:
 def historical_allowed(ui) -> bool:
     from pathlib import Path
 
-    return not ui.public_demo and Path("smartcrew/serp.csv").is_file()
+    return not ui.public_demo and Path("data/serp.csv").is_file()
 
 
 # ---------------------------------------------------------------------------
@@ -1206,8 +1206,8 @@ def register(app: FastAPI, ui) -> None:
         form = await request.form()
         serve._check_csrf(ui, form)
         if not historical_allowed(ui):
-            return shell(ui, "Projects", home_body(ui, error="The historical SmartCrew export is not available on this server."), status=404)
-        slug = "smartcrew-historical"
+            return shell(ui, "Projects", home_body(ui, error="The historical export is not available on this server."), status=404)
+        slug = "historical-export"
         lock = ui.jobs.project_lock(slug)
         if not lock.acquire(blocking=False):
             return shell(ui, "Projects", home_body(ui, error="The export is being loaded right now. Try again in a few seconds."), status=409)
@@ -1544,7 +1544,7 @@ def _message_text(msg: str) -> str:
     if msg == "demo":
         return "Synthetic demo built: 6 queries, invented .example sites. Open Comparisons to see observed and PREDICTED order side by side."
     if msg == "historical":
-        return "Historical SmartCrew export loaded from the saved files. Pages without saved HTML stay missing."
+        return "Historical export loaded from the saved files. Pages without saved HTML stay missing."
     if msg == "searches":
         return "Queries saved."
     if msg.startswith("imported-"):

@@ -29,9 +29,9 @@ class QueryScore:
     ndcg_at_10: float | None
     spearman: float | None
     top3_hit: float | None
-    smartcrew_real_position: float | None
-    smartcrew_predicted_rank: int | None
-    smartcrew_url: str | None
+    target_real_position: float | None
+    target_predicted_rank: int | None
+    target_url: str | None
 
 
 @dataclass
@@ -137,7 +137,13 @@ def build_examples(
     return examples, uncovered, withhold
 
 
-def cross_validate(examples: list[RankExample], *, real_google: bool, folds_mode: str = "auto") -> AccuracyReport:
+def cross_validate(
+    examples: list[RankExample],
+    *,
+    real_google: bool,
+    folds_mode: str = "auto",
+    target_domain: str | None = None,
+) -> AccuracyReport:
     by_query: dict[str, list[RankExample]] = {}
     for example in examples:
         by_query.setdefault(example.query, []).append(example)
@@ -193,7 +199,9 @@ def cross_validate(examples: list[RankExample], *, real_google: bool, folds_mode
             hits.append(hit)
             pair_correct += correct
             pair_total += total
-            query_scores.append(_query_score(group, group_scores, ndcg, rho, hit, correct, total))
+            query_scores.append(
+                _query_score(group, group_scores, ndcg, rho, hit, correct, total, target_domain=target_domain)
+            )
     if pair_total == 0:
         empty.note = "Cross-validation produced no labeled pairs."
         return empty
@@ -349,12 +357,13 @@ def _pairs(group: list[RankExample], scores: list[float]) -> tuple[int, int]:
     return correct, total
 
 
-def _query_score(group, scores, ndcg, rho, hit, correct, total) -> QueryScore:
+def _query_score(group, scores, ndcg, rho, hit, correct, total, *, target_domain: str | None = None) -> QueryScore:
     from aeo.crawl.urls import domain_of
+    from aeo.ranksim import is_target_domain
 
     order = sorted(range(len(group)), key=lambda index: (-scores[index], index))
     rank = {index: place for place, index in enumerate(order, start=1)}
-    ours = [index for index, row in enumerate(group) if _is_smartcrew(domain_of(row.url))]
+    ours = [index for index, row in enumerate(group) if is_target_domain(domain_of(row.url), target_domain)]
     if not ours:
         real = None
         predicted = None
@@ -371,14 +380,10 @@ def _query_score(group, scores, ndcg, rho, hit, correct, total) -> QueryScore:
         ndcg_at_10=ndcg,
         spearman=rho,
         top3_hit=hit,
-        smartcrew_real_position=real,
-        smartcrew_predicted_rank=predicted,
-        smartcrew_url=url,
+        target_real_position=real,
+        target_predicted_rank=predicted,
+        target_url=url,
     )
-
-
-def _is_smartcrew(host: str) -> bool:
-    return host == "smartcrewhq.com" or host.endswith(".smartcrewhq.com")
 
 
 def _folds(queries: list[str], fold_count: int) -> list[set[str]]:
@@ -392,7 +397,7 @@ def _need_more(n_queries: int) -> str:
     return (
         f"Accuracy was not computed ({n_queries} usable queries). "
         "Need at least 2 queries, each with at least 2 result URLs we have pages for. "
-        "Best input is a real Google top 10 for many of the 150 keywords: query, url, position. "
+        "Best input is a real Google top 10 for your target keywords: query, url, position. "
         "A Search Console export with Query, Page, and Position also works. "
         "prior_position must be an older observation, not a copy of position."
     )

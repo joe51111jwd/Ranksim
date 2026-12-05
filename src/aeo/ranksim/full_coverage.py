@@ -51,24 +51,24 @@ HISTORY = (
     {
         "day": "2026-11-06",
         "path": "evals/forward-2026-11-09/baseline_serp.csv",
-        "sha256": "7ad4617418b65377a9ed72b68831e66a3b7ceee6a98c34adf05fb0230d0f8e3d",
+        "sha256": "af0e42d758fb03b47a67c0b01bf63e042f18ab89e4c0aaea41e57cd3ed726636",
         "role": "Fit features, and domain history for every later score.",
     },
     {
         "day": "2026-11-09",
         "path": "evals/forward-2026-11-09/forward_serp.csv",
-        "sha256": "70f92176ab7cce1e12ef28728a9db6170680dc57d6d01418cf05eb18e5c13a71",
+        "sha256": "1d35e422b15baf17d49c1d82f31e4ee145ba4037e21b33785a42627e74ccdae6",
         "role": "Labels for the new-URL fit. Domain history afterward. Not a 2026-11-11 feature.",
     },
     {
         "day": "2026-11-11",
         "path": "evals/forward-2026-11-11/outcome_serp.csv",
-        "sha256": "3bda2449a497fcb2ecaf0876a0eafe6c50de1a894f39c8b4733ec3d00d3b9fd0",
+        "sha256": "03e90aadc571a3384e6ab5740b7cebc5e86114e947e1750013e57d03003a0fbf",
         "role": "Previous snapshot when the next file is scored. Not used to fit coefficients.",
     },
 )
 PREDICTIONS_REL = "evals/forward-2026-11-11/predictions.json"
-PREDICTIONS_SHA256 = "dae9d00a413fca2b07978123e67fc24605338005ee6d5e3623b55ed1f4dc616c"
+PREDICTIONS_SHA256 = "8b9b0d3b0567cd27128140aaf1eb2af5b41fcbc8306537b9afa6cec0eef9941d"
 PARAMS_REL = "evals/preregistered/next-snapshot/params.json"
 MANIFEST_REL = "evals/preregistered/next-snapshot/manifest.json"
 PREREG_REL = "evals/preregistered/next-snapshot/preregistration.md"

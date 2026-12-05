@@ -1,7 +1,7 @@
 {
   "label": "PREDICTED",
   "ledger": {
-    "chain": "2965 predictions, chain intact. Latest hash 738daf5722eb5861767e80d9843d93f4a38901ec8750105fcfd1ecc0865753b9.",
+    "chain": "2965 predictions, chain intact. Latest hash f792a000188f9b826845f23d5782deaf43207e1e56f52bc04137a2d7d5f86fe7.",
     "forward-2026-11-11-2026-11-06_to_2026-11-11-blend": {
       "accuracy": 0.715266,
       "calls": 1296,

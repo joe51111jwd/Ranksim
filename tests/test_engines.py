@@ -45,7 +45,7 @@ from aeo.ranksim.engines import (
 from aeo.ranksim.llm import LlmClient, LlmReply, StubLlm, resolve_llm
 
 NOW = datetime(2026, 11, 4, 15, 30, 0, tzinfo=timezone.utc)
-OUR = "smartcrewhq.com"
+OUR = "fieldops.example"
 SEARCH = "dirt work software"
 DASHES = ("—", "–")
 KEYS = {
@@ -88,7 +88,7 @@ OPENAI_RESPONSE = {
                 "queries": ["dirt work software", "excavation contractor software"],
                 "sources": [
                     {"type": "url", "url": "https://www.g2.com/categories/construction-management?utm_source=openai"},
-                    {"type": "url", "url": "https://www.smartcrewhq.com/dirt-work-software"},
+                    {"type": "url", "url": "https://www.fieldops.example/dirt-work-software"},
                     {"type": "url", "url": "https://www.capterra.com/excavation-software/"},
                 ],
             },
@@ -101,7 +101,7 @@ OPENAI_RESPONSE = {
             "content": [
                 {
                     "type": "output_text",
-                    "text": "Popular picks are listed on G2. SmartCrew focuses on dirt work crews.",
+                    "text": "Popular picks are listed on G2. FieldOps focuses on dirt work crews.",
                     "annotations": [
                         {
                             "type": "url_citation",
@@ -114,8 +114,8 @@ OPENAI_RESPONSE = {
                             "type": "url_citation",
                             "start_index": 32,
                             "end_index": 70,
-                            "url": "https://www.smartcrewhq.com/dirt-work-software?utm_source=openai",
-                            "title": "SmartCrew for dirt work",
+                            "url": "https://www.fieldops.example/dirt-work-software?utm_source=openai",
+                            "title": "FieldOps for dirt work",
                         },
                         {
                             "type": "url_citation",
@@ -165,8 +165,8 @@ ANTHROPIC_PAUSED = {
                 },
                 {
                     "type": "web_search_result",
-                    "url": "https://www.smartcrewhq.com/dirt-work-software",
-                    "title": "SmartCrew",
+                    "url": "https://www.fieldops.example/dirt-work-software",
+                    "title": "FieldOps",
                     "encrypted_content": "EqgfCioIARgBIiQ3YTAx",
                     "page_age": "September 9, 2026",
                 },
@@ -208,11 +208,11 @@ ANTHROPIC_FINAL = {
                 }
             ],
         },
-        {"type": "text", "text": " and Smart Crew is built for earthwork crews.", "citations": [
+        {"type": "text", "text": " and Field Ops is built for earthwork crews.", "citations": [
             {
                 "type": "web_search_result_location",
-                "url": "https://www.smartcrewhq.com/dirt-work-software",
-                "title": "SmartCrew",
+                "url": "https://www.fieldops.example/dirt-work-software",
+                "title": "FieldOps",
                 "encrypted_index": "Eo8BCioIAhgBIiQz",
                 "cited_text": "Scheduling for dirt work crews...",
             }
@@ -316,7 +316,7 @@ GEMINI_RESPONSE = {
             "content": [
                 {
                     "type": "text",
-                    "text": "Capterra compares excavation tools. SmartCrew targets dirt work.",
+                    "text": "Capterra compares excavation tools. FieldOps targets dirt work.",
                     "annotations": [
                         {
                             "type": "url_citation",
@@ -328,7 +328,7 @@ GEMINI_RESPONSE = {
                         {
                             "type": "url_citation",
                             "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbCdEf",
-                            "title": "smartcrewhq.com",
+                            "title": "fieldops.example",
                             "start_index": 36,
                             "end_index": 64,
                         },
@@ -392,7 +392,7 @@ def client_for(router: Router) -> httpx.Client:
 def test_missing_keys_are_not_run_and_nothing_else(tmp_path: Path) -> None:
     router = Router()
     report = ask_engines(
-        SEARCH, settings=settings(), our_domain=OUR, brand="SmartCrew", cache_dir=tmp_path,
+        SEARCH, settings=settings(), our_domain=OUR, brand="FieldOps", cache_dir=tmp_path,
         client=client_for(router), now=NOW, n_runs=3,
     )
     assert router.count() == 0
@@ -429,7 +429,7 @@ def test_engine_availability_lists_env_vars() -> None:
 def test_chatgpt_responses_api_real_result(tmp_path: Path) -> None:
     router = Router()
     result = ask_engine(
-        "chatgpt", SEARCH, settings=all_keys(), our_domain=OUR, brand="SmartCrew", cache_dir=tmp_path,
+        "chatgpt", SEARCH, settings=all_keys(), our_domain=OUR, brand="FieldOps", cache_dir=tmp_path,
         client=client_for(router), now=NOW, location=EngineLocation(country="US", city="Austin"),
     )
     assert result.status == "ok" and result.label == REAL_LABEL
@@ -444,11 +444,11 @@ def test_chatgpt_responses_api_real_result(tmp_path: Path) -> None:
     assert result.pulled_at == "2026-11-04T15:30:00Z"
     assert result.cited_urls == [
         "https://www.g2.com/categories/construction-management",
-        "https://www.smartcrewhq.com/dirt-work-software",
+        "https://www.fieldops.example/dirt-work-software",
     ]
-    assert result.cited_domains == ["g2.com", "smartcrewhq.com"]
+    assert result.cited_domains == ["g2.com", "fieldops.example"]
     assert result.our_cited is True and result.our_position == 2
-    assert result.our_urls == ["https://www.smartcrewhq.com/dirt-work-software"]
+    assert result.our_urls == ["https://www.fieldops.example/dirt-work-software"]
     assert result.brand_mentioned is True
     assert result.searched is True and result.searches == 1
     assert "excavation contractor software" in result.search_queries
@@ -464,7 +464,7 @@ def test_chatgpt_responses_api_real_result(tmp_path: Path) -> None:
 def test_claude_web_search_with_pause_turn(tmp_path: Path) -> None:
     router = Router()
     result = ask_engine(
-        "claude", SEARCH, settings=all_keys(), our_domain=OUR, brand="SmartCrew", cache_dir=tmp_path,
+        "claude", SEARCH, settings=all_keys(), our_domain=OUR, brand="FieldOps", cache_dir=tmp_path,
         client=client_for(router), now=NOW,
     )
     assert result.status == "ok"
@@ -480,10 +480,10 @@ def test_claude_web_search_with_pause_turn(tmp_path: Path) -> None:
     assert follow_up["messages"][1]["content"] == ANTHROPIC_PAUSED["content"]
     assert result.cited_urls == [
         "https://www.capterra.com/excavation-software/",
-        "https://www.smartcrewhq.com/dirt-work-software",
+        "https://www.fieldops.example/dirt-work-software",
     ]
     assert result.our_position == 2
-    assert result.brand_mentioned is True  # "Smart Crew" in prose
+    assert result.brand_mentioned is True  # "Field Ops" in prose
     assert result.searches == 2
     assert result.search_queries == ["dirt work software", "best excavation software 2026"]
     assert "max_uses_exceeded" in result.note
@@ -494,7 +494,7 @@ def test_claude_web_search_with_pause_turn(tmp_path: Path) -> None:
 def test_perplexity_agent_api_uses_reported_cost(tmp_path: Path) -> None:
     router = Router()
     result = ask_engine(
-        "perplexity", SEARCH, settings=all_keys(), our_domain=OUR, brand="SmartCrew", cache_dir=tmp_path,
+        "perplexity", SEARCH, settings=all_keys(), our_domain=OUR, brand="FieldOps", cache_dir=tmp_path,
         client=client_for(router), now=NOW, location=EngineLocation(country="US", timezone="America/Chicago"),
     )
     request = router.requests[0]
@@ -524,7 +524,7 @@ def test_perplexity_bracket_markers_map_to_search_result_ids() -> None:
 def test_gemini_interactions_grounding(tmp_path: Path) -> None:
     router = Router()
     result = ask_engine(
-        "gemini", SEARCH, settings=all_keys(), our_domain=OUR, brand="SmartCrew", cache_dir=tmp_path,
+        "gemini", SEARCH, settings=all_keys(), our_domain=OUR, brand="FieldOps", cache_dir=tmp_path,
         client=client_for(router), now=NOW,
     )
     request = router.requests[0]
@@ -532,7 +532,7 @@ def test_gemini_interactions_grounding(tmp_path: Path) -> None:
     assert request.headers["x-goog-api-key"] == "gem-test"
     assert request.headers["api-revision"] == engines.GEMINI_API_REVISION
     assert json.loads(request.content)["tools"] == [{"type": "google_search"}]
-    assert result.cited_domains == ["capterra.com", "smartcrewhq.com"]  # redirect URL resolved by title
+    assert result.cited_domains == ["capterra.com", "fieldops.example"]  # redirect URL resolved by title
     assert result.our_position == 2
     assert result.searches == 2
     expected = (3000 * 0.75 + 500 * 3.75) / 1e6 + 2 * 0.014
@@ -595,7 +595,7 @@ def test_citation_share_across_runs(tmp_path: Path) -> None:
 
     router = Router(**{"api.openai.com": varying})
     report = ask_engines(
-        SEARCH, settings=all_keys(), our_domain=OUR, brand="SmartCrew", n_runs=3, cache_dir=tmp_path,
+        SEARCH, settings=all_keys(), our_domain=OUR, brand="FieldOps", n_runs=3, cache_dir=tmp_path,
         client=client_for(router), now=NOW,
     )
     chatgpt = next(item for item in report.engines if item.engine == "chatgpt")
@@ -631,11 +631,11 @@ def test_url_and_brand_helpers() -> None:
     assert clean_url("https://a.com/x?utm_source=openai&id=3#top") == "https://a.com/x?id=3"
     assert clean_url("https://a.com/x?q=a%20b") == "https://a.com/x?q=a%20b"
     assert cited_domain("https://vertexaisearch.cloud.google.com/grounding-api-redirect/x", "www.example.org") == "example.org"
-    terms = engines.brand_terms("SmartCrew", OUR)
-    assert brand_mentioned("We like Smart-Crew for this.", terms)
-    assert brand_mentioned("smartcrewhq.com is one option", terms)
-    assert not brand_mentioned("See https://www.smartcrewhq.com/x for more.", terms)
-    assert not brand_mentioned("A smart crew of people.", ["HCSS"])
+    terms = engines.brand_terms("FieldOps", OUR)
+    assert brand_mentioned("We like Field-Ops for this.", terms)
+    assert brand_mentioned("fieldops.example is one option", terms)
+    assert not brand_mentioned("See https://www.fieldops.example/x for more.", terms)
+    assert not brand_mentioned("A field ops of people.", ["HCSS"])
 
 
 # ---------------------------------------------------------------------------
@@ -696,15 +696,15 @@ def incumbents() -> list[SourcePage]:
     ]
 
 
-YOUR_URL = "https://www.smartcrewhq.com/dirt-work-software"
+YOUR_URL = "https://www.fieldops.example/dirt-work-software"
 
 
 def your_page(extra: str = "") -> tuple[str, str]:
-    return (YOUR_URL, page_html("SmartCrew dirt work software", "SmartCrew is dirt work software for excavation crews. " + extra))
+    return (YOUR_URL, page_html("FieldOps dirt work software", "FieldOps is dirt work software for excavation crews. " + extra))
 
 
 def test_simulation_shares_positions_and_delta() -> None:
-    llm = SourceReadingLlm(cite_by_domain(["smartcrewhq", "g2.com"], extra=" Also [S99]."))
+    llm = SourceReadingLlm(cite_by_domain(["fieldops", "g2.com"], extra=" Also [S99]."))
     sim = simulate_citations(SEARCH, incumbents(), your_page(), llm, n_runs=4)
     assert sim.status == "ok" and sim.label == SIM_LABEL
     assert sim.label.startswith("PREDICTED simulation")
@@ -714,7 +714,7 @@ def test_simulation_shares_positions_and_delta() -> None:
     assert sim.your_domain_share_without == 0.0 and sim.your_domain_share_with == 1.0
     assert sim.your_domain_delta == 1.0
     rows = {row.domain: row for row in sim.sources}
-    assert rows["smartcrewhq.com"].is_yours and rows["smartcrewhq.com"].share_without is None
+    assert rows["fieldops.example"].is_yours and rows["fieldops.example"].share_without is None
     assert rows["g2.com"].share_with == 1.0 and rows["g2.com"].share_without == 1.0
     assert rows["g2.com"].mean_position_with == 2.0 and rows["g2.com"].mean_position_without == 1.0
     assert rows["g2.com"].google_position == 1 and rows["g2.com"].delta == 0.0
@@ -827,8 +827,8 @@ def test_simulate_compare_old_vs_new_version() -> None:
 
 
 def test_your_url_already_in_top10_is_replaced_not_duplicated() -> None:
-    stored = source_page_from_html(YOUR_URL, page_html("SmartCrew old", "Old dirt work software page."), google_position=7)
-    llm = SourceReadingLlm(cite_by_domain(["smartcrewhq"]))
+    stored = source_page_from_html(YOUR_URL, page_html("FieldOps old", "Old dirt work software page."), google_position=7)
+    llm = SourceReadingLlm(cite_by_domain(["fieldops"]))
     sim = simulate_citations(SEARCH, incumbents() + [stored], your_page("New copy."), llm, n_runs=2)
     with_runs = [run for run in sim.runs if run.variant == "with_your_page"]
     assert all(len(run.order) == 5 for run in with_runs)
@@ -853,7 +853,7 @@ def test_agreement_with_real_citations(tmp_path: Path) -> None:
     row = sim.agreement[0]
     assert row.engine == "chatgpt" and row.real_runs == 1 and row.domains_compared == 4
     assert row.real_pulled_at == "2026-11-04T15:30:00Z"
-    assert row.real_in_top10_share == 0.5  # g2 is in the top 10, smartcrewhq.com is not
+    assert row.real_in_top10_share == 0.5  # g2 is in the top 10, fieldops.example is not
     assert row.top3_overlap == 0.5
     assert row.spearman is not None and row.spearman > 0
     assert "Agreement with REAL chatgpt" in render_simulation(sim)

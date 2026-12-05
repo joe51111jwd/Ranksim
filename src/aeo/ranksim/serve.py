@@ -61,13 +61,14 @@ from aeo.ranksim.keywords import build_keywords
 from aeo.ranksim.lambdamart import build_examples
 from aeo.ranksim.linkgraph import LinkGraph, attach_graph, load_graph
 from aeo.ranksim.llm import resolve_llm
+from aeo.ranksim import resolve_target_domain
 from aeo.ranksim.space import build_space, domains_from_labels, read_competitors
 from aeo.ranksim.store import open_session
 
-SAMPLE_QUERY = "hcss heavyjob alternative"
-SAMPLE_URL = "https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/"
-SAMPLE_FILE = Path("smartcrew/pr8_v3/compare-hcss-heavyjob-alternative.html")
-GRAPH_PATH = Path("smartcrew/linkgraph.json")
+SAMPLE_QUERY = "example software comparison"
+SAMPLE_URL = "https://www.example.com/compare/example-alternative/"
+SAMPLE_FILE = Path("data/sample-draft.html")
+GRAPH_PATH = Path("data/linkgraph.json")
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 FORM_OVERHEAD_BYTES = 64 * 1024
@@ -121,8 +122,9 @@ STEP_LABELS = {
 
 
 class DemoState:
-    def __init__(self, settings: Settings, serp_file: str, database: str) -> None:
+    def __init__(self, settings: Settings, serp_file: str, database: str, target_domain: str | None = None) -> None:
         self.settings = settings
+        self.target_domain = resolve_target_domain(target_domain or settings.ranksim_domain)
         self.today = date.today()
         self.labels = load_serp_file(serp_file)
         self.queries = list(dict.fromkeys(row.query for row in self.labels))
@@ -146,16 +148,16 @@ class DemoState:
         self.llm = resolve_llm(settings)
         self.relevance_note = relevance_experiment(examples, None).note
         self.site_rows = score_site(self.pages, self.labels, self.fit.models, self.queries, self.today)
-        self.fixes = suggest_links(self.graph, self.pages, self.labels, self.fit.models, today=self.today)
-        competitors = read_competitors(Path("smartcrew/competitors.csv"))
+        self.fixes = suggest_links(self.graph, self.pages, self.labels, self.fit.models, our_domain=self.target_domain, today=self.today)
+        competitors = read_competitors(Path("data/competitors.csv"))
         if not competitors:
-            competitors = domains_from_labels(self.labels, "smartcrewhq.com")
+            competitors = domains_from_labels(self.labels, self.target_domain)
         self.space = build_space(
             self.labels,
             self.pages,
             self.fit.models,
             competitors,
-            our_domain="smartcrewhq.com",
+            our_domain=self.target_domain,
             today=self.today,
         )
 
@@ -192,6 +194,7 @@ class DemoState:
             fixes=self.fixes,
             error=error,
             csrf=getattr(self, "csrf", ""),
+            target_domain=self.target_domain,
         )
         return HTMLResponse(html)
 
@@ -657,7 +660,7 @@ def create_app(
     """The web UI. Passing a DemoState positionally (the old API) serves the old demo at /demo and /check.
 
     public_demo (or RANKSIM_PUBLIC_DEMO=1) is for an unauthenticated public host: only the synthetic demo,
-    no project creation, imports, pulls, competitor edits, historical SmartCrew data, or old /demo pages.
+    no project creation, imports, pulls, competitor edits, historical exports, or old /demo pages.
     """
     import os
 
@@ -1436,7 +1439,7 @@ def _home_body(ui: UiState, *, error: str = "", values=None) -> str:
         '<section class="card"><h2>New project</h2>'
         '<form method="post" action="/projects" class="stack">'
         + _csrf_input(ui)
-        + f'<label>Name<input name="name" required maxlength="80" value="{e(values.get("name", ""))}" placeholder="SmartCrew"></label>'
+        + f'<label>Name<input name="name" required maxlength="80" value="{e(values.get("name", ""))}" placeholder="Example Site"></label>'
         + f'<label>Your site<input name="site" required maxlength="200" value="{e(values.get("site", ""))}" placeholder="www.example.com"></label>'
         + '<label>Key searches, one per line<textarea name="searches" rows="6" required placeholder="all in one dirt work software&#10;hcss alternative">'
         + e(values.get("searches", ""))

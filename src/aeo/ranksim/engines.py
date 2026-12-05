@@ -1332,7 +1332,7 @@ class IncumbentSet:
 def load_incumbents(
     search: str,
     *,
-    serp_file: str | Path = "smartcrew/serp.csv",
+    serp_file: str | Path = "data/serp.csv",
     database: str = "sqlite:///./data/ranksim.db",
     depth: int = 10,
     pulled_note: str = GOOGLE_PULL_NOTE,

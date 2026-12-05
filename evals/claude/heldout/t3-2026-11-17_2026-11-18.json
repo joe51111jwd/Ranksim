@@ -26,7 +26,7 @@
   },
   "scorers": {
     "A": {
-      "smartcrew_100": {
+      "primary_100": {
         "pairs": 673,
         "flips": 59,
         "flip_accuracy": {
@@ -193,7 +193,7 @@
       }
     },
     "B": {
-      "smartcrew_100": {
+      "primary_100": {
         "pairs": 673,
         "flips": 59,
         "flip_accuracy": {

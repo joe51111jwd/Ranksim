@@ -104,7 +104,7 @@ Hits summed over slices, model minus best baseline per slice summed (rows).
 | clip27:dp_xqk|clip27:deep_last | reentrant | 132 | 61 | 42 | 116 | 101 | 0/4 |
 ## Frozen spec (params.json) run end to end through t1_placement.predict_rows
 
-Checks: `{"params_sha256": "451102c516ea17f32cf0fe35c3da7f593f176754b7e39f8aaa854ff85b252886", "equal_to_table_path": true, "row_independent": true, "seal_assert_fires": true, "nov16_no_deep_features": true, "emu_history_sources": ["smartcrew-index-deep:2026-11-16:abspos", "smartcrew-q100:2026-11-16"], "emu_history_days": ["2026-11-16"], "design_rows_max_day": "2026-11-17"}`
+Checks: `{"params_sha256": "451102c516ea17f32cf0fe35c3da7f593f176754b7e39f8aaa854ff85b252886", "equal_to_table_path": true, "row_independent": true, "seal_assert_fires": true, "nov16_no_deep_features": true, "emu_history_sources": ["primary-index-deep:2026-11-16:abspos", "primary-q100:2026-11-16"], "emu_history_days": ["2026-11-16"], "design_rows_max_day": "2026-11-17"}`
 
 | slice | class | n | metric | model | dp | c7 | c11 | model - dp | model - c7 | model - c11 | best baseline | ref c9 | model - c9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

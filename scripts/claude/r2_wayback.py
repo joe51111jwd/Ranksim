@@ -1,6 +1,6 @@
 """Round 2: free Wayback Machine backfill of earlier versions of tracked pages.
 
-URL list: every distinct URL in a top-10 SERP row of the SmartCrew searches
+URL list: every distinct URL in a top-10 SERP row of the primary searches
 (rsdata groups o30 then a70) with snapshot_date <= DESIGN_MAX_DATE. Rows dated
 after that are sealed and never read.
 

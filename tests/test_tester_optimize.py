@@ -57,12 +57,12 @@ from aeo.ranksim.tester import (
 TODAY = date(2026, 11, 3)
 QUERIES = ["dirt work software", "excavation crew app", "grading job costing", "paving crew scheduling", "utility locate tickets"]
 QUERY = "dirt work software"
-OUR_URL = "https://www.smartcrewhq.com/dirt-work-software"
+OUR_URL = "https://www.fieldops.example/dirt-work-software"
 SENTENCE = "Crews log hours on each job and the office sees cost by phase and machine every day."
 DASHES = ("\u2014", "\u2013")
 
 
-def page_html(title: str = "SmartCrew", h1: str | None = "Field tools", paragraphs: int = 14, extra: str = "", date_line: bool = True) -> str:
+def page_html(title: str = "FieldOps", h1: str | None = "Field tools", paragraphs: int = 14, extra: str = "", date_line: bool = True) -> str:
     body = "".join(f"<p>{SENTENCE}</p>" for _ in range(paragraphs))
     heading = f"<h1>{h1}</h1>" if h1 is not None else ""
     updated = "<p>Updated 2026-10-01</p>" if date_line else ""
@@ -84,12 +84,12 @@ def _make_ctx() -> SimContext:
             (f"https://alpha.example/{slug}", f"{query.title()} Guide", query.title(), 1),
             (f"https://beta.example/{slug}", f"{query.split()[0].title()} Notes", "Notes", 2),
             (f"https://gamma.example/{slug}", "Misc Page", "Misc", 3),
-            (f"https://www.smartcrewhq.com/{slug}", "SmartCrew", "Field tools", 4),
+            (f"https://www.fieldops.example/{slug}", "FieldOps", "Field tools", 4),
         ]
         for url, title, h1, position in rows:
             labels.append(SerpLabel(query, url, position, None, "manual_csv"))
             text = " ".join([SENTENCE] * 14)
-            pages[url] = PageDoc(url=url, title=title, h1=h1, body=text, word_count=len(text.split()), is_ours="smartcrewhq" in url)
+            pages[url] = PageDoc(url=url, title=title, h1=h1, body=text, word_count=len(text.split()), is_ours="fieldops" in url)
     intents = {query: "commercial" for query in QUERIES}
     examples, uncovered, _withheld = build_examples(labels, pages, intents, today=TODAY)
     fit = loo_fit(examples, feature_names=["bm25_title", "bm25_h1", "bm25f"], keep_models=True)
@@ -140,12 +140,12 @@ class FakeLlm(LlmClient):
 
 
 def test_assemble_query_docs_matches_check_draft(ctx):
-    html = page_html("Dirt Work Software | SmartCrew")
+    html = page_html("Dirt Work Software | FieldOps")
     assembled = assemble_query_docs(QUERY, html, OUR_URL, ctx.labels, ctx.pages)
     assert len(assembled.docs) == 4
     assert assembled.added_draft is False
-    assert assembled.docs[assembled.ours_index].title == "Dirt Work Software | SmartCrew"
-    added = assemble_query_docs(QUERY, html, "https://www.smartcrewhq.com/new-page", ctx.labels, ctx.pages)
+    assert assembled.docs[assembled.ours_index].title == "Dirt Work Software | FieldOps"
+    added = assemble_query_docs(QUERY, html, "https://www.fieldops.example/new-page", ctx.labels, ctx.pages)
     assert added.added_draft is True and len(added.docs) == 5 and added.ours_index == 4
     checked = check_draft(
         query=QUERY, html=html, url=OUR_URL, labels=ctx.labels, pages=ctx.pages,
@@ -167,7 +167,7 @@ def test_score_page_is_predicted_and_has_linear_rank(ctx):
     assert row.ahead and all(url.startswith("https://") for url in row.ahead)
     assert start.content_hash == content_hash(page_html())
     assert start.created == "2026-11-03T10:00:00"
-    better = score_page(ctx, OUR_URL, page_html("Dirt Work Software | SmartCrew"), [QUERY])
+    better = score_page(ctx, OUR_URL, page_html("Dirt Work Software | FieldOps"), [QUERY])
     assert better.scores[0].predicted_rank < row.predicted_rank
     text = render_board(better, None, None, ctx.accuracy_line())
     assert text.startswith(HEADER)
@@ -205,7 +205,7 @@ def test_skip_notes_tell_unlabeled_from_unstored(ctx):
 
 def test_pick_targets_orders_by_overlap_and_caps_top(ctx):
     html = page_html("Excavation Crew App and Grading Job Costing", "Paving crew scheduling")
-    targets, _skipped = pick_targets(ctx, "https://www.smartcrewhq.com/crew-tools", html, top=2)
+    targets, _skipped = pick_targets(ctx, "https://www.fieldops.example/crew-tools", html, top=2)
     assert len(targets) == 2
     assert set(targets) <= {"excavation crew app", "grading job costing", "paving crew scheduling"}
     assert QUERY not in targets
@@ -224,8 +224,8 @@ def test_history_appends_only_on_change_and_numbers_versions(tmp_path):
     assert history.previous().version == "v1"
     assert history.first().scores[0].predicted_rank == 4
     assert history.last().scores[0].predicted_rank == 2
-    path = TesterHistory.default_path("https://www.smartcrewhq.com/dirt-work-software/")
-    assert path == TesterHistory.default_path("https://www.smartcrewhq.com/dirt-work-software")
+    path = TesterHistory.default_path("https://www.fieldops.example/dirt-work-software/")
+    assert path == TesterHistory.default_path("https://www.fieldops.example/dirt-work-software")
     assert path.parent.as_posix() == "data/tester" and path.suffix == ".jsonl" and len(path.stem) == 12
 
 
@@ -312,7 +312,7 @@ def test_watch_rescores_only_on_change_with_fake_sleep():
 
 def test_check_guards_catches_stuffing_hidden_shrinkage_and_missing_h1():
     start = page_html()
-    assert check_guards(start, page_html("Dirt Work Software | SmartCrew"), [QUERY]) == []
+    assert check_guards(start, page_html("Dirt Work Software | FieldOps"), [QUERY]) == []
     stuffed = page_html(extra="<p>" + " ".join([QUERY] * 40) + "</p>")
     found = check_guards(start, stuffed, [QUERY])
     assert any('Keyword stuffing: "dirt"' in item for item in found)
@@ -336,7 +336,7 @@ def test_check_guards_catches_stuffing_hidden_shrinkage_and_missing_h1():
     assert any("2 H1 tags" in item for item in two)
     long_title = check_guards(start, page_html("Dirt Work Software " * 6), [QUERY])
     assert any(item.startswith("Title is") for item in long_title)
-    no_title = page_html().replace("<title>SmartCrew</title>", "")
+    no_title = page_html().replace("<title>FieldOps</title>", "")
     assert any(item.startswith("No title") for item in check_guards(start, no_title, [QUERY]))
     small = page_html(paragraphs=6)
     assert not any(item.startswith("Body has") for item in check_guards(small, page_html(paragraphs=5), [QUERY], Guards(min_words_ratio=0.5)))
@@ -351,8 +351,8 @@ def test_rules_rewriter_edits_title_then_h1_and_nothing_else():
     start = page_html()
     first, cost, note = rewriter.rewrite(start, [QUERY], board, {})
     assert cost == 0.0 and "not an LLM" in note
-    assert "<title>Dirt Work Software | SmartCrew</title>" in first
-    assert first == start.replace("<title>SmartCrew</title>", "<title>Dirt Work Software | SmartCrew</title>")
+    assert "<title>Dirt Work Software | FieldOps</title>" in first
+    assert first == start.replace("<title>FieldOps</title>", "<title>Dirt Work Software | FieldOps</title>")
     second, _cost, note = rewriter.rewrite(first, [QUERY], board, {})
     assert "<h1>Dirt Work Software: Field tools</h1>" in second
     assert second == first.replace("<h1>Field tools</h1>", "<h1>Dirt Work Software: Field tools</h1>")
@@ -407,7 +407,7 @@ def test_optimize_with_rules_improves_and_keeps_best(ctx, tmp_path):
     assert result.rounds[0].accepted is True
     assert any(not item.accepted for item in result.rounds[1:])
     assert result.best.version == "round-01"
-    assert "<title>Dirt Work Software | SmartCrew</title>" in result.best_html
+    assert "<title>Dirt Work Software | FieldOps</title>" in result.best_html
     assert "Dirt Work Software: Field tools" not in result.best_html  # a rejected later round did not replace the best
     assert result.reached is False and "no new version" in result.stop_reason
     assert (tmp_path / "best.html").read_text() == result.best_html
@@ -426,7 +426,7 @@ def test_optimize_with_rules_improves_and_keeps_best(ctx, tmp_path):
 
 
 def test_page_text_dashes_never_reach_rendered_output(ctx):
-    dashed = page_html("SmartCrew – Field Software", "Field tools — for crews")
+    dashed = page_html("FieldOps – Field Software", "Field tools — for crews")
     result = optimize(ctx, OUR_URL, dashed, [QUERY], goal_rank=1, rewriter=RulesRewriter(TODAY))
     assert "–" in result.rounds[0].note  # the note quotes the page title as data
     text = render_optimize(result, ctx.accuracy_line())
@@ -438,7 +438,7 @@ def test_page_text_dashes_never_reach_rendered_output(ctx):
 def test_optimize_rejects_stuffed_llm_html_with_a_guard_reason(ctx, tmp_path):
     stuffed = page_html("Dirt Work Software", "Dirt Work Software", extra="<p>" + " ".join([QUERY] * 40) + "</p>")
     fake = FakeLlm(["```html\n" + stuffed + "\n```"])
-    result = optimize(ctx, "https://www.smartcrewhq.com/dirt-work-software", page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=1, out_dir=tmp_path)
+    result = optimize(ctx, "https://www.fieldops.example/dirt-work-software", page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=1, out_dir=tmp_path)
     assert fake.calls == 1
     assert result.rounds[0].accepted is False
     assert result.rounds[0].reason.startswith("Guard: Keyword stuffing")
@@ -451,36 +451,36 @@ def test_optimize_rejects_stuffed_llm_html_with_a_guard_reason(ctx, tmp_path):
 
 
 def test_optimize_keeps_best_when_a_later_llm_round_is_worse(ctx):
-    worse = page_html("SmartCrew tools", "Field tools for crews")
+    worse = page_html("FieldOps tools", "Field tools for crews")
     fake = FakeLlm([GOOD_HTML, worse, worse])
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=2)
     assert result.rounds[0].accepted is True
     assert result.best.scores[0].predicted_rank == 1
     assert result.stop_reason == GOAL_REACHED
-    fake = FakeLlm([page_html("Dirt Work Software | SmartCrew"), worse, worse])
+    fake = FakeLlm([page_html("Dirt Work Software | FieldOps"), worse, worse])
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=2, max_rounds=6)
     assert [item.accepted for item in result.rounds] == [True, False, False]
     assert result.best.version == "round-01"
-    assert "Dirt Work Software | SmartCrew" in result.best_html and "SmartCrew tools" not in result.best_html
+    assert "Dirt Work Software | FieldOps" in result.best_html and "FieldOps tools" not in result.best_html
     assert "PREDICTED worse" in result.rounds[1].reason
     assert "rejected rounds in a row" in result.stop_reason
     assert "The last version was rejected" in fake.prompts[2][1]
 
 
 def test_optimize_stops_at_budget_before_passing_it(ctx):
-    fake = FakeLlm([page_html("SmartCrew tools")], cost=0.6)
+    fake = FakeLlm([page_html("FieldOps tools")], cost=0.6)
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=10, max_rounds=10, budget_usd=1.0)
     assert fake.calls == 1  # a second $0.60 call would pass the $1.00 budget
     assert result.total_cost_usd == pytest.approx(0.6)
     assert result.stop_reason.startswith("budget reached")
     assert "Estimated rewriter cost: $0.6000." in render_optimize(result)
-    cheap = FakeLlm([page_html("SmartCrew tools"), page_html("SmartCrew field tools")], cost=0.3)
+    cheap = FakeLlm([page_html("FieldOps tools"), page_html("FieldOps field tools")], cost=0.3)
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(cheap), patience=10, max_rounds=10, budget_usd=1.0)
     assert cheap.calls == 3 and result.total_cost_usd <= 1.0
 
 
 def test_optimize_stops_when_cost_is_unknown_and_a_budget_is_set(ctx):
-    fake = FakeLlm([page_html("SmartCrew tools"), page_html("SmartCrew field tools")], cost=None)
+    fake = FakeLlm([page_html("FieldOps tools"), page_html("FieldOps field tools")], cost=None)
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=10, max_rounds=10, budget_usd=0.01)
     assert fake.calls == 1
     assert "cost unknown" in result.stop_reason and result.cost_unknown is True
@@ -520,7 +520,7 @@ def test_optimize_records_validator_rejection(ctx, monkeypatch):
         costs_money = False
 
         def rewrite(self, html, targets, board, gaps):
-            return html.replace("<title>SmartCrew</title>", "<title>NEW Dirt Work Software</title>"), 0.0, "test edit"
+            return html.replace("<title>FieldOps</title>", "<title>NEW Dirt Work Software</title>"), 0.0, "test edit"
 
     monkeypatch.setattr(optimize_module, "score_page", fake_score)
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=OneEdit(), patience=1)
@@ -553,7 +553,7 @@ def test_cli_tester_board_history_and_fail_on_regression(ctx, monkeypatch, tmp_p
     monkeypatch.setattr(tester_module, "load_sim_context", lambda database, serp, **_kw: ctx)
     page = tmp_path / "page.html"
     history = tmp_path / "history.jsonl"
-    page.write_text(page_html("Dirt Work Software | SmartCrew"))
+    page.write_text(page_html("Dirt Work Software | FieldOps"))
     cli.main(["tester", str(page), "--url", OUR_URL, "--history", str(history), "--fail-on-regression"])
     out = capsys.readouterr().out
     assert HEADER in out and "Saved as v1" in out and "No stored crawl" in out
@@ -586,13 +586,13 @@ def test_cli_optimize_rules_writes_outputs(ctx, monkeypatch, tmp_path, capsys):
 # Fixes from review: targets, coverage, stored copy, guards, LLM window, honesty
 
 
-def _long_page(paragraphs: int = 160, top: str = "", title: str = "SmartCrew", h1: str = "Field tools") -> str:
+def _long_page(paragraphs: int = 160, top: str = "", title: str = "FieldOps", h1: str = "Field tools") -> str:
     """A page whose body runs well past the 8000 characters the model reads."""
     body = "".join(f"<p>{SENTENCE} Note {index}.</p>" for index in range(paragraphs))
     return (
         f"<!doctype html><html><head><title>{title}</title></head>"
         f"<body><nav><a href='/'>Home</a></nav><main><article><h1>{h1}</h1>{top}{body}<p>Updated 2026-10-01</p></article></main>"
-        "<footer>SmartCrew</footer></body></html>"
+        "<footer>FieldOps</footer></body></html>"
     )
 
 
@@ -607,7 +607,7 @@ def test_pick_targets_tiers_labeled_row_then_keywords_then_overlap(ctx, monkeypa
 
     from aeo.ranksim import keywords
 
-    url = "https://www.smartcrewhq.com/crew-tools"
+    url = "https://www.fieldops.example/crew-tools"
     rows = [SimpleNamespace(query="grading job costing", suggested_target_page=url, intent="commercial")]
     monkeypatch.setattr(keywords, "build_keywords", lambda *a, **k: rows)
     html = page_html("Excavation Crew App", "Field tools")
@@ -619,11 +619,11 @@ def test_pick_targets_tiers_labeled_row_then_keywords_then_overlap(ctx, monkeypa
 
 
 def test_stable_targets_keep_v1_queries_after_a_title_edit(ctx):
-    url = "https://www.smartcrewhq.com/crew-tools"
-    v1 = page_html("Excavation Crew App | SmartCrew")
+    url = "https://www.fieldops.example/crew-tools"
+    v1 = page_html("Excavation Crew App | FieldOps")
     first, _skipped, _kept = tester_module.stable_targets(ctx, url, v1)
     assert first == ["excavation crew app"]
-    edited = page_html("SmartCrew", "Field tools")
+    edited = page_html("FieldOps", "Field tools")
     alone, _skipped = pick_targets(ctx, url, edited)
     assert "excavation crew app" not in alone
     targets, _skipped, kept = tester_module.stable_targets(ctx, url, edited, pinned=first)
@@ -634,13 +634,13 @@ def test_stable_targets_keep_v1_queries_after_a_title_edit(ctx):
 
 def test_cli_title_edit_cannot_hide_a_regression(ctx, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(tester_module, "load_sim_context", lambda database, serp, **_kw: ctx)
-    url = "https://www.smartcrewhq.com/crew-tools"
+    url = "https://www.fieldops.example/crew-tools"
     page = tmp_path / "page.html"
     history = tmp_path / "history.jsonl"
-    page.write_text(page_html("Excavation Crew App | SmartCrew"))
+    page.write_text(page_html("Excavation Crew App | FieldOps"))
     cli.main(["tester", str(page), "--url", url, "--history", str(history), "--fail-on-regression"])
     assert "excavation crew app" in capsys.readouterr().out
-    page.write_text(page_html("SmartCrew", "Field tools"))
+    page.write_text(page_html("FieldOps", "Field tools"))
     with pytest.raises(SystemExit) as exc:
         cli.main(["tester", str(page), "--url", url, "--history", str(history), "--fail-on-regression"])
     assert exc.value.code == 1
@@ -669,7 +669,7 @@ def _store_row(database: str, url: str, html: str, status: str = "fetched") -> N
 
     session = open_session(database)
     try:
-        upsert_page(session, url=url, domain="www.smartcrewhq.com", status=status, raw_html=html)
+        upsert_page(session, url=url, domain="www.fieldops.example", status=status, raw_html=html)
     finally:
         session.close()
 
@@ -678,18 +678,18 @@ def test_live_score_reads_the_stored_crawl_and_labels_a_seeded_copy(ctx, tmp_pat
     from aeo.ranksim import bootstrap, saved_html
 
     database = f"sqlite:///{tmp_path / 'rank.db'}"
-    crawled = page_html("Dirt Work Software | SmartCrew")
+    crawled = page_html("Dirt Work Software | FieldOps")
     _store_row(database, OUR_URL + "/", crawled)
-    _store_row(database, "https://www.smartcrewhq.com/blocked", "<html>x</html>", status="blocked")
+    _store_row(database, "https://www.fieldops.example/blocked", "<html>x</html>", status="blocked")
     sim = dataclasses.replace(ctx, database=database)
     seeds = tmp_path / "seeds"
     seeds.mkdir()
-    monkeypatch.setattr(bootstrap, "PR8_V3", seeds)
+    monkeypatch.setattr(bootstrap, "SEED_DIR", seeds)
     monkeypatch.setattr(saved_html, "saved_html_dir", lambda root=None: tmp_path / "none")
-    assert tester_module.stored_html(database, "https://www.smartcrewhq.com/blocked") is None
+    assert tester_module.stored_html(database, "https://www.fieldops.example/blocked") is None
     live = tester_module.live_score(sim, OUR_URL, [QUERY], created="t")
     assert live is not None and live.label == LIVE_LABEL and live.content_hash == content_hash(crawled)
-    assert tester_module.live_score(sim, "https://www.smartcrewhq.com/never-stored", [QUERY]) is None
+    assert tester_module.live_score(sim, "https://www.fieldops.example/never-stored", [QUERY]) is None
     (seeds / "page.html").write_text(crawled, encoding="utf-8")
     (seeds / "manifest.csv").write_text(f"url,file\n{OUR_URL}/,page.html\n", encoding="utf-8")
     seeded = tester_module.live_score(sim, OUR_URL, [QUERY])
@@ -709,16 +709,16 @@ def test_board_shows_thin_sets_and_the_labeled_file_position(ctx):
     row = current.scores[0]
     assert (row.labeled, row.in_set, row.missing, row.labeled_position) == (10, 4, 6, 4)
     assert row.thin and row.predicted_of == 4
-    text = render_board(current, serp_file="smartcrew/serp.csv")
+    text = render_board(current, serp_file="data/serp.csv")
     assert "4 of 10 THIN" in text
     assert "THIN: dirt work software: 4 of 10 labeled Google results are stored and scored, 6 have no stored HTML" in text
     assert "index-serp" in text
-    assert "position of this URL in smartcrew/serp.csv, a past snapshot, not a live rank: dirt work software 4." in text
+    assert "position of this URL in data/serp.csv, a past snapshot, not a live rank: dirt work software 4." in text
     data = board_dict(current)
     assert data["rows"][0]["thin"] is True and data["rows"][0]["missing"] == 6
     full = score_page(ctx, OUR_URL, page_html(), [QUERY]).scores[0]
     assert not full.thin and full.in_set == full.labeled == 4
-    added = render_board(score_page(ctx, "https://www.smartcrewhq.com/new", page_html(), [QUERY]))
+    added = render_board(score_page(ctx, "https://www.fieldops.example/new", page_html(), [QUERY]))
     assert "one more page than its stored labeled rows" in added and "larger than the labeled file" not in added
 
 
@@ -782,7 +782,7 @@ def test_check_guards_catch_dense_stuffing_at_the_top_of_a_long_page():
     assert any("first 8000 characters of the body" in item for item in found)
     assert any("one run of 200 words" in item for item in found)
     assert any(item.startswith("Repeated block") for item in found)
-    honest = _long_page(title="Dirt Work Software | SmartCrew", h1="Dirt Work Software: Field tools")
+    honest = _long_page(title="Dirt Work Software | FieldOps", h1="Dirt Work Software: Field tools")
     assert check_guards(start, honest, [QUERY]) == []
 
 
@@ -856,7 +856,7 @@ def test_report_says_nothing_to_publish_when_unchanged(ctx, tmp_path):
     assert not (tmp_path / "round-07.html").exists()
     changed = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=RulesRewriter(TODAY))
     text = render_optimize(changed, ctx.accuracy_line())
-    assert changed.changed and 'Title: "SmartCrew" became "Dirt Work Software | SmartCrew".' in text
+    assert changed.changed and 'Title: "FieldOps" became "Dirt Work Software | FieldOps".' in text
     assert "Review the wording before publishing." in text and FOOTER in text
 
 
@@ -874,16 +874,16 @@ def test_rules_rewriter_writes_no_superlatives_and_never_stacks():
     query = "best dirt work software"
     board = RewriteBoard(_page([_score(query, 4, 4, 4)]), goal_rank=1)
     made, _cost, note = rewriter.rewrite(page_html(), [query], board, {})
-    assert "<title>Dirt Work Software | SmartCrew</title>" in made and "Best" not in made
+    assert "<title>Dirt Work Software | FieldOps</title>" in made and "Best" not in made
     stuck = RulesRewriter(TODAY).rewrite(GOOD_HTML, [query], board, {})
     assert stuck[0] is None and "does not write best, top" in stuck[2]
     stacking = RulesRewriter(TODAY)
     queries = ["excavation crew app", "grading job costing"]
     both = RewriteBoard(_page([_score(query, 5, 5, 5) for query in queries]), goal_rank=1)
     first, _cost, _note = stacking.rewrite(page_html(), queries, both, {})
-    assert "<title>Excavation Crew App | SmartCrew</title>" in first
+    assert "<title>Excavation Crew App | FieldOps</title>" in first
     second, _cost, note = stacking.rewrite(first, queries, both, {})  # the title edit was accepted
-    assert "<title>Excavation Crew App | SmartCrew</title>" in second and "title set" not in note
+    assert "<title>Excavation Crew App | FieldOps</title>" in second and "title set" not in note
     long_h1 = page_html(h1="Field tools for heavy civil crews that run many jobs at once")
     made = RulesRewriter(TODAY)._edit_h1(long_h1, QUERY)
     assert made is None  # the prefixed H1 would pass 70 characters
@@ -892,7 +892,7 @@ def test_rules_rewriter_writes_no_superlatives_and_never_stacks():
 def test_fit_title_drops_dangling_small_words():
     title = optimize_module.fit_title("All in One Dirtwork Software", "Best All-in-One Dirt Work and Excavation Software, 20 to 50", 70)
     assert title == "All in One Dirtwork Software | Best All-in-One Dirt Work"
-    assert optimize_module.fit_title("Excavation Crew App", "SmartCrew Field Tools for small and growing crews today", 40) == "Excavation Crew App"
+    assert optimize_module.fit_title("Excavation Crew App", "FieldOps Field Tools for small and growing crews today", 40) == "Excavation Crew App"
 
 
 # LLM window
@@ -904,11 +904,11 @@ def test_llm_sees_the_opening_of_a_long_page_and_an_echo_passes_the_guards():
     window = optimize_module.llm_window(start, 12000)
     assert window is not None and not window.complete and "<h1>Field tools</h1>" in window.document
     assert "<nav>" not in window.document and "<footer>" not in window.document
-    reply = window.document.replace("<title>SmartCrew</title>", "<title>Dirt Work Software | SmartCrew</title>").replace(
+    reply = window.document.replace("<title>FieldOps</title>", "<title>Dirt Work Software | FieldOps</title>").replace(
         "<h1>Field tools</h1>", "<h1>Dirt Work Software: Field tools</h1>"
     )
     merged = optimize_module.splice_window(start, reply, 12000)
-    assert "<title>Dirt Work Software | SmartCrew</title>" in merged and "<h1>Dirt Work Software: Field tools</h1>" in merged
+    assert "<title>Dirt Work Software | FieldOps</title>" in merged and "<h1>Dirt Work Software: Field tools</h1>" in merged
     assert "Note 159." in merged and "<nav>" in merged and merged.count("<h1>") == 1
     assert check_guards(start, merged, [QUERY]) == []
     board = RewriteBoard(_page([_score(QUERY, 4, 4, 4)]), goal_rank=1)
@@ -936,7 +936,7 @@ def test_llm_rewriter_adds_a_missing_title_and_fences_page_data():
 
 
 def test_optimize_does_not_rescore_a_repeated_candidate(ctx):
-    fake = FakeLlm([page_html("SmartCrew tools")])
+    fake = FakeLlm([page_html("FieldOps tools")])
     result = optimize(ctx, OUR_URL, page_html(), [QUERY], goal_rank=1, rewriter=LlmRewriter(fake), patience=3)
     assert len(result.rounds) == 3 and fake.calls == 3
     assert result.rounds[1].reason.startswith("Same HTML as an earlier version") and result.rounds[1].ranks == {}
@@ -948,7 +948,7 @@ def test_cli_watch_json_is_one_json_document_per_line(ctx, monkeypatch, tmp_path
     monkeypatch.setattr(tester_module, "load_sim_context", lambda database, serp, **_kw: ctx)
     page = tmp_path / "page.html"
     page.write_text(page_html())
-    versions = iter([page_html("Dirt Work Software | SmartCrew")])
+    versions = iter([page_html("Dirt Work Software | FieldOps")])
 
     def fake_watch(load, run, interval, max_checks, sleep_fn=None, on_change=print):
         on_change(run(load()))
@@ -964,6 +964,6 @@ def test_cli_watch_json_is_one_json_document_per_line(ctx, monkeypatch, tmp_path
 
 
 def test_cli_labels_a_fetch_of_the_page_url_as_live():
-    assert cli._same_page("https://www.smartcrewhq.com/x/", "https://www.smartcrewhq.com/x") is True
-    assert cli._same_page("https://preview.example.com/x/", "https://www.smartcrewhq.com/x") is False
-    assert cli._same_page("draft.html", "https://www.smartcrewhq.com/x") is False
+    assert cli._same_page("https://www.fieldops.example/x/", "https://www.fieldops.example/x") is True
+    assert cli._same_page("https://preview.example.com/x/", "https://www.fieldops.example/x") is False
+    assert cli._same_page("draft.html", "https://www.fieldops.example/x") is False

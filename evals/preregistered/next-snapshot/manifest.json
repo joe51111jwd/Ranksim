@@ -31,7 +31,7 @@
     "src/aeo/crawl/extract.py": "759b58ce5d2f438c89bf9c8e8b0f5f1f258386756a29636dacbfa29ca59c4534",
     "src/aeo/crawl/urls.py": "0d715e4b2b88bf82f4518e296265b51bfb7478c2ce16c9beb37b999615bf42d0",
     "src/aeo/ranksim/bm25f.py": "8ec9d4219b4ab8f360aa6b849d1e04b2b9d701367c738ad041c6975db2d42606",
-    "src/aeo/ranksim/full_coverage.py": "78ea55c93de65a364064f191ad9071caea7e8139f6a686ee89b422001af95f88",
+    "src/aeo/ranksim/full_coverage.py": "c8ba057451f504aa26f458e7843f463fa6d85cf933b5e1a2ea9799f1248f1b18",
     "src/aeo/ranksim/metrics.py": "9b10e100332652bb12c962f8da9cb9d990c853586e35e7d5e8ce9a66274c3a2e",
     "src/aeo/ranksim/snapshot_protocol.py": "4b809a41a41bd9c80157ce4a5d920b6673f7e17cdb47d209123299ffde96236d",
     "src/aeo/textutil.py": "1d8503f9d2e909253d975bbbbf437061d1b5fd302a14be5ab91fcf619b368a00"

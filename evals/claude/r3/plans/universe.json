@@ -12966,182 +12966,182 @@
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "constructionbids.ai",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "controlboard.app",
    "site_fold": "test2"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "followupcrm.com",
    "site_fold": "test2"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "g2.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "getonecrew.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "guideflow.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "hcss.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "slashdot.org",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "softwarefinder.com",
    "site_fold": "test1"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "softwr.com",
    "site_fold": "test1"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "sourceforge.net",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "superbcrew.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "trimble.com",
    "site_fold": "train"
   },
   {
    "group": 60,
-   "query": "smartcrew vs hcss",
+   "query": "client-site vs hcss",
    "query_fold": "train",
    "site": "wallstreetmojo.com",
    "site_fold": "test1"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "colasiss.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "controlboard.app",
    "site_fold": "test2"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "crowdreviews.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "g2.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "getonecrew.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "guideflow.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "hcss.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "myquoteiq.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "slashdot.org",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "softwareconnect.com",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "sourceforge.net",
    "site_fold": "train"
   },
   {
    "group": 1,
-   "query": "smartcrew vs heavyjob",
+   "query": "client-site vs heavyjob",
    "query_fold": "train",
    "site": "spotsaas.com",
    "site_fold": "train"
@@ -14002,28 +14002,28 @@
   },
   {
    "group": 70,
-   "query": "workyard vs smartcrew",
+   "query": "workyard vs client-site",
    "query_fold": "test",
    "site": "clockshark.com",
    "site_fold": "test2"
   },
   {
    "group": 70,
-   "query": "workyard vs smartcrew",
+   "query": "workyard vs client-site",
    "query_fold": "test",
    "site": "connecteam.com",
    "site_fold": "test1"
   },
   {
    "group": 70,
-   "query": "workyard vs smartcrew",
+   "query": "workyard vs client-site",
    "query_fold": "test",
    "site": "miter.com",
    "site_fold": "test1"
   },
   {
    "group": 70,
-   "query": "workyard vs smartcrew",
+   "query": "workyard vs client-site",
    "query_fold": "test",
    "site": "workyard.com",
    "site_fold": "test1"
@@ -14157,7 +14157,7 @@
    "heavyjob alternative",
    "heavyjob pricing",
    "heavyjob reviews",
-   "smartcrew vs heavyjob"
+   "client-site vs heavyjob"
   ],
   [
    "construction time tracking",
@@ -14369,7 +14369,7 @@
    "royalty recovery"
   ],
   [
-   "smartcrew vs hcss"
+   "client-site vs hcss"
   ],
   [
    "tenna alternative"
@@ -14399,7 +14399,7 @@
    "workyard reviews"
   ],
   [
-   "workyard vs smartcrew"
+   "workyard vs client-site"
   ]
  ],
  "seed": 20261119,

@@ -6,7 +6,7 @@ Fact check against this repo on 2026-11-09: there is no `onboard` command. The N
 
 ## Mission
 Ranksim is a private Google rank simulator. It builds a small search engine per niche and predicts where a page (including an unpublished draft) will rank in real Google, so SEO changes can be tested in minutes instead of waiting for Google to recrawl.
-First client: SmartCrew (www.smartcrewhq.com). Top target queries, spelled as in the Nov 6 snapshot (`evals/forward-2026-11-09/baseline_serp.csv`): "all in one heavy civil software", "all in one dirt work software", "hcss alternative".
+First benchmark site: primary B2B software domain. Top target queries, spelled as in the Nov 6 snapshot (`evals/forward-2026-11-09/baseline_serp.csv`): "all in one heavy civil software", "all in one dirt work software", "hcss alternative".
 Scope: Google SEO only. The AI search (AEO) track is parked.
 
 ## Priorities (in order)
@@ -190,7 +190,7 @@ Ranksim's core use case, predicting where a new or draft page lands, is still sh
 4. Apple mockup: blocked on a Superdesign browser sign-in. Resume when that is done, then wait for James's approval.
 
 ## Coordination
-- SEO Tracker (Grok Bot teammate) runs SmartCrew site work and sends real SERP data.
+- SEO Tracker (Grok Bot teammate) runs client site work and sends real SERP data.
 - SEO Tool Builder (Grok Bot) owns ranksim and dispatches Cursor agents. A weekday 9am ET routine keeps pushing this work.
 
 ## Forecast system from the build plan (status 23 November 2026)

@@ -393,7 +393,7 @@ def _flights_csv(tmp_path: Path) -> Path:
             [
                 ("https://www.fly.example/london", "Cheap flights to London", "Cheap flights to London. " * 50),
                 ("https://hotels.example/paris", "Paris hotels", "Hotels in Paris. " * 50),
-                ("https://smartcrewhq.com/x", "Crew app", "Construction crew software. " * 50),
+                ("https://excluded-client.example/x", "Crew app", "Construction crew software. " * 50),
                 ("https://fly.example/london-deals", "London flight deals", ""),
             ],
             start=1,
@@ -423,7 +423,7 @@ def _flights_csv(tmp_path: Path) -> Path:
 def test_load_flights_and_eval_offline(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     path = _flights_csv(tmp_path)
     frame = E.load_flights(path)
-    assert "smartcrewhq.com" not in set(frame["site"])
+    assert "excluded-client.example" not in set(frame["site"])
     assert len(frame) == 6 and frame["h1"].iloc[0] == "Cheap flights to London"
     assert frame["usable"].sum() == 5
     out = E.eval_flights(path, cross=fake_cross_scorer(), out_dir=tmp_path / "out", echo=True)
@@ -503,8 +503,8 @@ def test_snippet_sample_drops_an_excluded_site_however_it_is_spelled(tmp_path: P
     for locale in ("US_en", "GB_en", "FR_fr"):
         part = base / f"locale={locale}" / f"part-{locale}.parquet"
         frame = pd.read_parquet(part)
-        frame.loc[frame["rank"] == 2, "site"] = "WWW.SmartCrewHQ.com "
+        frame.loc[frame["rank"] == 2, "site"] = "WWW.Excluded-Client.example "
         frame.to_parquet(part, index=False)
     rows = E.sample_dfs_searches(base, ["US_en", "GB_en"], 6, seed=7)
-    assert len(rows) and not rows["site"].str.lower().str.contains("smartcrewhq").any()
+    assert len(rows) and not rows["site"].str.lower().str.contains("excluded-client").any()
     assert 2 not in set(rows["rank"])

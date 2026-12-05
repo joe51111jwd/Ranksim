@@ -1,4 +1,4 @@
-"""Crawl the URLs in a real Google export, plus the SmartCrew sitemap."""
+"""Crawl the URLs in a real Google export, plus any saved sitemap URLs."""
 
 from __future__ import annotations
 

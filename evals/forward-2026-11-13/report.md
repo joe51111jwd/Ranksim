@@ -20,7 +20,7 @@ Gate pass: true. The product ranker, the fitted parameters, and the frozen files
 
 REAL Serper organic results, `gl=us`, `hl=en`, `num=10`, 30 calls, 30 credits, HTTP 200. Request window 2026-11-13T15:45:29-05:00 to 2026-11-13T15:46:33-05:00. Same 30 queries as 2026-11-06. 298 organic rows. Two queries returned 9 rows (`excavation software`, `excavation company software`). The scored CSV is `outcome_serp.csv` in this folder. sha256 `c90318e2dc3c386e36d93da0dee27cccbef58b8b34a91014743b3843c369585a`. It matches the slim file that was scored.
 
-HTML stayed out of git. The snapshot manifest has 96 stored pages (92 distinct files: five SmartCrew URLs finished on the same final page). The loader attached those 96 URLs. 56 manifest URLs had no file (robots, challenge pages, HTTP 403, two SSL errors, one HTTP 429). Across the 298 REAL rows, 216 had HTML and 82 did not. Missing text is not a penalty. Its coefficient is 0.
+HTML stayed out of git. The snapshot manifest has 96 stored pages (92 distinct files: five ClientSite URLs finished on the same final page). The loader attached those 96 URLs. 56 manifest URLs had no file (robots, challenge pages, HTTP 403, two SSL errors, one HTTP 429). Across the 298 REAL rows, 216 had HTML and 82 did not. Missing text is not a penalty. Its coefficient is 0.
 
 The previous list is `evals/forward-2026-11-11/outcome_serp.csv`. It was history, not a fitting label.
 

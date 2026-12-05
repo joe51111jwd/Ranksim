@@ -28,7 +28,7 @@
       ],
       "control_means": "re-estimated inside every draw"
     },
-    "client_site": "smartcrewhq.com"
+    "client_site": "site-client.example"
   },
   "counts": {
     "usable_rows": 763,

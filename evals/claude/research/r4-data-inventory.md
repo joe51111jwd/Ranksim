@@ -16,7 +16,7 @@ Words used below. **c100** is the 100 construction searches (the original 30 plu
 8. **A free fetch pass would lift the a70 data most.** Only 59.0% of a70 Nov 19 top-10 rows are readable, against 74 to 79% for o30 days. Those pulls came after the Nov 19 refetch. One plain-HTTP pass over Nov 19 URLs without text costs no credits.
 9. **Reuse before writing new code.** Pairwise-to-position aggregation (Copeland, Bradley-Terry, window choice) is already in `position_aggregate.py`. Off-page loaders are in `offpage.py` and `pair_order.py`. The frozen content scorer has a save and load API (`r3_model.FrozenScorer`). Hash-chained prediction ledgers are in `ledger.py` and `draft_ledger.py`. Bootstrap intervals are in `scripts/claude/metrics.py`. Section 8 lists entry points and tests.
 10. **Fix four tooling traps before a coding agent starts.** `pyarrow` is not installed in the repo venv, so the index parquet files cannot be read there. `index.sqlite` holds the same tables with the same row counts. `r3_pages.load_pages` writes its parse cache under /workspace/ranksim-data, so a read-only agent must not call it. `scripts/claude/t1b_postmortem.py` is untracked although its outputs are committed. `evals/claude/r3/t1-postmortem/notes.md`, which theory R3.8 cites, does not exist.
-11. **First-party data for the client exists and no round 3 script reads it.** Search Console exports are in `/workspace/seo-tracker/smartcrew/gsc-export/` (last 3 months: 429 queries, 107 pages, with clicks, impressions and average position) and `gsc-compare-2026-11-16/` (580 queries, two 4-day windows). No file in `scripts/claude/` reads them. Three product modules mention Search Console. This is the only standing evidence for the client's own site, and it could anchor the client's site-strength value.
+11. **First-party data for the client exists and no round 3 script reads it.** Search Console exports are in `/workspace/seo-tracker/client-site/gsc-export/` (last 3 months: 429 queries, 107 pages, with clicks, impressions and average position) and `gsc-compare-2026-11-16/` (580 queries, two 4-day windows). No file in `scripts/claude/` reads them. Three product modules mention Search Console. This is the only standing evidence for the client's own site, and it could anchor the client's site-strength value.
 
 ## 1. Ordinary SERP data
 
@@ -34,13 +34,13 @@ Top-10 pulls by day and query set, as `rsdata.load_rows("2026-11-19")` returns t
 
 | Day | Set | Searches | Pulls per search | Rows | Sources |
 | --- | --- | ---: | --- | ---: | --- |
-| Nov 6 | o30 | 31 | 1 | 304 | smartcrew-snapshot |
-| Nov 9 | o30 | 30 | 1 | 299 | smartcrew-snapshot |
-| Nov 11 | o30 | 30 | 1 | 296 | smartcrew-snapshot |
-| Nov 13 | o30 | 30 | 1 | 298 | smartcrew-snapshot |
+| Nov 6 | o30 | 31 | 1 | 304 | primary-snapshot |
+| Nov 9 | o30 | 30 | 1 | 299 | primary-snapshot |
+| Nov 11 | o30 | 30 | 1 | 296 | primary-snapshot |
+| Nov 13 | o30 | 30 | 1 | 298 | primary-snapshot |
 | Nov 14 | keyword sample | 17 | 1 | 150 | skipped by rsdata |
 | Nov 16 | o30 | 30 | 4 (morning, q100, noise-a, noise-b) | 1,197 | consensus uses the 3 evening pulls |
-| Nov 16 | a70 | 70 | 1 | 689 | smartcrew-q100 |
+| Nov 16 | a70 | 70 | 1 | 689 | primary-q100 |
 | Nov 16 | p35 | 35 | 1 | 324 | daily:2026-11-16 |
 | Nov 16 | rev15 | 15 | 1 | 144 | revorion-snapshot |
 | Nov 16 | deep | 100 | 270 page requests | 2,678 | `:abspos` rows, positions 1 to 30 |
@@ -61,15 +61,15 @@ Query sets on disk:
 
 | File | Searches | Notes |
 | --- | ---: | --- |
-| /workspace/ranksim-data/queries/smartcrew-100.txt | 100 | o30 first, then a70 |
-| /workspace/ranksim-data/queries/smartcrew-100-manifest.csv | 100 | idx, query, origin |
-| /workspace/ranksim-data/queries/smartcrew-30-original.txt | 30 | |
-| /workspace/ranksim-data/queries/smartcrew-pr41-baseline.txt | 35 | p35, no overlap with the 100 |
-| /workspace/ranksim-data/queries/smartcrew-clockshark.txt | 4 | cs4, no overlap |
-| evals/claude/queries/smartcrew-a70.txt | 70 | identical to the 100 minus the 30 |
-| /workspace/seo-tracker/smartcrew/serp_google_2026-10-29.csv | 16 | 135 rows, positions 1 to 10, not in the raw store as a day series |
-| /workspace/seo-tracker/smartcrew/serp_google_neutral_full_2026-10-30.csv | 144 | client position and top-1 domain only |
-| /workspace/seo-tracker/smartcrew/rank-baseline-2026-11-10.csv, rank-postfix-2026-11-10.csv | 120 | rank columns from several engines |
+| /workspace/ranksim-data/queries/primary-100.txt | 100 | o30 first, then a70 |
+| /workspace/ranksim-data/queries/primary-100-manifest.csv | 100 | idx, query, origin |
+| /workspace/ranksim-data/queries/primary-30-original.txt | 30 | |
+| /workspace/ranksim-data/queries/client-pr41-baseline.txt | 35 | p35, no overlap with the 100 |
+| /workspace/ranksim-data/queries/primary-clockshark.txt | 4 | cs4, no overlap |
+| evals/claude/queries/primary-a70.txt | 70 | identical to the 100 minus the 30 |
+| /workspace/seo-tracker/client-site/serp_google_2026-10-29.csv | 16 | 135 rows, positions 1 to 10, not in the raw store as a day series |
+| /workspace/seo-tracker/client-site/serp_google_neutral_full_2026-10-30.csv | 144 | client position and top-1 domain only |
+| /workspace/seo-tracker/client-site/rank-baseline-2026-11-10.csv, rank-postfix-2026-11-10.csv | 120 | rank columns from several engines |
 | /workspace/seo-tracker/revorion/serp_google_2026-11-16 to 11-19.csv | 15 | the rev15 pulls, also in the raw store |
 
 `scripts/claude/rsdata.py`: `load_rows(max_date)` returns every SERP row with `snapshot_date <= max_date` (asserted), drops the page-relative deep copy and the keyword-sample and smoke sources, and labels `kind` as `top10` or `deep`. `consensus_table` takes the median over the day's main session of pulls (absent counts 11, a strict majority needed for the top 10). `query_groups` labels o30, a70, p35, rev, other. `load_page_index(max_date)` seals page fetches at max_date plus one day, 05:00 UTC. The design seal is `DESIGN_MAX_DATE = "2026-11-17"`. Nov 18 and Nov 19 have since been scored once and are now design data (RESULTS-claude.md 4.3).
@@ -131,7 +131,7 @@ Cross-site pairs per day, consensus top 10 (rsdata rule), pairs of URLs from dif
 
 **For the plan:** there is exactly one top-30 day (Nov 16, the 100 searches). Every other stored pull stops at 10.
 
-- Source `smartcrew-index-deep:2026-11-16:abspos`: 270 requests (page 1 sent with num=100 but returned 10 results, then page 2 for 100 searches and page 3 for 70), 2,678 rows, absolute positions 1 to 30. 70 searches reach position 30. 30 stop at about 20 (lowest maximum 19). After keeping each URL's best position per search: 2,516 rows, 1,376 URLs, 513 domains.
+- Source `primary-index-deep:2026-11-16:abspos`: 270 requests (page 1 sent with num=100 but returned 10 results, then page 2 for 100 searches and page 3 for 70), 2,678 rows, absolute positions 1 to 30. 70 searches reach position 30. 30 stop at about 20 (lowest maximum 19). After keeping each URL's best position per search: 2,516 rows, 1,376 URLs, 513 domains.
 - By band: positions 1 to 10, 985 rows, 216 domains, 71.1% readable. 11 to 20, 910 rows, 305 domains, 73.8% readable. 21 to 30, 621 rows, 272 domains, 73.4% readable.
 - Cross-site pairs inside the deep lists: 30,459, of which 16,264 have both pages readable.
 - The client domain is in the deep top 30 for 61 searches and in some c100 top 10 for 60.
@@ -259,7 +259,7 @@ Also relevant: `r3_pages.py` (page store, no tests, writes a cache under /worksp
 
 **For the plan:** neither ledger has an outcome yet. PR 41 is history-model output. PR 45 is not written.
 
-PR 41 (`evals/draft-ledger/smartcrew-pr41.md` and `.jsonl`, not modified):
+PR 41 (`evals/draft-ledger/client-pr41.md` and `.jsonl`, not modified):
 
 - 147 JSONL rows, all labeled PREDICTED: 143 `frozen`, 4 `no_baseline` (the four bare ClockShark searches). 115 rewrites, 32 new URLs. 74 distinct searches, 17 pages.
 - Two freezes: 69 rows at head `cbb50da` (frozen 2026-11-17T01:07Z and 01:24Z, before the merge) and 78 rows at merge head `c9b0eae` (publish about 2026-11-18T03:07Z).

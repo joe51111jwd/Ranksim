@@ -27,9 +27,9 @@ Folds: {'A': 94, 'B': 61} searches, 71 components. Same-site U1 pairs per fold {
 | cross_site_usable_searches | 134 | 139 |
 | cross_site_usable_sites | 441 | 242 |
 
-U1 top-5 sites (all same-site pairs): [['hcss.com', 368], ['youtube.com', 178], ['trimble.com', 89], ['reddit.com', 73], ['smartcrewhq.com', 57]]
-U1 top-5 sites (usable): [['hcss.com', 200], ['smartcrewhq.com', 52], ['trimble.com', 52], ['youtube.com', 38], ['agtek.com', 26]]
-U2 top-5 sites (usable): [['hcss.com', 72], ['trimble.com', 23], ['smartcrewhq.com', 12], ['assignar.com', 11], ['busybusy.com', 11]]
+U1 top-5 sites (all same-site pairs): [['hcss.com', 368], ['youtube.com', 178], ['trimble.com', 89], ['reddit.com', 73], ['site-client.example', 57]]
+U1 top-5 sites (usable): [['hcss.com', 200], ['site-client.example', 52], ['trimble.com', 52], ['youtube.com', 38], ['agtek.com', 26]]
+U2 top-5 sites (usable): [['hcss.com', 72], ['trimble.com', 23], ['site-client.example', 12], ['assignar.com', 11], ['busybusy.com', 11]]
 U1 by source: {'deep': {'searches': 100, 'same_site': 834, 'cross_site': 30459}, 'top10': {'searches': 50, 'same_site': 110, 'cross_site': 1878}}
 U1 same-site pairs by zone: {'both top10': 241, 'one top10': 481, 'both 11-30': 222}
 U1 deep list: 162 of 2678 rows repeat a URL already listed higher in the same list
@@ -139,7 +139,7 @@ POST-HOC equal-weight vote of pre-stated directions (POST-HOC. Added after the p
 | u1_same_text, zone one top10 | 159.5/243 (0.656) [0.571, 0.725] |
 | u1_same_text macro | 0.589 [0.518, 0.660] |
 
-Same-site sites by zone: {'both 11-30': [['hcss.com', 37], ['youtube.com', 12], ['smartcrewhq.com', 7], ['trimble.com', 6]], 'both top10': [['hcss.com', 65], ['trimble.com', 22], ['smartcrewhq.com', 11], ['assignar.com', 11]], 'one top10': [['hcss.com', 98], ['smartcrewhq.com', 34], ['youtube.com', 25], ['trimble.com', 24]]}
+Same-site sites by zone: {'both 11-30': [['hcss.com', 37], ['youtube.com', 12], ['site-client.example', 7], ['trimble.com', 6]], 'both top10': [['hcss.com', 65], ['trimble.com', 22], ['site-client.example', 11], ['assignar.com', 11]], 'one top10': [['hcss.com', 98], ['site-client.example', 34], ['youtube.com', 25], ['trimble.com', 24]]}
 
 | cross-site zone | model |
 | --- | --- |
@@ -162,7 +162,7 @@ Model minus shorter-URL baseline (ties half), U1 same-site: -0.068 [-0.129, -0.0
 | top site | model | leave-one-site-out |
 | --- | --- | --- |
 | hcss.com | 87/200 (0.435) [0.309, 0.521] | 88/200 (0.440) [0.318, 0.525] |
-| smartcrewhq.com | 30/52 (0.577) [0.457, 0.684] | 32/52 (0.615) [0.488, 0.732] |
+| site-client.example | 30/52 (0.577) [0.457, 0.684] | 32/52 (0.615) [0.488, 0.732] |
 | trimble.com | 32/52 (0.615) [0.400, 0.727] | 33/52 (0.635) [0.454, 0.735] |
 | youtube.com | 10/38 (0.263) [0.118, 0.386] | 10/38 (0.263) [0.118, 0.386] |
 | agtek.com | 12/26 (0.462) [0.227, 0.762] | 13/26 (0.500) [0.273, 0.762] |
@@ -176,11 +176,11 @@ Single features on the top sites, decided pairs:
 | hcss.com | slug_cov | 52/82 (0.634) [0.438, 0.773] |
 | hcss.com | bm25f | 117/200 (0.585) [0.528, 0.645] |
 | hcss.com | url_depth | 57/80 (0.713) [0.560, 0.814] |
-| smartcrewhq.com | title_cov | 22/35 (0.629) [0.481, 0.767] |
-| smartcrewhq.com | h1_cov | 22/33 (0.667) [0.512, 0.812] |
-| smartcrewhq.com | slug_cov | 23/32 (0.719) [0.538, 0.865] |
-| smartcrewhq.com | bm25f | 30/52 (0.577) [0.400, 0.700] |
-| smartcrewhq.com | url_depth | 10/18 (0.556) [0.316, 0.846] |
+| site-client.example | title_cov | 22/35 (0.629) [0.481, 0.767] |
+| site-client.example | h1_cov | 22/33 (0.667) [0.512, 0.812] |
+| site-client.example | slug_cov | 23/32 (0.719) [0.538, 0.865] |
+| site-client.example | bm25f | 30/52 (0.577) [0.400, 0.700] |
+| site-client.example | url_depth | 10/18 (0.556) [0.316, 0.846] |
 | trimble.com | title_cov | 5/5 (1.000) [1.000, 1.000] |
 | trimble.com | h1_cov | 19/32 (0.594) [0.350, 0.793] |
 | trimble.com | slug_cov | 16/24 (0.667) [0.417, 0.875] |
@@ -197,7 +197,7 @@ Single features on the top sites, decided pairs:
 | agtek.com | bm25f | 18/26 (0.692) [0.471, 0.875] |
 | agtek.com | url_depth | 5/15 (0.333) [0.062, 0.611] |
 
-Same-site pairs by fold and site: {'A': [['hcss.com', 158], ['smartcrewhq.com', 39], ['youtube.com', 37], ['trimble.com', 26], ['agtek.com', 20], ['all', 330]], 'B': [['hcss.com', 42], ['trimble.com', 26], ['assignar.com', 16], ['smartcrewhq.com', 13], ['workyard.com', 7], ['all', 135]]}
+Same-site pairs by fold and site: {'A': [['hcss.com', 158], ['site-client.example', 39], ['youtube.com', 37], ['trimble.com', 26], ['agtek.com', 20], ['all', 330]], 'B': [['hcss.com', 42], ['trimble.com', 26], ['assignar.com', 16], ['site-client.example', 13], ['workyard.com', 7], ['all', 135]]}
 
 | zone or group | model |
 | --- | --- |

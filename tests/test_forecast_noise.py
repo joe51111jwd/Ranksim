@@ -84,7 +84,7 @@ def test_agreement_edges_at_49_50_and_absent():
 def test_agreement_refuses_different_searches_and_drops_excluded_sites():
     with pytest.raises(ValueError):
         agreement(reading("q", {}), reading("other", {}))
-    rows = agreement(reading("q", {"smartcrewhq.com": 1, "x.com": 2}), reading("q", {"smartcrewhq.com": 1, "x.com": 2}))
+    rows = agreement(reading("q", {"excluded-client.example": 1, "x.com": 2}), reading("q", {"excluded-client.example": 1, "x.com": 2}))
     assert [row.site for row in rows] == ["x.com"]
 
 
@@ -237,7 +237,7 @@ def test_dry_run_on_committed_pulls_is_labelled_and_reproduces_the_map():
     assert result["inputs"]["pulls_loaded"] == {"pull-a": 70, "pull-b": 70, "pull-c": 70}
     single = result["single_pull_vs_single_pull"]
     assert single["pairs_used"] == 210
-    # With absent counted as 11 the map measured 0.644 (union) and 0.868 (both). Smartcrew rows are dropped here.
+    # With absent counted as 11 the map measured 0.644 (union) and 0.868 (both). Excluded client rows are dropped here.
     assert 0.62 <= single["comparison_only_top10_union_absent_11"]["rate"] <= 0.67
     assert 0.85 <= single["present_in_both_top10"]["rate"] <= 0.90
     assert 0.45 <= single["headline_top10_union_absent_51"]["rate"] <= 0.60
@@ -326,7 +326,7 @@ def test_streaming_history_reader_and_calibration_on_a_small_fixture(tmp_path):
     other = [organic(i + 1, f"other{i}.com") for i in range(10)]
     run = [organic(i + 1, "youtube.com", f"v{i}") for i in range(5)] + [organic(i + 6, f"site{i}.com") for i in range(5)]
     brand = [organic(i + 1, "acme.com", f"p{i}") for i in range(6)] + [organic(i + 7, f"site{i}.com") for i in range(4)]
-    with_client = [organic(1, "smartcrewhq.com")] + [organic(i + 2, f"site{i}.com") for i in range(9)]
+    with_client = [organic(1, "excluded-client.example")] + [organic(i + 2, f"site{i}.com") for i in range(9)]
     write_history(tmp_path, "US_en", [
         history_line("plumber near me", [("2025-06-01T10:00:00.1234567Z", clean), ("2025-06-01T14:00:00Z", stable_next),
                                          ("2025-06-01T20:00:00Z", other), ("2025-07-20T10:00:00Z", clean)]),
@@ -340,7 +340,7 @@ def test_streaming_history_reader_and_calibration_on_a_small_fixture(tmp_path):
     assert [page.locale for page in pages] == ["DE_de"] + ["US_en"] * 7  # files in name order, the undated page skipped
     first = pages[1]
     assert first.time_update == "2025-06-01T10:00:00Z" and first.organic[0] == (1, "site0.com", "https://www.site0.com/1")
-    assert all(site != "smartcrewhq.com" for page in pages for _, site, _ in page.organic)
+    assert all(site != "excluded-client.example" for page in pages for _, site, _ in page.organic)
     assert [p.locale for p in iter_dataforseo_history_pages(tmp_path, locales=["US_en"])] == ["US_en"] * 7
     pull = history_page_pull(first, depth=10)
     assert pull.spec.depth == 10 and len(pull.hits) == 10 and pull.ok and pull.spec.search == "plumber near me"
@@ -452,7 +452,7 @@ def test_agreement_drops_an_excluded_site_whatever_its_spelling():
             pull_ids=(), label="REAL",
         )
 
-    a = reading("a", {"www.SmartCrewHQ.com": 1, "alpha.example": 2})
-    b = reading("b", {"smartcrewhq.com": 1, "alpha.example": 3})
+    a = reading("a", {"www.Excluded-Client.example": 1, "alpha.example": 2})
+    b = reading("b", {"excluded-client.example": 1, "alpha.example": 3})
     sites = {row.site for row in agreement(a, b)}
     assert sites == {"alpha.example"}

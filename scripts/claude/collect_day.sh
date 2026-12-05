@@ -16,7 +16,7 @@ set -euo pipefail
 
 REPO="${RANKSIM_REPO:-/workspace/ranksim-claude}"
 DAYS="${RANKSIM_REFETCH_DAYS:-5}"
-QUERIES="${RANKSIM_PULL_QUERIES:-/workspace/ranksim-data/queries/smartcrew-30-original.txt}"
+QUERIES="${RANKSIM_PULL_QUERIES:-/workspace/ranksim-data/queries/primary-30-original.txt}"
 TODAY="$(TZ=America/New_York date +%F)"
 LOG_DIR="$REPO/evals/claude/pipeline"
 

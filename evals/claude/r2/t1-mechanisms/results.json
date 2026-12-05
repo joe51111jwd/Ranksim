@@ -1,8 +1,8 @@
 {
  "checks": {
   "emu_history_sources": [
-   "smartcrew-index-deep:2026-11-16:abspos",
-   "smartcrew-q100:2026-11-16"
+   "primary-index-deep:2026-11-16:abspos",
+   "primary-q100:2026-11-16"
   ],
   "max_day_loaded": "2026-11-17",
   "pooled_new_frozen_band3": 148,
@@ -199,13 +199,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 09",
    "ss_status": "swap",
    "swap_slot": 6.0,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/construction-management-software/",
+   "url": "https://www.site-client.example/construction-management-software/",
    "vacated": [
     6,
     8,
@@ -1351,13 +1351,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 09",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 2,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-construction-management-software-for-small-business/",
+   "url": "https://www.site-client.example/best-construction-management-software-for-small-business/",
    "vacated": [
     1,
     2,
@@ -2966,13 +2966,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 09",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 6,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors/",
+   "url": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors/",
    "vacated": [
     8,
     9,
@@ -4443,13 +4443,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 11",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 4,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work-software/",
    "vacated": [
     1,
     2,
@@ -5654,13 +5654,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 11",
    "ss_status": "swap",
    "swap_slot": 2.0,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors/",
+   "url": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors/",
    "vacated": [
     2,
     3,
@@ -6440,13 +6440,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 11",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     1,
     2,
@@ -7749,13 +7749,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 11",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 10,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-heavybid-alternative/",
    "vacated": [
     8,
     10
@@ -7904,13 +7904,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/construction-management-software/",
+   "url": "https://www.site-client.example/construction-management-software/",
    "vacated": [
     2,
     6,
@@ -8107,13 +8107,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/earthwork-software/",
+   "url": "https://www.site-client.example/earthwork-software/",
    "vacated": [
     9,
     10
@@ -8146,13 +8146,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 4.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-software/",
    "vacated": [
     1,
     2,
@@ -8275,13 +8275,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 4.0,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     1,
     2,
@@ -8404,13 +8404,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 3,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/",
    "vacated": [
     4,
     9,
@@ -8524,13 +8524,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 4,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/heavy-civil-construction-software/",
+   "url": "https://www.site-client.example/heavy-civil-construction-software/",
    "vacated": [
     4,
     6,
@@ -8869,13 +8869,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/heavy-civil-construction-software/",
+   "url": "https://www.site-client.example/heavy-civil-construction-software/",
    "vacated": [
     3,
     4,
@@ -9004,13 +9004,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 6,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/b2w-alternative/",
+   "url": "https://www.site-client.example/compare/b2w-alternative/",
    "vacated": [
     6,
     9
@@ -9082,13 +9082,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     9,
     10
@@ -9160,13 +9160,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 9.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/construction-management-software/",
+   "url": "https://www.site-client.example/construction-management-software/",
    "vacated": [
     7,
     8,
@@ -9364,13 +9364,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     7,
     9,
@@ -9483,13 +9483,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 3,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     1,
     7
@@ -9522,13 +9522,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 7,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-heavy-civil-software/",
+   "url": "https://www.site-client.example/all-in-one-heavy-civil-software/",
    "vacated": [
     7,
     8,
@@ -10194,13 +10194,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     1,
     4,
@@ -10235,13 +10235,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 2,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-software/",
    "vacated": [
     1,
     4,
@@ -10442,13 +10442,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 3,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-dirt-work-software/",
+   "url": "https://www.site-client.example/best-dirt-work-software/",
    "vacated": [
     2,
     3,
@@ -10735,13 +10735,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/heavy-civil-construction-software/",
+   "url": "https://www.site-client.example/heavy-civil-construction-software/",
    "vacated": [
     5,
     8,
@@ -10853,13 +10853,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-software-small-dirt-work-contractors/",
+   "url": "https://www.site-client.example/blog/best-software-small-dirt-work-contractors/",
    "vacated": [
     3,
     9
@@ -10931,13 +10931,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 7.0,
    "truth": 2,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/construction-management-software/",
+   "url": "https://www.site-client.example/construction-management-software/",
    "vacated": [
     7,
     8,
@@ -11011,13 +11011,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 7.0,
    "truth": 10,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-dirt-work-software/",
+   "url": "https://www.site-client.example/best-dirt-work-software/",
    "vacated": [
     7,
     8,
@@ -11248,13 +11248,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     4,
     5,
@@ -11327,13 +11327,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/construction-management-software/",
+   "url": "https://www.site-client.example/construction-management-software/",
    "vacated": [
     4,
     8
@@ -11404,13 +11404,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-heavybid-alternative/",
    "vacated": [
     2,
     8,
@@ -11844,13 +11844,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 9.0,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-alternative/",
    "vacated": [
     1,
     2,
@@ -11982,13 +11982,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "swap",
    "swap_slot": 10.0,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-heavyjob-alternative/",
    "vacated": [
     8,
     10
@@ -12140,13 +12140,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 13",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 10,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-heavy-civil-software/",
+   "url": "https://www.site-client.example/all-in-one-heavy-civil-software/",
    "vacated": [
     5,
     6,
@@ -12218,13 +12218,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/",
    "vacated": [
     1,
     6,
@@ -12298,13 +12298,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": null,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 7,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/field-service-management-software-for-contractors/",
+   "url": "https://www.site-client.example/field-service-management-software-for-contractors/",
    "vacated": [
     1,
     6,
@@ -12338,13 +12338,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 8.0,
    "truth": 6,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     8
    ]
@@ -12508,13 +12508,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 10,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work-software/",
    "vacated": [
     1,
     4,
@@ -12630,13 +12630,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-heavy-civil-software/",
+   "url": "https://www.site-client.example/all-in-one-heavy-civil-software/",
    "vacated": [
     6,
     10
@@ -12906,13 +12906,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/",
    "vacated": [
     1,
     3
@@ -12984,13 +12984,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     1,
     3
@@ -13023,13 +13023,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 3.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/",
    "vacated": [
     2,
     3,
@@ -13223,13 +13223,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/",
+   "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/",
    "vacated": [
     1,
     2,
@@ -13599,13 +13599,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     1,
     2,
@@ -13646,13 +13646,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work-software/",
    "vacated": [
     1,
     2,
@@ -14428,13 +14428,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 16",
    "ss_status": "swap",
    "swap_slot": 8.0,
    "truth": 6,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-heavybid-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-heavybid-alternative/",
    "vacated": [
     3,
     4,
@@ -14886,13 +14886,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 5,
    "u_top": 1.0,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     10
    ]
@@ -15039,13 +15039,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 10,
    "u_top": 1.0,
-   "url": "https://www.smartcrewhq.com/earthwork-software/",
+   "url": "https://www.site-client.example/earthwork-software/",
    "vacated": [
     5,
     6
@@ -15667,13 +15667,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "swap",
    "swap_slot": 5.0,
    "truth": 7,
    "u_top": 1.0,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     5,
     10
@@ -16168,13 +16168,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "swap",
    "swap_slot": 7.0,
    "truth": 8,
    "u_top": 1.0,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     7
    ]
@@ -16206,13 +16206,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 2,
    "u_top": 2.0,
-   "url": "https://www.smartcrewhq.com/best-dirt-work-software/",
+   "url": "https://www.site-client.example/best-dirt-work-software/",
    "vacated": [
     9
    ]
@@ -16282,13 +16282,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": 2.0,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     9
    ]
@@ -16320,13 +16320,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": 9.0,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     9,
     10
@@ -16359,13 +16359,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": 3.0,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": []
   },
   {
@@ -16433,13 +16433,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 9,
    "u_top": 2.0,
-   "url": "https://www.smartcrewhq.com/compare/hcss-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-alternative/",
    "vacated": []
   },
   {
@@ -16469,13 +16469,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "o30 Nov 17",
    "ss_status": "swap",
    "swap_slot": 5.0,
    "truth": 5,
    "u_top": 10.0,
-   "url": "https://www.smartcrewhq.com/compare/hcss-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-alternative/",
    "vacated": [
     5,
     8
@@ -18222,13 +18222,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "swap",
    "swap_slot": 1.0,
    "truth": 1,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work-software/",
    "vacated": [
     1,
     2,
@@ -18381,13 +18381,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 10,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/earthwork-software/",
+   "url": "https://www.site-client.example/earthwork-software/",
    "vacated": [
     5,
     6
@@ -19198,13 +19198,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "swap",
    "swap_slot": 2.0,
    "truth": 7,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     1,
     2,
@@ -19779,13 +19779,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 7,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/heavy-civil-construction-software/",
+   "url": "https://www.site-client.example/heavy-civil-construction-software/",
    "vacated": [
     2,
     3,
@@ -20001,13 +20001,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "swap",
    "swap_slot": 7.0,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/all-in-one-dirt-work/",
+   "url": "https://www.site-client.example/all-in-one-dirt-work/",
    "vacated": [
     7
    ]
@@ -20039,13 +20039,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     9,
     10
@@ -20078,13 +20078,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "none",
    "swap_slot": null,
    "truth": 8,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/",
+   "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/",
    "vacated": [
     10
    ]
@@ -20154,13 +20154,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": true,
    "sig_title_all_terms": true,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "addition",
    "swap_slot": null,
    "truth": 9,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-alternative/",
    "vacated": [
     10
    ]
@@ -20192,13 +20192,13 @@
    "sig_platform": false,
    "sig_slug_all_terms": false,
    "sig_title_all_terms": false,
-   "site": "smartcrewhq.com",
+   "site": "site-client.example",
    "slice": "a70 emulation",
    "ss_status": "swap",
    "swap_slot": 5.0,
    "truth": 5,
    "u_top": null,
-   "url": "https://www.smartcrewhq.com/compare/hcss-alternative/",
+   "url": "https://www.site-client.example/compare/hcss-alternative/",
    "vacated": [
     5,
     8,
@@ -20920,7 +20920,7 @@
     "pooled_n": 16,
     "within1": 12
    },
-   "smartcrewhq.com": {
+   "site-client.example": {
     "band3_c9": 5,
     "band3_slot": 8,
     "n": 19,
@@ -26182,7 +26182,7 @@
     "sig_title_all_terms": null,
     "slice": "o30 Nov 09",
     "truth": 2,
-    "url": "https://www.smartcrewhq.com/best-construction-management-software-for-small-business/"
+    "url": "https://www.site-client.example/best-construction-management-software-for-small-business/"
    },
    {
     "3d_raw_min": null,
@@ -26630,7 +26630,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 13",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/construction-management-software/"
+    "url": "https://www.site-client.example/construction-management-software/"
    },
    {
     "3d_raw_min": null,
@@ -26644,7 +26644,7 @@
     "sig_title_all_terms": true,
     "slice": "o30 Nov 13",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-software/"
    },
    {
     "3d_raw_min": null,
@@ -26672,7 +26672,7 @@
     "sig_title_all_terms": null,
     "slice": "o30 Nov 13",
     "truth": 3,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/"
    },
    {
     "3d_raw_min": 1.0,
@@ -26714,7 +26714,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 13",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/construction-management-software/"
+    "url": "https://www.site-client.example/construction-management-software/"
    },
    {
     "3d_raw_min": null,
@@ -26756,7 +26756,7 @@
     "sig_title_all_terms": null,
     "slice": "o30 Nov 13",
     "truth": 3,
-    "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/"
+    "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/"
    },
    {
     "3d_raw_min": null,
@@ -26812,7 +26812,7 @@
     "sig_title_all_terms": null,
     "slice": "o30 Nov 13",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/blog/best-excavation-software-20-50-employees/"
+    "url": "https://www.site-client.example/blog/best-excavation-software-20-50-employees/"
    },
    {
     "3d_raw_min": null,
@@ -26826,7 +26826,7 @@
     "sig_title_all_terms": true,
     "slice": "o30 Nov 13",
     "truth": 2,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-software/"
    },
    {
     "3d_raw_min": 4.0,
@@ -26854,7 +26854,7 @@
     "sig_title_all_terms": null,
     "slice": "o30 Nov 13",
     "truth": 3,
-    "url": "https://www.smartcrewhq.com/best-dirt-work-software/"
+    "url": "https://www.site-client.example/best-dirt-work-software/"
    },
    {
     "3d_raw_min": null,
@@ -26868,7 +26868,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 13",
     "truth": 2,
-    "url": "https://www.smartcrewhq.com/construction-management-software/"
+    "url": "https://www.site-client.example/construction-management-software/"
    },
    {
     "3d_raw_min": null,
@@ -26938,7 +26938,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 16",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/"
    },
    {
     "3d_raw_min": 3.0,
@@ -26952,7 +26952,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 16",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/"
    },
    {
     "3d_raw_min": 3.0,
@@ -26966,7 +26966,7 @@
     "sig_title_all_terms": true,
     "slice": "o30 Nov 16",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/best-all-in-one-dirt-work-and-excavation-software/"
+    "url": "https://www.site-client.example/best-all-in-one-dirt-work-and-excavation-software/"
    },
    {
     "3d_raw_min": 4.0,
@@ -27050,7 +27050,7 @@
     "sig_title_all_terms": true,
     "slice": "o30 Nov 16",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/"
+    "url": "https://www.site-client.example/all-in-one-dirt-work-software/"
    },
    {
     "3d_raw_min": 4.0,
@@ -27190,7 +27190,7 @@
     "sig_title_all_terms": false,
     "slice": "o30 Nov 17",
     "truth": 2,
-    "url": "https://www.smartcrewhq.com/best-dirt-work-software/"
+    "url": "https://www.site-client.example/best-dirt-work-software/"
    },
    {
     "3d_raw_min": 4.0,
@@ -27316,7 +27316,7 @@
     "sig_title_all_terms": true,
     "slice": "a70 emulation",
     "truth": 1,
-    "url": "https://www.smartcrewhq.com/all-in-one-dirt-work-software/"
+    "url": "https://www.site-client.example/all-in-one-dirt-work-software/"
    },
    {
     "3d_raw_min": 1.0,
@@ -28543,7 +28543,7 @@
   "single_vs_three": {
    "2026-11-16": {
     "by_source": {
-     "smartcrew-noise-a:2026-11-16": {
+     "primary-noise-a:2026-11-16": {
       "n_pulls_truth": [
        1
       ],
@@ -28597,7 +28597,7 @@
       },
       "survivor": 170
      },
-     "smartcrew-noise-b:2026-11-16": {
+     "primary-noise-b:2026-11-16": {
       "n_pulls_truth": [
        1
       ],
@@ -28651,7 +28651,7 @@
       },
       "survivor": 198
      },
-     "smartcrew-q100:2026-11-16": {
+     "primary-q100:2026-11-16": {
       "n_pulls_truth": [
        1
       ],
@@ -28708,9 +28708,9 @@
     },
     "day": "2026-11-16",
     "sources": {
-     "smartcrew-noise-a:2026-11-16": 30,
-     "smartcrew-noise-b:2026-11-16": 30,
-     "smartcrew-q100:2026-11-16": 30
+     "primary-noise-a:2026-11-16": 30,
+     "primary-noise-b:2026-11-16": 30,
+     "primary-q100:2026-11-16": 30
     }
    },
    "2026-11-17": {

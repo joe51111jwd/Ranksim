@@ -220,8 +220,8 @@ def test_brand_flag_comes_from_brand_terms(board: Scoreboard, clock: Clock):
 
 def test_excluded_client_site_is_refused_and_its_positions_dropped(board: Scoreboard):
     with pytest.raises(ScoreboardRefusal, match="excluded"):
-        board.add_site("smartcrewhq.com", source="pilot", launch_date=LAUNCH, launch_date_source="x", built_by="agency")
-    board.add_reading(reading("r-x", 10, {"smartcrewhq.com": 3, "beta.com": 4}))
+        board.add_site("excluded-client.example", source="pilot", launch_date=LAUNCH, launch_date_source="x", built_by="agency")
+    board.add_reading(reading("r-x", 10, {"excluded-client.example": 3, "beta.com": 4}))
     stored = board.reading("r-x")
     assert [p.site for p in stored.positions] == ["beta.com"]
 
@@ -486,7 +486,7 @@ def test_import_runs_the_reading_checks_and_refuses_a_bad_export(board: Scoreboa
         "bad_label": ("readings.jsonl", lambda rows: [dict(r, label="PREDICTED") for r in rows], "REAL or SYNTHETIC"),
         "too_few_kept": ("readings.jsonl", lambda rows: [dict(r, pulls_kept=2) for r in rows], "not marked degraded"),
         "excluded_site": ("readings.jsonl", lambda rows: [dict(r, positions=r["positions"] + [
-            {"site": "www.smartcrewhq.com", "position": 9, "pull_positions": [9], "best_url": None}]) for r in rows], "excluded"),
+            {"site": "www.excluded-client.example", "position": 9, "pull_positions": [9], "best_url": None}]) for r in rows], "excluded"),
     }
     import shutil
 

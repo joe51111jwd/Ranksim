@@ -1,6 +1,6 @@
 # Pre-registration: round 2 loop 1, same-site content check (Target 2 diagnostic, Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the SmartCrew PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2, the docstring of `scripts/claude/r2_samesite_check.py`, and its design dry run. Nothing is new and nothing is tuned.
+Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the ClientSite PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 2, the docstring of `scripts/claude/r2_samesite_check.py`, and its design dry run. Nothing is new and nothing is tuned.
 
 This is a diagnostic, not a Target pass. It compares two different pages that already rank, at one point in time. It does not show that changing a page changes its rank.
 
@@ -26,7 +26,7 @@ Nothing is fitted. The script calls `r2_score.require_frozen_dir` on this folder
 
 ## Searches and held-out days
 
-- Searches: o30 and a70, the 100 SmartCrew searches.
+- Searches: o30 and a70, the 100 ClientSite searches.
 - Held-out days: 2026-11-18 and 2026-11-19, in one run: `python scripts/claude/r2_samesite_check.py --prereg evals/preregistered/claude-r2-samesite --days 2026-11-18,2026-11-19`. Output in `evals/claude/heldout-r2/claude-r2-samesite/`.
 - Nov 18 has the original 30 only (two or three pulls each), scored as is. Nov 19 has the original 30 (pulled in the morning by the earlier team's collector, third pull stopped early) and the 70 added searches (three pulls by this run). As in the dated addenda of the three round 1 preregistrations, Nov 19 is scored as pulled, so this run uses `--allow-incomplete`.
 - The run is made once.

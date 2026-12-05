@@ -55,11 +55,11 @@ The interior changed rows: 16 rows, 14 moved (5 up, 9 down), 10 URLs, 5 sites, 8
 | bidsyncai.com heavy civil post | 0 | 1 | 0 |
 | ownrops.com land clearing guide | 0 | 1 | 0 |
 | hcss.com project management product page | 0 | 0 | 1 |
-| smartcrewhq.com all-in-one-dirt-work | 0 | 2 | 1 |
-| smartcrewhq.com all-in-one-dirt-work-software | 1 | 1 | 0 |
-| smartcrewhq.com blog small contractors | 0 | 1 | 0 |
-| smartcrewhq.com heavybid alternative | 1 | 0 | 0 |
-| smartcrewhq.com dirt work software with crm | 0 | 1 | 0 |
+| site-client.example all-in-one-dirt-work | 0 | 2 | 1 |
+| site-client.example all-in-one-dirt-work-software | 1 | 1 | 0 |
+| site-client.example blog small contractors | 0 | 1 | 0 |
+| site-client.example heavybid alternative | 1 | 0 | 0 |
+| site-client.example dirt work software with crm | 0 | 1 | 0 |
 
 Dose. Any change is broken down by edit tokens (main-text tokens not covered by a 5-gram shared with the other version) and compared with the 663 no-change rows on 92 URLs, of which 402 moved.
 
@@ -139,9 +139,9 @@ The ungated rule only breaks even when f is at least 0.602, 0.430 or 0.335 for q
 | agtek.com/solutions/takeoff | Nov 13 to 16 | New tag from Nov 16, the first pulled day after the change, on all 12 searches | 3 to 1, 3 to 2, 4 to 6, 5 to 6, 11 to 5, 11 to 11; all unchanged on Nov 17 |
 | hcss.com construction project management page | Nov 13 to 16 | New tag from Nov 16, on all 8 searches | 2 to 2 to 2 |
 | agtek.com/products/underground | Nov 13 to 16 | Still the old tag on Nov 16 and 17 | 4 to 2 on Nov 16, before the SERP showed the new title |
-| smartcrewhq.com heavybid alternative | Nov 9 to 11 | Still the old tag through Nov 17 | 10 to 9 |
-| smartcrewhq.com dirt work software with crm | Nov 9 to 11 | Still the old tag through Nov 17 | 2 to 6 |
-| smartcrewhq.com all-in-one-dirt-work-software (first change) | Nov 9 to 11 | Old tag still shown on one search on Nov 16; otherwise neither tag | 3 to 1 |
+| site-client.example heavybid alternative | Nov 9 to 11 | Still the old tag through Nov 17 | 10 to 9 |
+| site-client.example dirt work software with crm | Nov 9 to 11 | Still the old tag through Nov 17 | 2 to 6 |
+| site-client.example all-in-one-dirt-work-software (first change) | Nov 9 to 11 | Old tag still shown on one search on Nov 16; otherwise neither tag | 3 to 1 |
 | Five other client changes (all-in-one-dirt-work twice, all-in-one-dirt-work-software second change, best-all-in-one, blog) | Nov 9 to 16 | Neither tag; Google shows its own title | mixed |
 
 Google showed the new tag for 2 of 11 changes, both on non-client pages, on the first pulled day after our fetch saw them (lag 0 pulled days, at most 3 calendar days). For 4 changes it still showed the old tag 1 to 8 days later. For 5 changes it never used either tag. The SERP title therefore reveals re-indexing only for pages whose tag Google actually displays.
@@ -159,7 +159,7 @@ Google showed the new tag for 2 of 11 changes, both on non-client pages, on the 
 
 - Same-day noise would produce about 0.1 false events per day pair.
 - The only date event is the HCSS Google Play page ("Oct 21, 2026" to "Nov 3, 2026", rank 7 throughout).
-- Only the Nov 16 to 17 pair can confirm stability with several pulls on both days, and its one event (smartcrewhq.com hcss-alternative, "hcss alternative" to "HCSS Alternative: Read This Before You Sign") was shown in a single pull on one of the days.
+- Only the Nov 16 to 17 pair can confirm stability with several pulls on both days, and its one event (site-client.example hcss-alternative, "hcss alternative" to "HCSS Alternative: Read This Before You Sign") was shown in a single pull on one of the days.
 
 (e) Movement after an event, stratified by window and start band. The same-window comparison covers d1 to d2, where the event is seen; the next window covers d2 to the next pulled day.
 

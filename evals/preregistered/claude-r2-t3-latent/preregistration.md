@@ -1,6 +1,6 @@
 # Pre-registration: round 2 loop 1, Target 3 instruments, latent-order scorer and noise check (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the SmartCrew PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 3, the docstrings of `scripts/claude/r2_t3_latent.py` and `scripts/claude/r2_t3_noise_check.py`, and `evals/claude/r2/t3-latent/notes.md`. Nothing is new and nothing is tuned.
+Label: PREDICTED. Written 2026-11-19, about 20:15 ET, before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the three round 1 preregistrations, the ClientSite PR 41 ledger, or the product ranker. Every rule and number below is taken from `evals/claude/theory.md` section 3, the docstrings of `scripts/claude/r2_t3_latent.py` and `scripts/claude/r2_t3_noise_check.py`, and `evals/claude/r2/t3-latent/notes.md`. Nothing is new and nothing is tuned.
 
 ## What is frozen
 

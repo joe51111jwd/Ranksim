@@ -1,6 +1,6 @@
 # Pre-registration: Target 3, pairwise order of movers (Claude goal run)
 
-Label: PREDICTED. Written 2026-11-19 before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the SmartCrew PR 41 ledger, or the product ranker.
+Label: PREDICTED. Written 2026-11-19 before any day after 2026-11-17 was read. Nothing here changes an earlier gate, the ClientSite PR 41 ledger, or the product ranker.
 
 ## The target, from GOAL.md
 
@@ -23,7 +23,7 @@ A day's consensus position is the median over the pulls of that day's main pull 
 
 ## Searches and held-out transitions
 
-**Searches.** The pass decision uses the 100 SmartCrew searches only: the original 30 and the 70 added on 2026-11-16 (`DECISION_GROUPS` in `score_heldout.py`). Other searches in the raw store (15 Revorion searches with one pull a day, the ClockShark and PR 41 baseline lists) are printed on their own lines and never enter the decision. Scorer A and scorer B both stay silent when yesterday has a single pull, so single-pull searches could only dilute the test.
+**Searches.** The pass decision uses the 100 ClientSite searches only: the original 30 and the 70 added on 2026-11-16 (`DECISION_GROUPS` in `score_heldout.py`). Other searches in the raw store (15 Revorion searches with one pull a day, the ClockShark and PR 41 baseline lists) are printed on their own lines and never enter the decision. Scorer A and scorer B both stay silent when yesterday has a single pull, so single-pull searches could only dilute the test.
 
 **Transitions.** Every pair of consecutive calendar days from 2026-11-17 to 2026-11-18 onward for which both days have pulls: 17 to 18 and 18 to 19 (original 30 searches), 19 to 20 and any later day pulled in this run (all 100 searches). Every such transition is scored and reported. None is dropped. The pooled test uses all of them together. A transition with a gap of more than one day is reported but is not part of the pooled test. A search is scored in a transition only when its previous pulled day is the transition's first day, so the pair definition and the scorers agree on what "yesterday" is.
 

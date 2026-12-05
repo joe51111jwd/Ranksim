@@ -59,7 +59,7 @@ D1: delete "and stage 3".
 Plan text. Section 8, 4E: "truth is the consensus of at least 3 pulls on the score date". Rung 5: "0 extra credits, weeks". Section 9 lists no credits for ledger reads.
 
 What is wrong.
-- The PR 41 ledger (`evals/draft-ledger/smartcrew-pr41.jsonl`) has 147 rows on 74 distinct searches. Only 7 of them are in `/workspace/ranksim-data/queries/smartcrew-30-original.txt`, the only list the collector pulls each day.
+- The PR 41 ledger (`evals/draft-ledger/client-pr41.jsonl`) has 147 rows on 74 distinct searches. Only 7 of them are in `/workspace/ranksim-data/queries/primary-30-original.txt`, the only list the collector pulls each day.
 - Of the 9 PR 45 target searches (`scripts/claude/r3_pr45.py`, SEARCHES), only `b2w alternative` is in that list.
 - So 3 pulls on a score date need 3 x (67 + 8) = 225 credits. Two score dates need about 450. After stage 1 there are about 50 above the floor.
 - Even the 8 covered searches need the collector to still be running in December. With a 250 reserve it stops about a day after stage 1 (C2). Paused under D1, it gives nothing.
@@ -86,7 +86,7 @@ D5: "Only if the collector keeps 3 full page-one pulls a day. Otherwise dropped.
 Plan text. Mode A: "The page is in the stored top 30 of the search (at least 3 pulls on at least 2 days for the anchor ...)". Appendix C: "Anchor: ... from at least 3 pulls on at least 2 days".
 
 What is wrong (counts from `serp_results`, through Nov 19).
-- Positions 11 to 30 exist from one pull on one day only (`smartcrew-index-deep:2026-11-16:abspos`). No page at 11 to 30 can have an anchor. Mode A is a top-10 mode only.
+- Positions 11 to 30 exist from one pull on one day only (`primary-index-deep:2026-11-16:abspos`). No page at 11 to 30 can have an anchor. Mode A is a top-10 mode only.
 - The 35 PR 41 baseline searches have 1 pull (Nov 16). The 4 ClockShark searches have 1 pull (Nov 17). The PR 45 target `raken pricing` has 1 pull. That is 39 of the 74 PR 41 ledger searches with no possible anchor.
 - The rule is ambiguous. Read as "3 pulls on each of 2 days", only the 30 collector searches qualify, because the other 70 of the 100 have 3 pulls only on Nov 19.
 - After Nov 19 only the 30 collector searches get new pulls. Any other fresh anchor costs 3 credits a search a day, and section 9 has no credits for it. So for a real edit in December the anchor will be weeks old.

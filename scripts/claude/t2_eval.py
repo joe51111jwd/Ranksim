@@ -53,7 +53,7 @@ OUT = ROOT / "evals/claude/t2-edits"
 FIRST_TEST_DAY = "2026-11-09"
 MARGIN = 0.05
 C_LOGIT = 0.5
-OWN_SITE = "smartcrewhq.com"
+OWN_SITE = "site-client.example"
 
 POSITION_FEATURES = [
     "pos_a", "reversion", "has_prev", "trend", "spread_a", "n_present_a", "in_top10_a", "top1", "absent_a",

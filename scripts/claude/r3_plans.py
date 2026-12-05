@@ -34,7 +34,7 @@ from scripts.claude import rsdata as rs  # noqa: E402
 
 PLAN_DIR = REPO / "evals" / "claude" / "r3" / "plans"
 SEED = 20261119
-CLIENT_SITES = {"smartcrewhq.com"}
+CLIENT_SITES = {"site-client.example"}
 
 
 def site_query(site: str, query: str) -> str:

@@ -1,4 +1,4 @@
-"""Rebuild the SmartCrew example from the archived inputs in this checkout."""
+"""Build a standalone pre-index report from a local draft bundle and archived captures."""
 
 import argparse
 import csv
@@ -19,8 +19,8 @@ from aeo.ranksim.workspace import load_meta, save_meta
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SLUG = "smartcrew-archive"
-QUERIES = (
+DEFAULT_SLUG = "preindex-replay"
+DEFAULT_QUERIES = (
     "dirt work software",
     "heavy civil software",
     "best software for small dirt work contractors",
@@ -32,7 +32,17 @@ QUERIES = (
 )
 
 
-def replay(output: Path) -> None:
+def replay(
+    output: Path,
+    *,
+    site: str,
+    bundle: Path,
+    captures_dir: Path,
+    saved_html_dir: Path | None = None,
+    queries: tuple[str, ...] = DEFAULT_QUERIES,
+    competitors: list[str] | None = None,
+    slug: str = DEFAULT_SLUG,
+) -> None:
     with tempfile.TemporaryDirectory(prefix="ranksim-preindex-") as directory:
         work = Path(directory)
         database = f"sqlite:///{work / 'ranksim.db'}"
@@ -43,46 +53,59 @@ def replay(output: Path) -> None:
         def run(*args: str) -> None:
             subprocess.run([*project_cli, *args], cwd=ROOT, env=env, check=True)
 
-        run("create", "SmartCrew pre-index review", "--slug", SLUG, "--site", "www.smartcrewhq.com",
-            "--searches", ";".join(QUERIES), "--max-site-pages", "0")
-        project = load_project(SLUG, root=work / "projects")
-        meta = load_meta(project)
-        meta.competitors = ["hcss.com", "getonecrew.com", "procore.com"]
-        save_meta(project, meta)
+        run("create", f"{site} pre-index review", "--slug", slug, "--site", site,
+            "--searches", ";".join(queries), "--max-site-pages", "0")
+        project = load_project(slug, root=work / "projects")
+        if competitors:
+            meta = load_meta(project)
+            meta.competitors = list(competitors)
+            save_meta(project, meta)
 
-        # The publication time of each draft is unknown. Only archived rival
-        # HTML is used as comparison content, never the submitted site's copies.
-        with open_session(database) as session:
-            archived, _missing = load_saved_html(ROOT / "smartcrew/saved_html")
-            for url, html in archived.items():
-                if not project.is_our_url(url):
-                    store_fetched_page(session, FetchResult(url, html, "fetched", method="repository_archive"))
+        # Only archived rival HTML is used as comparison content, never the submitted site's copies.
+        if saved_html_dir and saved_html_dir.is_dir():
+            with open_session(database) as session:
+                archived, _missing = load_saved_html(saved_html_dir)
+                for url, html in archived.items():
+                    if not project.is_our_url(url):
+                        store_fetched_page(session, FetchResult(url, html, "fetched", method="repository_archive"))
 
         captures = []
-        for path in sorted((ROOT / "evals/claude/serp/2026-11-19/pull-a").glob("*.json.gz")):
+        for path in sorted(captures_dir.glob("*.json.gz")):
             envelope = json.loads(gzip.decompress(path.read_bytes()))
-            records = [item for item in envelope["items"] if item["query"] in QUERIES]
+            records = [item for item in envelope["items"] if item["query"] in queries]
             if records:
                 captures.append({**envelope, "items": records})
-        if sorted(x["query"] for group in captures for x in group["items"]) != sorted(QUERIES):
+        if sorted(x["query"] for group in captures for x in group["items"]) != sorted(queries):
             raise ValueError("Each example query needs exactly one archived Google response.")
         captured = work / "google.json"
         captured.write_text(json.dumps(captures), encoding="utf-8")
-        run("import-capture", SLUG, str(captured))
+        run("import-capture", slug, str(captured))
 
-        bundle = ROOT / "smartcrew/pr8_v3"
         with (bundle / "manifest.csv").open(encoding="utf-8", newline="") as handle:
             files = ["manifest.csv", *(row["file"] for row in csv.DictReader(handle))]
-        website = work / "SmartCrew-PR8-v3.zip"
+        website = work / "draft-bundle.zip"
         with ZipFile(website, "w") as archive:
             for name in sorted(files):
                 info = ZipInfo(name, (2026, 10, 29, 21, 26, 50))
                 info.compress_type = ZIP_DEFLATED
                 archive.writestr(info, (bundle / name).read_bytes())
-        run("preindex", SLUG, str(website), "--html-out", str(output))
+        run("preindex", slug, str(website), "--html-out", str(output))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path, help="Path for the standalone HTML report.")
-    replay(parser.parse_args().report.resolve())
+    parser.add_argument("--site", required=True, help="Target site host, e.g. www.example.com")
+    parser.add_argument("--bundle", type=Path, required=True, help="Directory with draft HTML files and manifest.csv")
+    parser.add_argument("--captures", type=Path, default=ROOT / "evals/claude/serp/2026-11-19/pull-a")
+    parser.add_argument("--saved-html", type=Path, default=None, help="Optional directory of archived rival HTML")
+    parser.add_argument("--competitors", default="", help="Optional comma-separated competitor domains")
+    args = parser.parse_args()
+    replay(
+        args.report.resolve(),
+        site=args.site,
+        bundle=args.bundle.resolve(),
+        captures_dir=args.captures.resolve(),
+        saved_html_dir=args.saved_html.resolve() if args.saved_html else None,
+        competitors=[item.strip() for item in args.competitors.split(",") if item.strip()],
+    )

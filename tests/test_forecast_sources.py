@@ -114,17 +114,17 @@ def test_cc_release_table_is_keyed_by_publication_date() -> None:
 def test_cc_lookup_picks_newest_materialised_release_published_by_as_of(tmp_path: Path) -> None:
     calls: list[str] = []
     cc = CommonCrawlDomainRanks(root=tmp_path, client=ranks_client(calls))
-    report = cc.materialise([SITE, "googleapis.com", "never-linked.example", "smartcrewhq.com"], [OLD_RELEASE, NEW_RELEASE])
+    report = cc.materialise([SITE, "googleapis.com", "never-linked.example", "excluded-client.example"], [OLD_RELEASE, NEW_RELEASE])
     assert report[OLD_RELEASE]["found"] == 2 and report[NEW_RELEASE]["found"] == 2
     assert len(calls) == 2
-    found = cc.lookup([SITE, "never-linked.example", "smartcrewhq.com"], date(2025, 5, 4))
+    found = cc.lookup([SITE, "never-linked.example", "excluded-client.example"], date(2025, 5, 4))
     assert found[SITE].snapshot_date == date(2025, 4, 1)
     assert found[SITE].value["snapshot_id"] == OLD_RELEASE
     assert found[SITE].value["hc_pos"] == 5123456.0 and found[SITE].value["n_hosts"] == 2.0
     assert found[SITE].value["newer_release_not_materialised"] == 0.0
     assert found["never-linked.example"].value["present"] == 0.0
     assert found["never-linked.example"].value["hc_pos"] is None
-    assert "smartcrewhq.com" not in found
+    assert "excluded-client.example" not in found
     assert cc.lookup([SITE], date(2025, 5, 5))[SITE].value["snapshot_id"] == NEW_RELEASE
     assert cc.lookup([SITE], date(2025, 3, 31)) == {}
     coverage = strength_lists.coverage_report([SITE, "googleapis.com", "never-linked.example"], tmp_path)
@@ -203,7 +203,7 @@ def test_reversed_domain_parsing_of_common_crawl_rows() -> None:
     row = parse_rank_line(b"1\t3.2240352E7\t2\t0.017687114512854166\tcom.googleapis\t3753\n")
     assert row == ("googleapis.com", 1, 3.2240352e7, 2, 0.017687114512854166, 3753)
     lines = list(stream_gzip_lines([(FIXTURES / "cc_domain_ranks_sample.txt.gz").read_bytes()]))
-    wanted = {reverse_domain(site).encode() for site in wanted_sites([SITE, "google.com", "smartcrewhq.com"])}
+    wanted = {reverse_domain(site).encode() for site in wanted_sites([SITE, "google.com", "excluded-client.example"])}
     hits = list(filter_rank_lines(lines, wanted))
     assert [hit[0] for hit in hits] == ["google.com", SITE]
     assert hits[1][1:] == (5123456, 3.501e6, 7123456, 1.2e-9, 2)
@@ -418,7 +418,7 @@ def test_extract_panel_sites_streams_main_domain_of_organic_items(tmp_path: Path
         {"time_update": "2026-03-22T00:16:41Z", "serp": [
             {"type": "organic", "domain": "www.tipsyelves.com", "main_domain": "tipsyelves.com", "rank_group": 1},
             {"type": "organic", "domain": "shop.example-shop.co.uk", "main_domain": "example-shop.co.uk", "rank_group": 2},
-            {"type": "organic", "domain": "www.smartcrewhq.com", "main_domain": "smartcrewhq.com", "rank_group": 3},
+            {"type": "organic", "domain": "www.excluded-client.example", "main_domain": "excluded-client.example", "rank_group": 3},
             {"type": "images", "domain": "images.example", "main_domain": "images-only.com"},
         ]}]}
     path = tmp_path / "US_en.json.gz"

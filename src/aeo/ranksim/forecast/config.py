@@ -71,8 +71,21 @@ LOCKED_MIN_PROB = 0.80
 OUT_OF_REACH_MIN_PROB = 0.80
 RANGE_COVERAGE = 0.80
 
-# Sites whose rows never enter training or tests (the client rule in the build plan).
-EXCLUDED_SITES: frozenset[str] = frozenset({"smartcrewhq.com"})
+EXCLUDED_SITES_ENV = "RANKSIM_EXCLUDED_SITES"
+_DEFAULT_EXCLUDED_SITES: tuple[str, ...] = ("excluded-client.example",)
+
+
+def _load_excluded_sites() -> frozenset[str]:
+    extra = [
+        item.strip().lower()
+        for item in os.environ.get(EXCLUDED_SITES_ENV, "").split(",")
+        if item.strip()
+    ]
+    return frozenset((*_DEFAULT_EXCLUDED_SITES, *extra))
+
+
+# Sites whose rows never enter training or tests (configured via RANKSIM_EXCLUDED_SITES).
+EXCLUDED_SITES: frozenset[str] = _load_excluded_sites()
 
 SOURCES = ("seed", "pilot", "backtest", "synthetic")
 LABELS = ("locked", "contested", "out_of_reach")

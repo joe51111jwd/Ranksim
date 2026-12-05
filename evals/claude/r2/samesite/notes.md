@@ -38,7 +38,7 @@ No. The pre-stated small model (logistic regression on feature differences, fit 
 | ... on searches | 134 | 139 |
 
 - In U1, 834 same-site pairs come from the deep lists and 110 from the top-10-only searches. By position: 241 pairs have both URLs in the top 10, 481 have one, and 222 have both in positions 11 to 30.
-- The top 5 sites (all U1 same-site pairs) are hcss.com 368, youtube.com 178, trimble.com 89, reddit.com 73 and smartcrewhq.com 57. With usable HTML they are hcss.com 200, smartcrewhq.com 52, trimble.com 52, youtube.com 38 and agtek.com 26. hcss.com alone is 43% of the usable pairs.
+- The top 5 sites (all U1 same-site pairs) are hcss.com 368, youtube.com 178, trimble.com 89, reddit.com 73 and site-client.example 57. With usable HTML they are hcss.com 200, site-client.example 52, trimble.com 52, youtube.com 38 and agtek.com 26. hcss.com alone is 43% of the usable pairs.
 - The 465 usable U1 pairs are only 355 distinct URL pairs on 232 URLs, because near-duplicate searches list the same pages.
 - U2 is thin: same-site pairs are rare inside one top 10, and only 28 same-site pairs were seen on two or more consensus days.
 
@@ -86,7 +86,7 @@ Pre-stated: 12 features, logistic regression on differences, no intercept, L2 wi
 | Site | Pairs | Fitted model | Leave one site out |
 | --- | ---: | --- | --- |
 | hcss.com | 200 | 0.435 [0.309, 0.521] | 0.440 [0.318, 0.525] |
-| smartcrewhq.com | 52 | 0.577 [0.457, 0.684] | 0.615 [0.488, 0.732] |
+| site-client.example | 52 | 0.577 [0.457, 0.684] | 0.615 [0.488, 0.732] |
 | trimble.com | 52 | 0.615 [0.400, 0.727] | 0.635 [0.454, 0.735] |
 | youtube.com | 38 | 0.263 [0.118, 0.386] | 0.263 [0.118, 0.386] |
 | agtek.com | 26 | 0.462 [0.227, 0.762] | 0.500 [0.273, 0.762] |

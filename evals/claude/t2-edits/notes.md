@@ -4,7 +4,7 @@ Owner: Target 2 worker. Data: design days only (SERP rows and page fetches dated
 
 ## Bottom line
 
-1. There are not enough real changed pages. On design data: 303 same-method URL fetch pairs (all http), 262 usable, **13 material changes**, **28 (query, URL) rows with a material change, 17 of which moved** (7 up, 10 down). Those 17 rows come from 10 URLs on 4 sites, and 8 of the 13 changed URL pairs are the client's own site (smartcrewhq.com). n >= 40 is not reachable on design data.
+1. There are not enough real changed pages. On design data: 303 same-method URL fetch pairs (all http), 262 usable, **13 material changes**, **28 (query, URL) rows with a material change, 17 of which moved** (7 up, 10 down). Those 17 rows come from 10 URLs on 4 sites, and 8 of the 13 changed URL pairs are the client's own site (site-client.example). n >= 40 is not reachable on design data.
 2. On those 17 rows the page diff carries no measurable signal. The frozen predictor with its content step gets 11/17 (0.647). The same rule without the content step gets 12/17 (0.706). Paired difference: -0.059 [-0.222, +0.143].
 3. **A content-free rule already clears the brief's literal pass bar.** Position alone (boundary effects plus mean reversion) scores 242/346 (0.699) [0.647, 0.744] on all moved test rows, against a majority baseline of 0.584. So "beats majority and coin with CI low > 0.55" does not prove content signal. **Target 2 should only count as passed when the content-aware predictor beats the position-only rule on the same changed rows (paired CI above 0).** The lead should freeze that requirement in the preregistration.
 4. Direction is no more predictable on changed pages than on unchanged ones. Position-rule accuracy on material rows minus control rows: +0.007 [-0.224, +0.222].
@@ -21,10 +21,10 @@ Rule text, as stored in `MATERIAL_RULE`:
 
 How the thresholds were chosen (full table: `rulecheck.md`):
 - Noise reference: 61 same-URL, same-method http re-fetches a few hours apart on Nov 16 ET (13:xx and 21:xx UTC). Of the 54 usable pairs, **0 are flagged**. Most design pairs have byte-identical masked main text (the median edit is 0 tokens).
-- Masking digits and comparing tokens removes dates, counters, prices and case/punctuation edits. Example: smartcrew's "# person" to "#-person" heading edit, and "With" to "with" in a title, are not changes.
+- Masking digits and comparing tokens removes dates, counters, prices and case/punctuation edits. Example: client-site's "# person" to "#-person" heading edit, and "With" to "with" in a title, are not changes.
 - Heading-set change is **not** a trigger. On the same day, hcss.com's homepage rotates 3 "industry insights" headings in and 3 out (Jaccard distance 0.35), the same size as some real heading edits.
 - Examples below the text threshold, inspected by hand and judged noise or trivial: hcss.com rotating insight cards (edit 26 to 95 tokens); arch.tamu.edu "related news" (59 to 185); superconstruct.io "related posts" (65 to 127); agilityportal.io sidebar posts (103 to 113); dirtmatch.com (123); myquoteiq.com testimonial swap (33); trimble.com video "similar resources" (21 tokens on a 114-word page); stackct.com awards blurb swap (45); play.google.com reviews block (9).
-- Examples above it, judged real edits: bidsyncai.com heavy-civil post rewritten (297 tokens, headings +2/-5); ownrops.com land-clearing guide copy rewrite (321); hcss.com construction project management product page (347, plus title and H1). Title/H1 triggers: agtek.com underground ("Underground Utility & Excavation Takeoff Software" to "Underground Utility Estimating Software"); agtek.com takeoff; smartcrewhq.com all-in-one pages ("Best all in one dirtworks software" to "Best All in One Dirtworks Software (2026): Honest Contractor Guide", H1 "All-in-One Dirtwork" to "All in One Dirt Work"); smartcrewhq.com dirt-work-software-with-crm, heavybid-alternative and best-software-small-dirt-work-contractors.
+- Examples above it, judged real edits: bidsyncai.com heavy-civil post rewritten (297 tokens, headings +2/-5); ownrops.com land-clearing guide copy rewrite (321); hcss.com construction project management product page (347, plus title and H1). Title/H1 triggers: agtek.com underground ("Underground Utility & Excavation Takeoff Software" to "Underground Utility Estimating Software"); agtek.com takeoff; site-client.example all-in-one pages ("Best all in one dirtworks software" to "Best All in One Dirtworks Software (2026): Honest Contractor Guide", H1 "All-in-One Dirtwork" to "All in One Dirt Work"); site-client.example dirt-work-software-with-crm, heavybid-alternative and best-software-small-dirt-work-contractors.
 - The gap between the largest noise edit (185 tokens) and the smallest real body rewrite (297) is narrow. The threshold of 250 sits in it. This is a judgement call made on design data, and on held-out data it is applied mechanically.
 - Unusable pairs (one side under 50 words) are never material: YouTube watch/shorts pages (about 24 extracted words), mitti.com, dirtworksoftware.com, and fetches that returned an 8-word error page (earthworksos.com, earthworkssoftware.com and remoteae.com in the Nov 16 21:xx UTC pass).
 - Rule (d) did not trigger on any design pair. It is untested.
@@ -56,8 +56,8 @@ How the thresholds were chosen (full table: `rulecheck.md`):
 | **total** | **303** | **262** | **13** | **894** | **28 (7/10/11)** | **735 (172/265/298)** |
 
 - Only o30 queries contribute. a70 and p35 have a single SERP day, and the Nov 17 fetches (32 http, 9 browser) hit URLs with no earlier same-method fetch, so there is no Nov 16 to Nov 17 pair.
-- Changed-and-moved rows: 17 from 10 URLs, 4 sites (smartcrewhq.com, agtek.com, bidsyncai.com, ownrops.com) and 12 queries. Without the client site: 8 rows.
-- The scout note `smartcrew_scout.md` (written separately, not edited here) finds about 12 strict edit-and-move rows on 4 client pages, all inside a sitewide rise. It does not rescue n >= 40.
+- Changed-and-moved rows: 17 from 10 URLs, 4 sites (site-client.example, agtek.com, bidsyncai.com, ownrops.com) and 12 queries. Without the client site: 8 rows.
+- The scout note `client_scout.md` (written separately, not edited here) finds about 12 strict edit-and-move rows on 4 client pages, all inside a sitewide rise. It does not rescue n >= 40.
 
 **Selection bias (important for held-out design).** The snapshot fetchers only fetched URLs in that day's top 10, so a fetch at B is partly conditioned on the B outcome. Among rows in the top 10 at A with a usable fetch at A, a same-method fetch on the next SERP day exists for 506/671 that stayed in the top 10 but only 122/257 that dropped out (`selection_check.csv`). The dataset therefore under-represents drops. A held-out collector must re-fetch a fixed URL list chosen at A (every URL seen up to A), whatever happens at B.
 
@@ -124,7 +124,7 @@ For scale: the median within-query score standard deviation is 0.294, and the me
 
 Reading: swapping the better page's title, H1 and headings leaves L's score unchanged in 63% of pairs. When the score does move, it is not toward the better page: H also gains on average when it takes L's weaker signals (+0.034). With the body swapped too, the "improving edit" is preferred in 0.496 [0.456, 0.537] of pairs, a coin flip, and the "worsening edit" lowers H in only 0.321. The frozen ranker cannot be used to compare two versions of a page: its on-page features carry about 3% of its gain, and their response is not aligned with Google's order. This is a diagnostic on one day's single pull, not proof about Google.
 
-What it does. It uses the 70 a70 queries (single top-10 pull `smartcrew-q100:2026-11-16`) and their Nov 16 ET page fetches, parsed with the ranker's own `parse_html` and requiring 50 words or more. History for `build_transition` is the o30 snapshot pulls of Nov 6, 9, 11 and 13 (all before the outcome day). Pairs: H ranked better than L, both with a usable page. Swaps:
+What it does. It uses the 70 a70 queries (single top-10 pull `primary-q100:2026-11-16`) and their Nov 16 ET page fetches, parsed with the ranker's own `parse_html` and requiring 50 words or more. History for `build_transition` is the o30 snapshot pulls of Nov 6, 9, 11 and 13 (all before the outcome day). Pairs: H ranked better than L, both with a usable page. Swaps:
 - `head`: H's title, H1 and h1-h3 heading text go into L.
 - `head_body`: also H's main body text and word count.
 - `head_body_serp`: also H's SERP title.
@@ -158,7 +158,7 @@ Observed on design data: 262 usable URL pairs cover 728 URL-days on 98 URLs. Mat
 ## 8. What data would fix it (collection pipeline)
 
 1. A scheduled re-fetch of a **fixed URL list**: every URL seen in any tracked query's top 10 (or top 30 from the deep pull) up to day A. Use plain http with the same headers every day, plus browser only for URLs that block http, always compared browser to browser. Collect daily if possible, at least every 2 to 3 days, in the same session as a 3-pull SERP consensus for all 100 queries. Fetch whatever B's SERP shows, to remove the selection bias in section 3.
-2. Track the full q100 set (about 650 URLs), not 98. Exclude, or report separately, the client's own site, whose edits are deliberate experiments correlated with a sitewide trend (see `smartcrew_scout.md`).
+2. Track the full q100 set (about 650 URLs), not 98. Exclude, or report separately, the client's own site, whose edits are deliberate experiments correlated with a sitewide trend (see `client_scout.md`).
 3. Score with `build_rows`. The pass rule should require that `pred_both_rule` beats `pred_position_rule` on the same changed-and-moved rows, with the paired query-bootstrap CI above 0, as well as the brief's n >= 40 and CI low above 0.55.
 4. Controlled edits: real edits on pages we own, with randomized direction (some edits add query terms, some remove them), are the only way to break the confound between "who edits" and "what is trending".
 
@@ -169,7 +169,7 @@ Observed on design data: 262 usable URL pairs cover 728 URL-days on 98 URLs. Mat
 - The fetch selection reads page content only (word count), never ranks. However, the existence of a day-B fetch depends on day-B SERP membership (section 3). This is an outcome-dependent sample on design data, documented and not corrected.
 - Fitted models: forward (label day B <= test A), with the test row's site and query held out. The fixed rules and the material thresholds were chosen on all design rows, so design accuracies for them are in-sample. The frozen file is only a real test on held-out days.
 - Content features and rank: the material rule was tuned on noise pairs and hand inspection of diffs, never on moves.
-- Duplicate pages: smartcrewhq.com/all-in-one-dirt-work and /all-in-one-dirt-work-software have identical text (probably an alias). They are separate keys on the same site, and site grouping keeps them together.
+- Duplicate pages: site-client.example/all-in-one-dirt-work and /all-in-one-dirt-work-software have identical text (probably an alias). They are separate keys on the same site, and site grouping keeps them together.
 - Counterfactual: a70 queries verified absent from the training files. The swap keeps URL, domain and off-page values fixed, so it isolates on-page fields.
 
 ## 10. Caveats and possible issues in rsdata/metrics (reported, not edited)

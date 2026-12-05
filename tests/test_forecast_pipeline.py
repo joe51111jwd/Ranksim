@@ -471,16 +471,16 @@ def test_import_gsc_copies_the_file_and_freezes_its_hash(tmp_path):
     board.close()
 
 
-def test_import_refuses_smartcrew_data(tmp_path):
+def test_import_refuses_excluded_client_data(tmp_path):
     paths = forecast_paths(tmp_path / "data")
     board = _board(tmp_path, pipeline.VirtualClock(START))
     with pytest.raises(ValueError, match="excluded"):
-        pipeline.import_gsc(paths, board, site="smartcrewhq.com", file=FIXTURES / "forecast_gsc" / "daily_queries.csv", kind="daily")
-    folder = tmp_path / "smartcrew"
+        pipeline.import_gsc(paths, board, site="excluded-client.example", file=FIXTURES / "forecast_gsc" / "daily_queries.csv", kind="daily")
+    folder = tmp_path / "excluded-client"
     folder.mkdir()
     copy = folder / "q.csv"
     copy.write_bytes((FIXTURES / "forecast_gsc" / "daily_queries.csv").read_bytes())
-    with pytest.raises(ValueError, match="SmartCrew"):
+    with pytest.raises(ValueError, match="excluded client"):
         pipeline.import_gsc(paths, board, site="seedsite.example", file=copy, kind="daily")
     assert not (paths.root / pipeline.IMPORTS_DIR).exists()
     board.close()
@@ -1165,20 +1165,20 @@ def test_read_round_stores_the_paid_pulls_of_a_round_that_failed_part_way(tmp_pa
 
 
 # ---------------------------------------------------------------------------------------------
-# SmartCrew files are refused by name and by content
+# Excluded client files are refused by name and by content
 
 
-def test_a_smartcrew_search_console_export_is_refused_whatever_site_is_typed(tmp_path):
+def test_an_excluded_client_search_console_export_is_refused_whatever_site_is_typed(tmp_path):
     import zipfile
 
     downloads = tmp_path / "Downloads"
     downloads.mkdir()
-    export = downloads / "smartcrewhq.com-Performance-on-Search-2026-11-21.zip"
+    export = downloads / "excluded-client.example-Performance-on-Search-2026-11-21.zip"
     with zipfile.ZipFile(export, "w") as archive:
         archive.writestr("Dates.csv", "Date,Clicks,Impressions,CTR,Position\n2026-11-20,3,120,2.5%,14.2\n")
     paths = forecast_paths(tmp_path / "data")
     board = _board(tmp_path, pipeline.VirtualClock(START))
-    with pytest.raises(ValueError, match="SmartCrew"):
+    with pytest.raises(ValueError, match="excluded client"):
         pipeline.import_gsc(paths, board, site="one.com", file=export, kind="ui", fetched_at=START)
     other = downloads / "two.com-Performance-on-Search-2026-11-21.zip"
     other.write_bytes(export.read_bytes())
@@ -1187,8 +1187,8 @@ def test_a_smartcrew_search_console_export_is_refused_whatever_site_is_typed(tmp
     named = downloads / "export.zip"
     with zipfile.ZipFile(named, "w") as archive:
         archive.writestr("Dates.csv", "Date,Clicks,Impressions,CTR,Position\n2026-11-20,3,120,2.5%,14.2\n")
-        archive.writestr("Queries.csv", "Top queries,Clicks,Impressions,CTR,Position\nsmartcrew software,4,210,1.9%,3.1\n")
-    with pytest.raises(ValueError, match="naming SmartCrew"):
+        archive.writestr("Queries.csv", "Top queries,Clicks,Impressions,CTR,Position\nexcluded-client software,4,210,1.9%,3.1\n")
+    with pytest.raises(ValueError, match="naming an excluded client"):
         pipeline.import_gsc(paths, board, site="one.com", file=named, kind="ui", fetched_at=START)
     assert not board.freezes() and not (paths.imports / "gsc").exists()
     board.close()

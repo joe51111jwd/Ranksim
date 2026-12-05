@@ -27,7 +27,7 @@ ABSENT = 11
 DESIGN_MAX_DATE = "2026-11-17"
 
 # Page-relative copy of the deep pull (positions restart at 1 on each page). Never used.
-_SKIP_SOURCES = ("smartcrew-index-deep:2026-11-16",)
+_SKIP_SOURCES = ("primary-index-deep:2026-11-16",)
 _DEEP_SUFFIX = ":abspos"
 # A different query list pulled once for keyword research. Not part of any day series.
 _SKIP_PREFIXES = ("keyword-sample:", "claude-smoke:")
@@ -340,7 +340,7 @@ def load_page_html(page_id: int, db: Path | str = DB) -> str:
 def query_groups(rows: pd.DataFrame) -> dict[str, str]:
     """Query set label from the source that first pulled the query.
 
-    o30   the original 30 SmartCrew searches (pulled since Nov 6)
+    o30   the original 30 primary searches (pulled since Nov 6)
     a70   the 70 searches added on Nov 16
     p35   the PR 41 baseline searches (one pull on Nov 16)
     rev   the Revorion searches (a different niche)
@@ -353,9 +353,9 @@ def query_groups(rows: pd.DataFrame) -> dict[str, str]:
     for query, found in sources.items():
         if any(value.startswith("revorion-snapshot:") for value in found):
             labels[query] = "rev"
-        elif any(value.startswith("smartcrew-snapshot:") or value.startswith("smartcrew-noise-") for value in found):
+        elif any(value.startswith("primary-snapshot:") or value.startswith("primary-noise-") for value in found):
             labels[query] = "o30"
-        elif any(value.startswith("smartcrew-q100:") for value in found):
+        elif any(value.startswith("primary-q100:") for value in found):
             labels[query] = "a70"
         elif "daily:2026-11-16" in found:
             labels[query] = "p35"

@@ -1,5 +1,4 @@
-# Never upload the private SmartCrew corpus or local data to a public host.
-smartcrew/
+# Never upload local or private data to a public host.
 data/
 *.db
 .env

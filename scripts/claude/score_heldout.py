@@ -36,7 +36,7 @@ PREREG = {
     "t3": ROOT / "evals/preregistered/claude-t3-movers",
 }
 FIRST_HELDOUT_DAY = "2026-11-18"
-# The pass decisions use the 100 SmartCrew searches only: the original 30 and the 70 added on Nov 16.
+# The pass decisions use the 100 primary searches only: the original 30 and the 70 added on Nov 16.
 # Other searches in the raw store (Revorion, ClockShark, the PR 41 baseline list) are reported apart.
 DECISION_GROUPS = ("o30", "a70")
 # Days pulled in this run have three pulls per search. Nov 18 was pulled earlier with two or three.
@@ -268,12 +268,12 @@ def score_t3(day_a: str, day_b: str, force: bool = False, allow_incomplete: bool
         frame["scorer"] = scorer
         frame.to_csv(OUT / f"t3{scorer}-{day_a}_{day_b}-pairs.csv", index=False)
         main = frame[frame["grp"].isin(DECISION_GROUPS)]
-        slices = {"smartcrew_100": ho.t3_summary(main)}
+        slices = {"primary_100": ho.t3_summary(main)}
         slices["pairs_dropped_other_previous_day"] = dropped
         slices["ahead_check"] = check_ahead_t3(frame, scorer, day_b)
         print(f" scorer {scorer}")
         print(f"  written-before-the-pull check: {json.dumps(slices['ahead_check'])}")
-        _print_t3("smartcrew_100 (decision population)", slices["smartcrew_100"])
+        _print_t3("primary_100 (decision population)", slices["primary_100"])
         for group, part in frame.groupby("grp"):
             slices[group] = ho.t3_summary(part)
             _print_t3(group, slices[group])
@@ -284,7 +284,7 @@ def score_t3(day_a: str, day_b: str, force: bool = False, allow_incomplete: bool
 
 T2_MIN_ROWS = 40
 T2_THRESHOLD = 0.55
-T2_OWN_SITE = "smartcrewhq.com"
+T2_OWN_SITE = "site-client.example"
 T2_METHODS = ("pred_both_rule", "pred_position_rule", "pred_content_rule", "pred_majority")
 
 

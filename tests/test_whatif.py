@@ -22,8 +22,8 @@ def test_bundle_replaces_html_keeps_pagerank_and_inserts_new_urls():
     pages: dict[str, PageDoc] = {}
     labels: list[SerpLabel] = []
     for query_index in range(4):
-        query = f"dirtwork software case {query_index}"
-        ours = f"https://www.smartcrewhq.com/case-{query_index}"
+        query = f"workflow software case {query_index}"
+        ours = f"https://target.example/case-{query_index}"
         specs = [
             (1, f"https://example.com/{query_index}/best", query, (query + " ") * 40),
             (2, f"https://example.com/{query_index}/mid", "notes", query),
@@ -36,20 +36,20 @@ def test_bundle_replaces_html_keeps_pagerank_and_inserts_new_urls():
                 h1=title,
                 body=body,
                 word_count=len(body.split()),
-                pagerank=0.4 if "smartcrew" in url else 0.05,
-                domain_rank=0.2 if "smartcrew" in url else 0.05,
-                homepage_authority=0.15 if "smartcrew" in url else 0.0,
+                pagerank=0.4 if "target.example" in url else 0.05,
+                domain_rank=0.2 if "target.example" in url else 0.05,
+                homepage_authority=0.15 if "target.example" in url else 0.0,
             )
             labels.append(SerpLabel(query, url, position, None, "manual_csv"))
-    holdout = "hcss alternative fixture"
+    holdout = "rival alternative fixture"
     labels.append(SerpLabel(holdout, "https://missing.example/top", 1, None, "manual_csv"))
     labels.append(SerpLabel(holdout, "https://example.com/hold/a", 2, None, "manual_csv"))
     labels.append(SerpLabel(holdout, "https://example.com/hold/b", 3, None, "manual_csv"))
     pages["https://example.com/hold/a"] = PageDoc(
         url="https://example.com/hold/a",
-        title="hcss alternative",
-        h1="hcss alternative",
-        body=("hcss alternative " * 30),
+        title="rival alternative",
+        h1="rival alternative",
+        body=("rival alternative " * 30),
         word_count=60,
     )
     pages["https://example.com/hold/b"] = PageDoc(
@@ -59,9 +59,9 @@ def test_bundle_replaces_html_keeps_pagerank_and_inserts_new_urls():
         body="lobby plants",
         word_count=2,
     )
-    query0 = "dirtwork software case 0"
-    ours0 = "https://www.smartcrewhq.com/case-0"
-    new_url = "https://www.smartcrewhq.com/new-landing"
+    query0 = "workflow software case 0"
+    ours0 = "https://target.example/case-0"
+    new_url = "https://target.example/new-landing"
     overrides = overrides_from_html(
         {
             ours0: _html(query0, (query0 + " ") * 40),
@@ -147,8 +147,8 @@ def test_v2_worse_than_live_is_a_ship_blocker():
     assert worse_than_live(2, 2) is False
     assert worse_than_live(2, 4) is True
     assert worse_than_live(2, None) is True
-    home = "https://www.smartcrewhq.com/"
-    query = "all in one dirtwork software"
+    home = "https://target.example/"
+    query = "all in one workflow software"
     live = WhatIfReport("n", 0.5, 0.7, 0.1, 0.5, 1, 1, 1, 0, [_query(query, home, 2, 8)], [])
     v1 = WhatIfReport("n", 0.5, 0.7, 0.1, 0.5, 1, 1, 1, 0, [_query(query, home, 1, 12)], [])
     v2 = WhatIfReport("n", 0.5, 0.7, 0.1, 0.5, 1, 1, 1, 0, [_query(query, home, 5, 12)], [])

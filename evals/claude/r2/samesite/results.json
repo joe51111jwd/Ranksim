@@ -120,7 +120,7 @@
         73
       ],
       [
-        "smartcrewhq.com",
+        "site-client.example",
         57
       ]
     ],
@@ -134,7 +134,7 @@
         200
       ],
       [
-        "smartcrewhq.com",
+        "site-client.example",
         52
       ],
       [
@@ -184,7 +184,7 @@
         30
       ],
       [
-        "smartcrewhq.com",
+        "site-client.example",
         19
       ],
       [
@@ -207,7 +207,7 @@
         23
       ],
       [
-        "smartcrewhq.com",
+        "site-client.example",
         12
       ],
       [
@@ -2084,7 +2084,7 @@
           158
         ],
         [
-          "smartcrewhq.com",
+          "site-client.example",
           39
         ],
         [
@@ -2118,7 +2118,7 @@
           16
         ],
         [
-          "smartcrewhq.com",
+          "site-client.example",
           13
         ],
         [
@@ -2303,7 +2303,7 @@
           "rate": 0.435
         }
       },
-      "smartcrewhq.com": {
+      "site-client.example": {
         "loso": {
           "hi": 0.7321726190476189,
           "hits": 32.0,
@@ -2443,7 +2443,7 @@
           "rate": 0.7125
         }
       },
-      "smartcrewhq.com": {
+      "site-client.example": {
         "bm25f": {
           "hi": 0.7000324675324673,
           "hits": 30.0,
@@ -2671,7 +2671,7 @@
     },
     "top5_sites": [
       "hcss.com",
-      "smartcrewhq.com",
+      "site-client.example",
       "trimble.com",
       "youtube.com",
       "agtek.com"
@@ -3044,7 +3044,7 @@
           12
         ],
         [
-          "smartcrewhq.com",
+          "site-client.example",
           7
         ],
         [
@@ -3062,7 +3062,7 @@
           22
         ],
         [
-          "smartcrewhq.com",
+          "site-client.example",
           11
         ],
         [
@@ -3076,7 +3076,7 @@
           98
         ],
         [
-          "smartcrewhq.com",
+          "site-client.example",
           34
         ],
         [

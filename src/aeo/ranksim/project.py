@@ -76,7 +76,6 @@ ROOT_ENV = "RANKSIM_PROJECTS_DIR"
 GOOGLE_KEYS = "SERPAPI_KEY, SERPER_API_KEY, or DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD"
 NOT_RUN_GOOGLE = f"not run: needs {GOOGLE_KEYS}"
 PULL_DATE_NOT_RECORDED = "pull date not recorded"
-SMARTCREW_SERP_SOURCE = "smartcrew/serp.csv (committed 2026-10-29, pull date not recorded)"
 FRESH_DAYS = 7
 THIN_SHARE = 0.5
 DEFAULT_MAX_SITE_PAGES = 60
@@ -1182,8 +1181,6 @@ def _default_source(path: str | Path, pulled_at: str | None) -> str:
         relative = Path(path).resolve().relative_to(Path.cwd().resolve()).as_posix()
     except ValueError:
         relative = Path(path).as_posix()
-    if relative == "smartcrew/serp.csv" and pulled_at is None:
-        return SMARTCREW_SERP_SOURCE
     if pulled_at:
         return f"{relative} (Google positions seen {pulled_at})"
     return f"{relative} ({PULL_DATE_NOT_RECORDED})"

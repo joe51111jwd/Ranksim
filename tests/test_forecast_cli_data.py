@@ -213,7 +213,7 @@ def test_pull_past_pages_writes_into_its_own_panel_folder_not_the_sample_panel(t
 
 def test_pull_positions_picks_sites_in_a_frozen_label_blind_order(tmp_path):
     data = tmp_path / "data"
-    sites = write_lines(tmp_path / "s.txt", [f"site{i}.com" for i in range(10)] + ["www.SmartCrewHQ.com"])
+    sites = write_lines(tmp_path / "s.txt", [f"site{i}.com" for i in range(10)] + ["www.Excluded-Client.example"])
     code, out, _ = run(["pull", "positions", "--sites", str(sites), "--max-sites", "3", "--json"], data)
     one = json.loads(out)["report"]
     reversed_file = write_lines(tmp_path / "r.txt", list(reversed(sites.read_text().split())))
@@ -265,7 +265,7 @@ def test_no_credential_appears_in_pull_output(tmp_path, fake_credentials):
 def test_cohort_build_from_a_registrations_file_writes_the_table_with_the_spam_filter(tmp_path):
     data = tmp_path / "data"
     regs = tmp_path / "regs.csv"
-    regs.write_text("site,listed_on\nfreshbakery.com,2025-10-27\nWWW.SmartCrewHQ.com,2025-10-27\nbest-online-casino-2025.com,2025-10-27\n",
+    regs.write_text("site,listed_on\nfreshbakery.com,2025-10-27\nWWW.Excluded-Client.example,2025-10-27\nbest-online-casino-2025.com,2025-10-27\n",
                     encoding="utf-8")
     transport = ForbiddenTransport()
     code, out, err = run(["cohort", "build", "--name", "t", "--registrations", str(regs), "--no-cc", "--no-rdap", "--no-dns"], data,
@@ -490,7 +490,7 @@ def test_every_data_command_answers_json_and_prints_no_long_dashes(tmp_path):
 
 
 def test_pull_plan_counts_each_site_once_and_never_an_excluded_site(tmp_path):
-    sites = write_lines(tmp_path / "s.txt", ["a.com", "www.A.com", "SmartCrewHQ.com", "b.com"])
+    sites = write_lines(tmp_path / "s.txt", ["a.com", "www.A.com", "Excluded-Client.example", "b.com"])
     code, out, _ = run(["pull", "plan", "--sites", str(sites), "--json"], tmp_path / "data")
     assert code == 0 and json.loads(out)["plan"]["sites"] == 2
 

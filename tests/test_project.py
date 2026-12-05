@@ -221,9 +221,10 @@ def test_import_serp_csv_seeds_a_real_pull(tmp_path):
         proj.import_serp_csv(project, csv_path, snapshot_date="last week")
 
 
-def test_smartcrew_source_label():
-    assert proj._default_source("smartcrew/serp.csv", None) == proj.SMARTCREW_SERP_SOURCE
-    assert "pull date not recorded" in proj.SMARTCREW_SERP_SOURCE
+def test_default_source_label():
+    label = proj._default_source("data/serp.csv", None)
+    assert label == f"data/serp.csv ({proj.PULL_DATE_NOT_RECORDED})"
+    assert "pull date not recorded" in label
 
 
 # Pull

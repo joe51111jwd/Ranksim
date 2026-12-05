@@ -2,7 +2,7 @@
 
 # AEO Simulator
 
-Google SEO ranking for SmartCrew is the active track on `main` (legacy demo); the production forecast system lives on `feature/preindex-site-board` (excluding SmartCrew). See `docs/accuracy.md`, `docs/CATEGORY_WEB_AND_DATA_PLAN.md`, and `GROK_BOT_INSTRUCTIONS_V2.md`.
+Google SEO ranking is the active track on `main`; the production forecast system lives on `feature/preindex-site-board`. See `docs/accuracy.md`, `docs/CATEGORY_WEB_AND_DATA_PLAN.md`, and `GROK_BOT_INSTRUCTIONS_V2.md`.
 
 A sandbox search and answer engine for answer-engine optimization. You submit a site and the questions you want to win. The service indexes those pages, pulls a competitor set, expands each question into sub-queries, and writes several grounded answers. It then reports how often the submitted domain was cited or mentioned, why a page is losing, and how a draft or re-crawl changes that.
 
@@ -160,13 +160,13 @@ The stored `predicted_citation_share` is copied from the question at log time. L
 | `POST` | `/v1/calibration` | Log a real engine observation |
 | `GET` | `/v1/calibration/accuracy` | Accuracy, precision, recall, Brier score |
 | `GET` | `/v1/jobs/{id}` | Queue job |
-| `GET` | `/ranksim` | SmartCrew Google rank report (predicted only) |
+| `GET` | `/ranksim` | Google rank report (predicted only) |
 
 `search_provider` is `auto`, `brave`, `mock`, or `none`. `llm_provider` and `embedding_provider` are `auto`, `openai`, or `mock`. `auto` uses the live adapter only when the matching API key is set. `brave` or `openai` without a key returns 400 and does not fall back to the mock.
 
 ## Configuration
 
-See `.env.example`. The important switches are `DATABASE_URL`, `SEARCH_PROVIDER`, `BRAVE_API_KEY`, `LLM_PROVIDER`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`, `EMBEDDING_PROVIDER`, `EMBEDDING_DIM`, and `PROCESS_JOBS_INLINE`.
+See `.env.example`. The important switches are `DATABASE_URL`, `SEARCH_PROVIDER`, `BRAVE_API_KEY`, `LLM_PROVIDER`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`, `EMBEDDING_PROVIDER`, `EMBEDDING_DIM`, `PROCESS_JOBS_INLINE`, and `RANKSIM_DOMAIN`.
 
 `OPENAI_BASE_URL` can point at any OpenAI-compatible chat and embeddings server.
 
@@ -178,43 +178,46 @@ pytest
 
 They cover Okapi BM25 (including a hand-checked `log(2)` score), reciprocal rank fusion, hybrid ordering, fan-out parsing, citation position and mention rate, the mock run-to-run variation, diagnostic branches, before/after diffs, calibration with an empty log and with known pairs, robots.txt, private-address blocking, the Brave and OpenAI request shapes, and an API run that recomputes citation share from the mock policy. Network is not required. Mock output is flagged `synthetic`.
 
-## Google rank simulator (SmartCrew)
+## Google rank simulator
 
 Run it locally:
 
 ```bash
 pip install -e ".[dev]"
-python -m aeo.ranksim serve
+export RANKSIM_DOMAIN="example.com"
+python -m aeo.ranksim serve --serp data/serp.csv
 ```
 
-Then open http://127.0.0.1:8765/ . The first start, on an empty database, loads the committed HTML in `smartcrew/saved_html` and `smartcrew/pr8_v3`. It does not crawl and it does not invent the pages that are not in those files.
+Then open http://127.0.0.1:8765/ . On an empty database, startup loads any saved HTML listed under `data/saved_html/manifest.csv`. It does not crawl and it does not invent pages that are not in those files.
 
 The AI eval, after you export a key:
 
 ```bash
 export OPENROUTER_API_KEY="your-key"
-bash scripts/ai_eval.sh
+bash scripts/ai_eval.sh --serp data/serp.csv --query "your target query" --url "https://example.com/page/" --html path/to/draft.html
 ```
 
 `OPENAI_API_KEY` is used for OpenRouter when the key starts with `sk-or-`. Otherwise a normal OpenAI key uses `gpt-4o-mini`, and `ANTHROPIC_API_KEY` uses `claude-3-5-haiku-20241022`. Set `RANKSIM_LLM_MODEL` to override. OpenRouter's default model is `openai/gpt-4o-mini`. Calls are cached in `data/llm-cache/` and the estimated cost is appended to `data/llm-cost.jsonl`.
 
-A separate loop for `www.smartcrewhq.com`. Stage 1 retrieves with BM25F over title, URL, H1, headings, body, and anchor text. Stage 2 is LambdaMART (LightGBM) using the features in `docs/accuracy.md`. Predicted positions are scores on our index. They are not live Google ranks. Default weights are a published-practice prior. They are replaced only when you train on a real position file.
+Stage 1 retrieves with BM25F over title, URL, H1, headings, body, and anchor text. Stage 2 is LambdaMART (LightGBM) using the features in `docs/accuracy.md`. Predicted positions are scores on our index. They are not live Google ranks. Default weights are a published-practice prior. They are replaced only when you train on a real position file.
 
-The keyword file is `smartcrew/keywords.csv` (150 queries: intent, suggested target page, and whether that URL is in the sitemap snapshot from 2026-10-29). 113 queries map to a page that exists. 37 are page gaps. Regenerate with:
+Target keywords are supplied via `data/keywords.csv` (`query,intent,cluster,suggested_target_page,page_exists,notes`) and mapped against `data/sitemap_urls.txt`. Refresh and check page gaps with:
 
 ```bash
-python -m aeo.ranksim keywords
+python -m aeo.ranksim --domain example.com keywords --refresh-sitemap
 python -m aeo.ranksim gaps
 ```
 
-`keywords --refresh-sitemap` refetches `https://www.smartcrewhq.com/sitemap.xml` and rewrites the snapshot. It does not invent URLs.
+`keywords --refresh-sitemap` fetches `https://<domain>/sitemap.xml` (or `--sitemap-url`) and rewrites `data/sitemap_urls.txt`. It does not invent URLs.
 
 ### Keys
 
 | Env | Use |
 | --- | --- |
-| `SERPAPI_KEY` | Google organic results via SerpAPI. Preferred. |
-| `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` | Google organic results via DataForSEO. Used when SerpAPI is unset. |
+| `RANKSIM_DOMAIN` | Target domain (or pass `--domain` on any CLI command). |
+| `SERPAPI_KEY` | Google organic results via SerpAPI. |
+| `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` | Google organic results, Labs historical SERPs, and optional backlinks via DataForSEO. |
+| `SERPER_API_KEY` | Google organic results via Serper. |
 | `BRAVE_API_KEY` | Fallback web search. Positions are Brave order, not Google. |
 | `OPENROUTER_API_KEY` | Cheap AI layer via OpenRouter (`openai/gpt-4o-mini` by default). |
 | `OPENAI_API_KEY` | OpenAI, or OpenRouter when the key starts with `sk-or-`. |
@@ -227,14 +230,14 @@ If none of the SERP keys are set, `collect` and `track` exit with an error. They
 ### Commands
 
 ```bash
-python -m aeo.ranksim evaluate smartcrew/serp.csv
-python -m aeo.ranksim train smartcrew/serp.csv
-python -m aeo.ranksim test page.html --url https://www.smartcrewhq.com/dirtwork-software/
-python -m aeo.ranksim test https://www.smartcrewhq.com/dirtwork-software/
-python -m aeo.ranksim test --bundle smartcrew/pr8/manifest.csv --serp smartcrew/serp.csv
-python -m aeo.ranksim test --three-way smartcrew/pr8/manifest.csv smartcrew/pr8_v2/manifest.csv --serp smartcrew/serp.csv
-python -m aeo.ranksim test --regression smartcrew/pr8_v2/manifest.csv smartcrew/pr8_v3/manifest.csv --serp smartcrew/serp.csv
-python -m aeo.ranksim graph --serp smartcrew/serp.csv
+python -m aeo.ranksim evaluate data/serp.csv
+python -m aeo.ranksim train data/serp.csv
+python -m aeo.ranksim test page.html --url https://example.com/product-page/
+python -m aeo.ranksim test https://example.com/product-page/
+python -m aeo.ranksim test --bundle path/to/v1/manifest.csv --serp data/serp.csv
+python -m aeo.ranksim test --three-way path/to/v1/manifest.csv path/to/v2/manifest.csv --serp data/serp.csv
+python -m aeo.ranksim test --regression path/to/v2/manifest.csv path/to/v3/manifest.csv --serp data/serp.csv
+python -m aeo.ranksim graph --serp data/serp.csv
 python -m aeo.ranksim graph-eval
 python -m aeo.ranksim noise day-one.csv day-two.csv
 python -m aeo.ranksim serve --port 8765
@@ -245,9 +248,9 @@ python -m aeo.ranksim report
 
 `evaluate` and `train` default to leave-one-query-out. They read `query,url,position` or a Search Console export with Query, Page, and Position. Optional `prior_position` is an older Google observation used as a Navboost stand-in. If that column copies `position`, it is withheld so the metric cannot cheat. With fewer than two usable queries, the command prints what file is needed and does not emit NDCG, Spearman, top-3 hit rate, or pairwise accuracy.
 
-Blocked pages can be added later without a refetch. Put the HTML in `smartcrew/saved_html/` and list `url,file` in `manifest.csv`. A missing file is skipped. No page text is invented.
+Blocked pages can be added later without a refetch. Put the HTML in `data/saved_html/` and list `url,file` in `manifest.csv`. A missing file is skipped. No page text is invented.
 
-`test` with one source re-fetches that page, or reads a local file, and rescores with the linear weights. Competitors stay as stored. A blank before-position means SmartCrew was outside the stored results, not a rank of 151.
+`test` with one source re-fetches that page, or reads a local file, and rescores with the linear weights. Competitors stay as stored. A blank before-position means the target domain was outside the stored results, not a made-up bottom rank.
 
 `test --bundle` reads a `manifest.csv` of built HTML (`url,file`, files next to the manifest) and rescores every query in the labeled file with leave-one-query-out LambdaMART. Matching URLs replace stored HTML. URLs that were not in that query are added only on the after side. The report says predicted, names feature contribution changes, and lists Google top-3 URLs that were never crawled instead of inventing their text.
 
@@ -259,9 +262,7 @@ Daily check, once a SERP key is set:
 
 The tracker appends a row per query. It does not fill days you did not run.
 
-The HTML report is [http://127.0.0.1:8741/ranksim](http://127.0.0.1:8741/ranksim) and `smartcrew/report.html`.
-
-`smartcrew/serp.csv` is a 16-query Google US export from 2026-10-29 (135 rows). `index-serp` crawls those URLs and, when `smartcrew/saved_html/manifest.csv` has a file, stores that HTML instead. Leave-one-query-out accuracy on the stored pages, after missing heading and body matches, monotone match features, and the 150-word gate: pairwise accuracy 0.534, NDCG at 10 of 0.695, Spearman 0.075, top-3 hit rate 0.500, on 122 labeled rows and 414 pairs. Thirteen labeled rows are still uncovered. The previous fit, before those constraints, had pairwise accuracy 0.604. Do not treat either figure as a stable measure of Google accuracy. A later polite recrawl stored fewer pages (41 labeled rows still uncovered). On that smaller set, pairwise accuracy is 0.592 without link-graph features and 0.604 with them. The +0.012 delta is not a meaningful gain, and it is not comparable to the 0.534 above.
+The HTML report is [http://127.0.0.1:8741/ranksim](http://127.0.0.1:8741/ranksim) and `data/report.html`.
 
 ## What's next
 

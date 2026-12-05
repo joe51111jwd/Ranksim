@@ -231,23 +231,28 @@ def suggest_links(
     labels: list[SerpLabel],
     models: dict,
     *,
-    our_domain: str = "smartcrewhq.com",
+    our_domain: str | None = None,
     today: date | None = None,
     limit: int = 5,
 ) -> list[LinkFix]:
     """Keep a suggestion only when rescoring predicts a better rank."""
+    from aeo.ranksim import resolve_target_domain
+
+    resolved_domain = resolve_target_domain(our_domain)
+    if not resolved_domain:
+        return []
     today = today or date.today()
     donors = [
         node.url
         for node in sorted(graph.nodes.values(), key=lambda item: item.pagerank, reverse=True)
-        if domain_of(node.url) == our_domain and node.status == "fetched"
+        if domain_of(node.url) == resolved_domain and node.status == "fetched"
     ]
     linked = {(src, dst) for src, dst, _anchor in graph.edges}
     fixes: list[LinkFix] = []
     seen_targets: set[str] = set()
     for query, model in models.items():
         query_labels = [row for row in labels if row.query == query]
-        our_labels = [row for row in query_labels if domain_of(row.url) == our_domain and _lookup_page(pages, row.url)]
+        our_labels = [row for row in query_labels if domain_of(row.url) == resolved_domain and _lookup_page(pages, row.url)]
         for label in our_labels:
             target = _lookup_page(pages, label.url)
             if target is None:

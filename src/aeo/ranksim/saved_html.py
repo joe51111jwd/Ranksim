@@ -1,6 +1,6 @@
 """Load pages the crawler was not allowed to fetch.
 
-A manifest maps a URL to a file under smartcrew/saved_html/. Missing files are
+A manifest maps a URL to a file under data/saved_html/. Missing files are
 reported and skipped. Nothing is synthesized in their place.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def saved_html_dir(root: Path | None = None) -> Path:
-    base = root or Path("smartcrew") / "saved_html"
+    base = root or Path("data") / "saved_html"
     return base
 
 

@@ -55,13 +55,13 @@ Heading and body match scores are missing (LightGBM NaN) when the field is blank
 
 `test --bundle` scores a manifest of saved HTML the same way: each query uses the model trained on the other queries. Bundle URLs that are already in that query replace the stored HTML and keep the crawled link features. Bundle URLs that are not in that query are added only in the after set. A URL the crawl never saw gets crawl PageRank 0, and domain PageRank is copied from other pages on the same host. The printed rank is a predicted slot in that candidate set, not a Google position. Competitor pages that were not crawled are named and left blank.
 
-Pages that refuse the crawler can be supplied later as files. Put HTML in `smartcrew/saved_html/` and list `url,file` in `manifest.csv`. A missing file is skipped. The index does not invent a page. The saved model is fit on all labeled queries after that, so the saved file is for scoring. Quote the cross-validated numbers, not an in-sample score.
+Pages that refuse the crawler can be supplied later as files. Put HTML in `data/saved_html/` and list `url,file` in `manifest.csv`. A missing file is skipped. The index does not invent a page. The saved model is fit on all labeled queries after that, so the saved file is for scoring. Quote the cross-validated numbers, not an in-sample score.
 
 ## What would raise the numbers
 
-Accuracy stays unreported until the file has at least two queries with two stored pages each. To move pairwise accuracy in a way that means something for SmartCrew:
+Accuracy stays unreported until the file has at least two queries with two stored pages each. To move pairwise accuracy meaningfully:
 
-1. Real Google top 10s for as many of the 150 keywords as you can check, especially `hcss alternative` and `best all-in-one dirtworks software`. Ten URLs per query beats one URL.
+1. Real Google top 10s across your target keywords. Ten URLs per query beats one URL.
 2. Those URLs have to be in the crawl. A labeled URL we never fetched is counted as uncovered and dropped.
 3. A second, older position column if you want a Navboost-style prior. Same-day copies of `position` will be discarded.
 4. More queries, not more copies of one query. Holdout is by query.

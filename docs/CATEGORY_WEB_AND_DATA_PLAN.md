@@ -2,7 +2,7 @@
 
 > **Important Branch & Scope Note:**
 > - Active codebase branch: **`feature/preindex-site-board`** (PR #12), which contains the full 7-part `src/aeo/ranksim/forecast/` package (42,200+ lines, 988 passing tests), `src/aeo/ranksim/preindex*.py`, and the master build plan under `docs/plan/` (`BUILD_PLAN_ROAD_TO_90.md`, `RUNBOOK.md`, `IMPLEMENTATION_SPEC.md`, `PLAN_AUDIT.md`, `STATUS.md`, `PUBLIC_DATA_CATALOG.md`).
-> - **Client Exclusion Rule (Strictly Enforced):** Per `docs/plan/BUILD_PLAN_ROAD_TO_90.md` and `src/aeo/ranksim/forecast/config.py` (`EXCLUDED_SITES = frozenset({"smartcrewhq.com"})`), **SmartCrew is a client and is NEVER used for searches, training, Category Web crawls, or tests.**
+> - **Client Exclusion Rule (Strictly Enforced):** Per `docs/plan/BUILD_PLAN_ROAD_TO_90.md` and `src/aeo/ranksim/forecast/config.py` (`EXCLUDED_SITES`, configurable via `RANKSIM_EXCLUDED_SITES`), **private client domains are NEVER used for benchmark searches, training, Category Web crawls, or tests.**
 > - **Target Searches Come From the Repo's Built-In Universe Builder:** Every target search is generated deterministically across **3 agency-grade niches (`plumbing`, `roofing`, `hvac`)** pinned to **Austin, TX (`location_code = 1026201`)** using `python -m aeo.ranksim forecast universe build` (Kaggle `caiquedourado/google-keywords-dataset` + DataForSEO keyword samples + frozen `UniverseRule` brand/navigational exclusion + equal `easy` / `medium` / `hard` difficulty terciles) — **zero invented or guessed queries.**
 
 ---
@@ -13,7 +13,7 @@
 
 Building and visually exposing the **Category Web** plugs directly into `feature/preindex-site-board` (`src/aeo/ranksim/forecast/` and `workspace_ui.py` / `serve.py`):
 
-### Nodes (Scoped Strictly to the 3 Target Niches — Never SmartCrew)
+### Nodes (Scoped Strictly to the 3 Target Niches)
 1. **Page Nodes:** Full sitemaps and crawled pages for the real competing domains observed in our **5,000-search niche universes** (`plumbing`, `roofing`, `hvac`) and live `forecast read-round` clean readings.
    - *Per-host caps:* Crawl real niche service/business/publisher sites deeply (`sitemap.xml` + BFS, up to 500–1,500 pages/host). Cap mega-directories/aggregators (`yelp.com`, `angi.com`, `thumbtack.com`, `homeadvisor.com`, `bbb.org`, `reddit.com`, `youtube.com`) at ~50–100 SERP-observed URLs so they never blow up storage or distort site-wide metrics.
 2. **Domain Cluster Nodes:** Aggregated host/domain records carrying dated `as-of` authority from `forecast strength sync` (Common Crawl Web Graph PageRank + Harmonic Centrality, CrUX popularity buckets, Tranco ranks), topical focus (`site_focus`, `site_radius`), and domain archetype (`local_service`, `national_brand`, `directory`, `forum`, `editorial`).

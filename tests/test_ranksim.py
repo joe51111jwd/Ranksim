@@ -7,44 +7,51 @@ from aeo.config import Settings
 from aeo.errors import ProviderConfigError
 from aeo.ranksim.cli import main
 from aeo.ranksim.features import PageDoc
-from aeo.ranksim.keywords import build_keywords, load_sitemap_urls, page_gaps, write_keywords_csv
-from aeo.ranksim.loop import FetchResult, collect_corpus, calibrate, run_test
+from aeo.ranksim.keywords import Keyword, build_keywords, load_sitemap_urls, page_gaps, refresh_sitemap, write_keywords_csv
+from aeo.ranksim.loop import FetchResult, calibrate, collect_corpus, run_test
 from aeo.ranksim.metrics import ndcg_at_k, spearman
 from aeo.ranksim.report import render_report
 from aeo.ranksim.score import HAND_WEIGHTS, fit_weights, score_pages
-from aeo.ranksim.serp import MockSerpProvider, parse_dataforseo, parse_serpapi, resolve_serp
-from aeo.ranksim.serp import SerpHit
+from aeo.ranksim.serp import MockSerpProvider, SerpHit, parse_dataforseo, parse_serpapi, resolve_serp
 from aeo.ranksim.store import open_session
 
 
-REQUIRED = [
-    "hcss alternative",
-    "what is the best all-in-one dirtworks software",
-    "best all-in-one heavy construction software",
-    "best heavy civil construction software",
-]
+def test_keywords_map_against_sitemap_and_detect_page_gaps(tmp_path):
+    sitemap_file = tmp_path / "sitemap_urls.txt"
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        "<url><loc>https://target.example/software/</loc></url>"
+        "<url><loc>https://target.example/pricing/</loc></url>"
+        "</urlset>"
+    )
+    refreshed = refresh_sitemap(xml, sitemap_file)
+    sitemap = load_sitemap_urls(sitemap_file)
+    assert sitemap == refreshed
+    assert "https://target.example/software" in sitemap
 
-
-def test_keyword_set_is_150_and_gaps_are_outside_the_sitemap():
-    sitemap = load_sitemap_urls()
-    rows = build_keywords(sitemap)
-    assert len(rows) == 150
-    assert len({row.query for row in rows}) == 150
-    for phrase in REQUIRED:
-        assert phrase in {row.query for row in rows}
+    kw_file = tmp_path / "keywords.csv"
+    kw_file.write_text(
+        "query,intent,cluster,suggested_target_page,page_exists,notes\n"
+        "best workflow software,commercial,category,https://target.example/software/,yes,\n"
+        "workflow pricing,transactional,pricing,https://target.example/pricing/,yes,\n"
+        "rival alternative,comparison,gap,https://target.example/compare/rival-alternative/,no,\n",
+        encoding="utf-8",
+    )
+    rows = build_keywords(sitemap_urls=sitemap, keywords_file=kw_file)
+    assert len(rows) == 3
     for row in rows:
         assert "\u2014" not in row.query + row.notes
         assert "\u2013" not in row.query + row.notes
         if row.page_exists:
             assert row.suggested_target_page in sitemap
-            assert row.cluster != "gap"
         else:
             assert row.suggested_target_page not in sitemap
             assert row.notes
     gaps = page_gaps(rows)
-    assert len(gaps) == 37
-    assert any(row.query == "hcss heavybid alternative" for row in gaps)
-    assert any(row.query == "smartcrew pricing" and row.page_exists for row in rows)
+    assert len(gaps) == 1
+    assert gaps[0].query == "rival alternative"
+    assert any(row.query == "workflow pricing" and row.page_exists for row in rows)
 
 
 def test_spearman_and_ndcg_known_values():
@@ -61,24 +68,24 @@ def test_title_match_outranks_unrelated_page_with_hand_weights():
     pages = [
         PageDoc(url="https://example.com/tax", title="Quarterly tax filing", body="Bakery invoices and payroll forms."),
         PageDoc(
-            url="https://www.smartcrewhq.com/dirtwork-software",
-            title="Best dirtwork software",
-            h1="Best dirtwork software",
-            body="Best dirtwork software for excavation crews, haul tickets, and job cost.",
+            url="https://target.example/workflow-software",
+            title="Best workflow software",
+            h1="Best workflow software",
+            body="Best workflow software for field crews, dispatch schedules, and job cost.",
             word_count=180,
             is_ours=True,
         ),
     ]
-    scored = score_pages("best dirtwork software", "commercial", pages, HAND_WEIGHTS, date(2026, 10, 29))
-    assert scored[0].url.endswith("/dirtwork-software")
+    scored = score_pages("best workflow software", "commercial", pages, HAND_WEIGHTS, date(2026, 10, 29))
+    assert scored[0].url.endswith("/workflow-software")
     assert scored[0].predicted_position == 1
 
 
 def test_calibration_recovers_a_labeled_order_and_is_not_called_google():
-    query = "best dirtwork software"
+    query = "best workflow software"
     pages = [
-        PageDoc(url="https://rival.example/best", title="Best dirtwork software", h1="Best dirtwork software", body="dirtwork software " * 40, word_count=200),
-        PageDoc(url="https://rival.example/mid", title="Dirtwork notes", body="A short note about dirtwork.", word_count=40),
+        PageDoc(url="https://rival.example/best", title="Best workflow software", h1="Best workflow software", body="workflow software " * 40, word_count=200),
+        PageDoc(url="https://rival.example/mid", title="Workflow notes", body="A short note about workflow.", word_count=40),
         PageDoc(url="https://rival.example/off", title="Office plants", body="Ferns in the lobby.", word_count=20),
     ]
     report = fit_weights([(query, "commercial", pages, [1, 2, 3])], today=date(2026, 10, 29))
@@ -116,15 +123,15 @@ def test_auto_serp_refuses_to_invent_results_without_keys():
         resolve_serp(settings, "auto")
     mock = resolve_serp(settings, "mock")
     assert isinstance(mock, MockSerpProvider)
-    hit = mock.search("hcss alternative", count=2)[0]
+    hit = mock.search("workflow alternative", count=2)[0]
     assert hit.synthetic and hit.is_google is False
 
 
 def test_fast_loop_moves_predicted_position_when_the_page_gets_stronger(tmp_path):
     url = f"sqlite:///{tmp_path / 'rank.db'}"
     session = open_session(url)
-    query = "best dirtwork software"
-    our = "https://www.smartcrewhq.com/notes"
+    query = "best workflow software"
+    our = "https://target.example/notes"
     hits = [
         SerpHit(1, "https://rival.example/plants", "Office plants", "ferns", "fixture", True, False),
         SerpHit(2, our, "Hello", "hello", "fixture", True, False),
@@ -147,22 +154,19 @@ def test_fast_loop_moves_predicted_position_when_the_page_gets_stronger(tmp_path
         }[page_url]
         return FetchResult(url=page_url, html=html, status="fetched", fetch_ms=100)
 
-    from aeo.ranksim.keywords import Keyword
-
     keywords = [Keyword(query, "commercial", "best", our, True, "")]
     result = collect_corpus(session, keywords, Fixture(), fetcher, depth=3, max_pages=1000)
     assert result.synthetic and result.is_google is False
-    strong = """<html><head><title>Best dirtwork software</title></head>
-    <body><h1>Best dirtwork software</h1>
-    <table><tr><td>haul tickets</td></tr></table>
+    strong = """<html><head><title>Best workflow software</title></head>
+    <body><h1>Best workflow software</h1>
+    <table><tr><td>dispatch schedules</td></tr></table>
     <h2>FAQ</h2>
-    <p>Best dirtwork software for excavation crews covers haul tickets, job cost, and equipment hours.</p>
+    <p>Best workflow software for field crews covers dispatch schedules, job cost, and equipment hours.</p>
     </body></html>"""
     from aeo.ranksim.loop import page_from_html
 
     doc = page_from_html(our, strong, is_ours=True)
     deltas = run_test(session, keywords, doc, replaces=our, today=date(2026, 10, 29), source_label="strong.html")
-    session.close()
     assert len(deltas) == 1
     row = deltas[0]
     assert row.before_predicted_position is not None
@@ -171,15 +175,20 @@ def test_fast_loop_moves_predicted_position_when_the_page_gets_stronger(tmp_path
     assert row.delta > 0
     assert "Not a live Google rank" in row.note
     _report, label, _provider = calibrate(session, keywords, today=date(2026, 10, 29))
+    session.close()
     assert label == "mock_calibration_not_google"
 
 
 def test_report_and_cli_do_not_invent_google_accuracy(tmp_path, capsys):
-    html = render_report(None)
+    sample_rows = [
+        Keyword("best workflow software", "commercial", "category", "https://target.example/software", True, ""),
+        Keyword("rival alternative", "comparison", "gap", "https://target.example/compare/rival", False, "No sitemap page."),
+    ]
+    html = render_report(None, keywords=sample_rows)
     assert "Google calibration has not been run" in html
     assert "Spearman" not in html or "no Spearman" in html
     assert "\u2014" not in html and "\u2013" not in html
-    assert "hcss heavybid alternative" in html
+    assert "rival alternative" in html
 
     database = f"sqlite:///{tmp_path / 'empty.db'}"
     out = tmp_path / "report.html"
@@ -188,8 +197,8 @@ def test_report_and_cli_do_not_invent_google_accuracy(tmp_path, capsys):
     assert "Google calibration has not been run" in written
     assert "\u2014" not in written and "\u2013" not in written
 
-    csv_path = write_keywords_csv(tmp_path / "keywords.csv")
+    csv_path = write_keywords_csv(tmp_path / "keywords.csv", rows=sample_rows)
     with csv_path.open() as handle:
         found = list(csv.DictReader(handle))
-    assert len(found) == 150
+    assert len(found) == 2
     assert found[0]["page_exists"] in {"yes", "no"}

@@ -86,7 +86,7 @@ def crawl_link_graph(
     *,
     fetch,
     known_html: dict[str, str] | None = None,
-    our_domain: str = "smartcrewhq.com",
+    our_domain: str | None = None,
     our_internal_depth: int = 2,
     competitor_internal_depth: int = 1,
     outbound_depth: int = 1,
@@ -96,6 +96,11 @@ def crawl_link_graph(
     our_host_cap: int = 40,
 ) -> LinkGraph:
     """BFS from seeds. ``fetch(url)`` returns (html, status) with status fetched, blocked, or error."""
+    from aeo.ranksim import resolve_target_domain
+
+    resolved_domain = resolve_target_domain(our_domain)
+    if not resolved_domain and seeds:
+        resolved_domain = domain_of(seeds[0])
     known = {}
     for url, html in (known_html or {}).items():
         try:
@@ -118,7 +123,7 @@ def crawl_link_graph(
         if url in seen:
             continue
         host = domain_of(url) or ""
-        cap = our_host_cap if host == our_domain else max_per_host
+        cap = our_host_cap if resolved_domain and host == resolved_domain else max_per_host
         if host_counts[host] >= cap:
             continue
         seen.add(url)
@@ -137,7 +142,7 @@ def crawl_link_graph(
         graph.nodes[url] = GraphNode(url=url, depth=depth, title=title, status=status, html=html or "")
         if status != "fetched" or not html:
             continue
-        internal_limit = our_internal_depth if host == our_domain else competitor_internal_depth
+        internal_limit = our_internal_depth if resolved_domain and host == resolved_domain else competitor_internal_depth
         for target, anchor in extract_anchors(html, url):
             graph.edges.append((url, target, anchor))
             if target in seen:
@@ -232,16 +237,19 @@ def _title(html: str) -> str:
     return ""
 
 
-def collect_graph(settings, labels, *, saved_html: dict[str, str], our_domain: str = "smartcrewhq.com", **limits) -> LinkGraph:
-    """Crawl from the client homepage and each non-client URL in the labeled file."""
+def collect_graph(settings, labels, *, saved_html: dict[str, str], our_domain: str | None = None, **limits) -> LinkGraph:
+    """Crawl from the target homepage (if configured) and each labeled URL."""
     from aeo.crawl.fetch import Crawler
-
+    from aeo.ranksim import resolve_target_domain
     from aeo.ranksim.keywords import load_sitemap_urls
 
-    seeds = [f"https://www.{our_domain}/"]
+    resolved_domain = resolve_target_domain(our_domain)
+    seeds: list[str] = []
+    if resolved_domain:
+        seeds.append(f"https://www.{resolved_domain}/")
     seen = set()
     for label in labels:
-        if domain_of(label.url) == our_domain:
+        if resolved_domain and domain_of(label.url) == resolved_domain:
             continue
         if label.url in seen:
             continue
@@ -269,7 +277,7 @@ def collect_graph(settings, labels, *, saved_html: dict[str, str], our_domain: s
         return fetched.html, "fetched"
 
     try:
-        return crawl_link_graph(seeds, fetch=fetch, known_html=saved_html, our_domain=our_domain, **limits)
+        return crawl_link_graph(seeds, fetch=fetch, known_html=saved_html, our_domain=resolved_domain or None, **limits)
     finally:
         crawler.close()
 

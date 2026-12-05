@@ -3,10 +3,10 @@
 > **Version:** **V2** (Finalized 2026-12-04 — supersedes V1; includes full Road-to-90% / 90-day launch guide, exact account setup & funding caps, Cloudflare R2 shard storage architecture, free data inventory, Category Web `/web` explorer, and fast historical + live edit-outcome mining).  
 > **Target Repository:** `joe51111jwd/Ranksim`  
 > **MANDATORY BASE BRANCH:** **`feature/preindex-site-board`** (PR #12 — **DO NOT** build on `main`!).  
-> *Why:* `main` is frozen on an old Nov 2 SmartCrew demo. **`feature/preindex-site-board`** contains the real 42,200-line `src/aeo/ranksim/forecast/` package (988 passing tests), `src/aeo/ranksim/preindex*.py`, and the complete `docs/plan/` specification (`BUILD_PLAN_ROAD_TO_90.md`, `RUNBOOK.md`, `IMPLEMENTATION_SPEC.md`, `PLAN_AUDIT.md`, `STATUS.md`, `PUBLIC_DATA_CATALOG.md`).
+> *Why:* `main` contains only the early baseline simulator. **`feature/preindex-site-board`** contains the real 42,200-line `src/aeo/ranksim/forecast/` package (988 passing tests), `src/aeo/ranksim/preindex*.py`, and the complete `docs/plan/` specification (`BUILD_PLAN_ROAD_TO_90.md`, `RUNBOOK.md`, `IMPLEMENTATION_SPEC.md`, `PLAN_AUDIT.md`, `STATUS.md`, `PUBLIC_DATA_CATALOG.md`).
 >
 > **STRICT CLIENT EXCLUSION RULE (NEVER VIOLATE):**  
-> Per `docs/plan/BUILD_PLAN_ROAD_TO_90.md` and `src/aeo/ranksim/forecast/config.py` (`EXCLUDED_SITES = frozenset({"smartcrewhq.com"})`), **this system has NOTHING to do with SmartCrew.** Never use SmartCrew queries, domains, pages, or files (`smartcrew/*`) for searches, training, Category Web crawls, edit mining, or tests.
+> Per `docs/plan/BUILD_PLAN_ROAD_TO_90.md` and `src/aeo/ranksim/forecast/config.py` (`EXCLUDED_SITES`, configurable via `RANKSIM_EXCLUDED_SITES`), **private client domains are NEVER used for benchmark searches, training, Category Web crawls, edit mining, or tests.**
 
 ---
 
@@ -94,7 +94,7 @@ Already audited in `docs/plan/PUBLIC_DATA_CATALOG.md` (on `feature/preindex-site
 
 ### 0.5 Locked Plan Decisions (Zero Open Questions Left for the User)
 All open items in `docs/plan/STATUS.md` and `PLAN_AUDIT.md` are finalized:
-1. **Three Locked Target Niches (ZERO SmartCrew, ZERO guessed queries):**
+1. **Three Locked Target Niches (ZERO guessed queries):**
    - **`plumbing`**: `--seed-term plumber --seed-term "water heater" --seed-term "drain cleaning" --seed-term "sewer line" --seed-term "leak repair"`
    - **`roofing`**: `--seed-term roofer --seed-term "roof repair" --seed-term "roof replacement" --seed-term "metal roof" --seed-term gutter`
    - **`hvac`**: `--seed-term hvac --seed-term "ac repair" --seed-term "furnace repair" --seed-term "air conditioning" --seed-term "heat pump"`
@@ -121,7 +121,7 @@ Run sequentially with one Grok Bot or split across **four narrow named bots** sh
 
 **Hard Safety, Honesty & Budget Guardrails (NEVER VIOLATE):**
 1. **Respect `forecast/budget.py` & `$1` Sample Gates:** Never execute any paid pull without running dry-run first, verifying `forecast budget approve`, and passing the mandatory `$1` sample (`sample serp`, `sample historical-serps`, `sample traffic`). Hard-stop before crossing **`$175`** (Wave 1), **`$350`** (Wave 2), or **`$500`** (absolute ceiling); request user sign-off before crossing each tier.
-2. **Zero Leakage & Zero Fabrication:** Preserve all `as-of` date rules, frozen sha256 manifests, and single-look scored-run checks in `forecast/`. Never touch `smartcrewhq.com`. Never mix `REAL` and `SYNTHETIC`. Never invent HTML, ranks, or backlinks; quarantine `bot_block`, `soft_404`, `js_shell`, and `login_wall` pages.
+2. **Zero Leakage & Zero Fabrication:** Preserve all `as-of` date rules, frozen sha256 manifests, and single-look scored-run checks in `forecast/`. Respect `EXCLUDED_SITES` / `RANKSIM_EXCLUDED_SITES`. Never mix `REAL` and `SYNTHETIC`. Never invent HTML, ranks, or backlinks; quarantine `bot_block`, `soft_404`, `js_shell`, and `login_wall` pages.
 3. **Polite & Legal Crawling Only:** Obey `robots.txt` on every direct HTTP crawl; never bypass CAPTCHAs, WAFs, or login walls. Wayback CDX: **`<= 20 req/min`** (`>= 3.0s` delay, exponential backoff, descriptive `User-Agent`) and **ALWAYS** fetch raw HTML with **`id_`** (`/web/{timestamp}id_/{url}`). Direct crawling: max `1–2 req/sec` per host; parallelize across hosts.
 4. **Zero Secret Leaks:** Store all keys (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `OPENROUTER_API_KEY`, R2 keys) strictly in local `.env` (gitignored). Never print or commit them. Work on branch `feat/category-web-and-edit-engine` and open PRs rather than force-pushing `main`.
 
@@ -210,7 +210,7 @@ Keep `data/forecast/scoreboard.db` untouched; store Category Web + Edit-Outcome 
 ## 3. Phase 1 — Build & Visually Expose the Category Web (`/web`) (`$0`, Days 1–3)
 
 ### Task 1.1 — Full-Niche Category Web Crawler (`src/aeo/ranksim/category_web.py`)
-- **Domains come strictly from real SERP tables** (`panel_labs/`, `scoreboard.db`, public panel) — never guessed and hard-blocking `EXCLUDED_SITES = {"smartcrewhq.com"}`.
+- **Domains come strictly from real SERP tables** (`panel_labs/`, `scoreboard.db`, public panel) — never guessed and respecting `EXCLUDED_SITES` / `RANKSIM_EXCLUDED_SITES`.
 - **Smart per-host caps:**
   - Niche service / brand / publisher domains: `sitemap.xml` (nested sitemaps supported) + BFS depth 3, cap **300–500 pages/host**.
   - Mega-directories & forums (`yelp.com`, `angi.com`, `thumbtack.com`, `homeadvisor.com`, `bbb.org`, `reddit.com`, `youtube.com`, `facebook.com`, `wikipedia.org`): **DO NOT crawl sitemaps** — fetch ONLY SERP-observed URLs (cap **50 pages/host**).
@@ -316,7 +316,7 @@ Reuse the **5,000-search × 30-month `past-pages` pull** from Phase 2 to mine **
 
 ## 8. Master Checklist & Approval Gates
 
-- [ ] **Gate 0 (`$0`):** Checked out `feat/category-web-and-edit-engine` from `feature/preindex-site-board`; 988+ existing tests green; ~5,000 real searches built across `plumbing`, `roofing`, `hvac`; `EXCLUDED_SITES = {"smartcrewhq.com"}` verified.
+- [ ] **Gate 0 (`$0`):** Checked out `feat/category-web-and-edit-engine` from `feature/preindex-site-board`; 988+ existing tests green; ~5,000 real searches built across `plumbing`, `roofing`, `hvac`; `EXCLUDED_SITES` / `RANKSIM_EXCLUDED_SITES` guard verified.
 - [ ] **Gate 1 (`$0`):** `hygiene.py`, `web_store.py`, `r2_archive.py` (50–100 MB `zstd` shard packing), `category_web.py`, and interactive `/web` explorer built and verified in Grok Bot's browser with screenshots.
 - [ ] **Funding Gate — Wave 1 (`$175`):** DataForSEO (`$150`), OpenRouter (`$25` cap, `deepseek/deepseek-v4.1-flash-1017`), Cloudflare R2 bucket `ranksim-archive` (`$0` free tier — NEVER Google Drive).
 - [ ] **Gate 2 (`~$13`):** Mandatory `$1` samples passed; Marker 1 300-search 2-day test completed, exported, and verified.

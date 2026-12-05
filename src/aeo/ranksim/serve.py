@@ -10,30 +10,37 @@ from fastapi.responses import HTMLResponse
 
 from aeo.config import Settings
 from aeo.crawl.fetch import Crawler
+from aeo.ranksim import resolve_target_domain
 from aeo.ranksim.check import check_draft, score_site, suggest_links
 from aeo.ranksim.confidence import LooFit, loo_fit
 from aeo.ranksim.corpus import load_corpus_docs
 from aeo.ranksim.demo import render_page, render_space_page
-from aeo.ranksim.space import build_space, domains_from_labels, read_competitors
 from aeo.ranksim.groundtruth import load_serp_file
 from aeo.ranksim.judge import relevance_experiment
 from aeo.ranksim.keywords import build_keywords
 from aeo.ranksim.lambdamart import build_examples
 from aeo.ranksim.linkgraph import LinkGraph, attach_graph, load_graph
 from aeo.ranksim.llm import resolve_llm
+from aeo.ranksim.space import build_space, domains_from_labels, read_competitors
 from aeo.ranksim.store import open_session
 
-SAMPLE_QUERY = "hcss heavyjob alternative"
-SAMPLE_URL = "https://www.smartcrewhq.com/compare/hcss-heavyjob-alternative/"
-SAMPLE_FILE = Path("smartcrew/pr8_v3/compare-hcss-heavyjob-alternative.html")
-GRAPH_PATH = Path("smartcrew/linkgraph.json")
+GRAPH_PATH = Path("data/linkgraph.json")
+COMPETITORS_PATH = Path("data/competitors.csv")
 
 
 class DemoState:
-    def __init__(self, settings: Settings, serp_file: str, database: str) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        serp_file: str,
+        database: str,
+        *,
+        our_domain: str | None = None,
+    ) -> None:
         self.settings = settings
+        self.our_domain = resolve_target_domain(our_domain or settings.ranksim_domain)
         self.today = date.today()
-        self.labels = load_serp_file(serp_file)
+        self.labels = load_serp_file(serp_file) if Path(serp_file).is_file() else []
         self.queries = list(dict.fromkeys(row.query for row in self.labels))
         intents = {row.query: row.intent for row in build_keywords()}
         self.intent_for = intents
@@ -55,18 +62,33 @@ class DemoState:
         self.llm = resolve_llm(settings)
         self.relevance_note = relevance_experiment(examples, None).note
         self.site_rows = score_site(self.pages, self.labels, self.fit.models, self.queries, self.today)
-        self.fixes = suggest_links(self.graph, self.pages, self.labels, self.fit.models, today=self.today)
-        competitors = read_competitors(Path("smartcrew/competitors.csv"))
+        self.fixes = suggest_links(
+            self.graph,
+            self.pages,
+            self.labels,
+            self.fit.models,
+            our_domain=self.our_domain or None,
+            today=self.today,
+        )
+        competitors = read_competitors(COMPETITORS_PATH)
         if not competitors:
-            competitors = domains_from_labels(self.labels, "smartcrewhq.com")
+            competitors = domains_from_labels(self.labels, self.our_domain)
         self.space = build_space(
             self.labels,
             self.pages,
             self.fit.models,
             competitors,
-            our_domain="smartcrewhq.com",
+            our_domain=self.our_domain or None,
             today=self.today,
         )
+
+    def default_query(self) -> str:
+        return self.queries[0] if self.queries else ""
+
+    def default_url(self) -> str:
+        if self.our_domain:
+            return f"https://{self.our_domain}/"
+        return "https://example.com/draft/"
 
     def accuracy_line(self) -> str:
         pairwise = "n/a" if self.fit.pairwise is None else f"{self.fit.pairwise:.3f}"
@@ -76,9 +98,7 @@ class DemoState:
         return (
             f"Backtest on the pages stored now, leave-one-query-out, PREDICTED: pairwise {pairwise}, "
             f"NDCG at 10 {ndcg}, Spearman {spearman}, top-3 hit rate {top3}. "
-            f"{self.fit.n_queries} queries, {self.fit.n_pairs} pairs, {self.uncovered} labeled rows had no stored HTML. "
-            "An earlier fuller crawl (122 of 135 rows) scored pairwise 0.534 after the monotone and thin-page fixes. "
-            "These are not the same test."
+            f"{self.fit.n_queries} queries, {self.fit.n_pairs} pairs, {self.uncovered} labeled rows had no stored HTML."
         )
 
     def llm_note(self) -> str:
@@ -89,7 +109,7 @@ class DemoState:
     def page(self, *, selected: str, url_value: str, html_value: str, result=None, error: str = "") -> HTMLResponse:
         html = render_page(
             queries=self.queries,
-            selected=selected or (self.queries[0] if self.queries else ""),
+            selected=selected or self.default_query(),
             url_value=url_value,
             html_value=html_value,
             result=result,
@@ -100,14 +120,17 @@ class DemoState:
             site_rows=self.site_rows,
             graph=self.graph,
             fixes=self.fixes,
+            our_domain=self.our_domain,
             error=error,
         )
         return HTMLResponse(html)
 
-    def sample_html(self) -> str:
-        if SAMPLE_FILE.is_file():
-            return SAMPLE_FILE.read_text(encoding="utf-8", errors="replace")
-        return "<html><head><title>HCSS alternative for dirtwork contractors</title></head><body><h1>HCSS alternative</h1><p>Draft.</p></body></html>"
+    def sample_html(self, query: str) -> str:
+        heading = query or "Sample comparison draft"
+        return (
+            f"<html><head><title>{heading}</title></head>"
+            f"<body><h1>{heading}</h1><p>Draft page for {heading}.</p></body></html>"
+        )
 
 
 def create_app(state: DemoState) -> FastAPI:
@@ -115,22 +138,31 @@ def create_app(state: DemoState) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     def home(demo: int = 0) -> HTMLResponse:
+        query = state.default_query()
+        url = state.default_url()
         if not demo:
-            return state.page(selected=SAMPLE_QUERY, url_value=SAMPLE_URL, html_value="")
+            return state.page(selected=query, url_value=url, html_value="")
+        if not query:
+            return state.page(
+                selected="",
+                url_value=url,
+                html_value="",
+                error="No labeled SERP queries are loaded yet. Pass --serp with a labeled CSV.",
+            )
         result = check_draft(
-            query=SAMPLE_QUERY,
-            html=state.sample_html(),
-            url=SAMPLE_URL,
+            query=query,
+            html=state.sample_html(query),
+            url=url,
             labels=state.labels,
             pages=state.pages,
-            model=state.fit.models.get(SAMPLE_QUERY),
+            model=state.fit.models.get(query),
             calibration=state.fit.calibration,
             today=state.today,
-            intent=state.intent_for.get(SAMPLE_QUERY, "comparison"),
+            intent=state.intent_for.get(query, "commercial"),
             llm=state.llm,
             run_ai=True,
         )
-        return state.page(selected=SAMPLE_QUERY, url_value=SAMPLE_URL, html_value="", result=result, error=result.error)
+        return state.page(selected=query, url_value=url, html_value="", result=result, error=result.error)
 
     @app.get("/space", response_class=HTMLResponse)
     def space() -> HTMLResponse:

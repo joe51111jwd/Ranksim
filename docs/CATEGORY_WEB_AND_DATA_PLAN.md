@@ -1,122 +1,80 @@
-# Category Web Vision & Anti-Rot Data Plan
+# Category Web Vision & Anti-Rot Edit-Outcome Data Plan
 
-> **Core Thesis:** Google does not rank isolated pages in a vacuum. It ranks pages inside an interconnected **Category Web** — full sites, sitemaps, internal hierarchies, cross-domain citations, semantic neighborhoods, and shared SERP battles. To predict whether a pre-publish edit will actually move a page up in Google, `Ranksim` needs two things:
->
-> 1. **A complete, visible Category Web** connecting our site, every category competitor's pages, their links, and the queries they fight over.
-> 2. **Fast, non-rotting Edit-Outcome data** — real `(before_html, after_html, edit_diff -> rank_delta)` observations collected cheaply (target budget: **\$0–\$300/year**), never a static dump that decays.
+> **Important Branch & Scope Note:**
+> - Active codebase branch: **`feature/preindex-site-board`** (PR #12), which contains the full 7-part `src/aeo/ranksim/forecast/` package (42,200+ lines, 988 passing tests), `src/aeo/ranksim/preindex*.py`, and the master build plan under `docs/plan/` (`BUILD_PLAN_ROAD_TO_90.md`, `RUNBOOK.md`, `IMPLEMENTATION_SPEC.md`, `PLAN_AUDIT.md`, `STATUS.md`, `PUBLIC_DATA_CATALOG.md`).
+> - **Client Exclusion Rule (Strictly Enforced):** Per `docs/plan/BUILD_PLAN_ROAD_TO_90.md` and `src/aeo/ranksim/forecast/config.py` (`EXCLUDED_SITES = frozenset({"smartcrewhq.com"})`), **SmartCrew is a client and is NEVER used for searches, training, Category Web crawls, or tests.**
+> - **Target Searches Come From the Repo's Built-In Universe Builder:** Every target search is generated deterministically across **3 agency-grade niches (`plumbing`, `roofing`, `hvac`)** pinned to **Austin, TX (`location_code = 1026201`)** using `python -m aeo.ranksim forecast universe build` (Kaggle `caiquedourado/google-keywords-dataset` + DataForSEO keyword samples + frozen `UniverseRule` brand/navigational exclusion + equal `easy` / `medium` / `hard` difficulty terciles) — **zero invented or guessed queries.**
 
 ---
 
 ## 1. The Category Web ("Everything Connected")
 
-Right now, [linkgraph.py](../src/aeo/ranksim/linkgraph.py) defaults to tiny caps (`max_fetches=60`, `max_nodes=140`, `max_per_host=4`), capturing only a sparse fragment of the market. That leaves most site-wide signals noisy or empty.
+`Ranksim`'s existing forecast system already models individual pages, dated site-strength lists (Common Crawl, CrUX, Tranco), and trust/placement curves — but Google ranks pages **inside an interconnected Category Web** of full sites, sitemaps, internal hierarchies, cross-domain citations, semantic topic neighborhoods, and shared SERP battles.
 
-The **Category Web** scales this into a complete, inspectable map of the entire category:
+Building and visually exposing the **Category Web** plugs directly into `feature/preindex-site-board` (`src/aeo/ranksim/forecast/` and `workspace_ui.py` / `serve.py`):
 
-### Nodes
-1. **Page Nodes:** Every sitemap & crawled page for our domain (`smartcrewhq.com`) plus every category competitor domain (starting from [smartcrew/competitors.csv](../smartcrew/competitors.csv) and expanding as SERPs scale).
-   - *Per-host caps:* Crawl vendor/competitor sites deeply (up to 1,500–2,000 pages per host via `sitemap.xml` + BFS). Cap mega-directories/forums (`g2.com`, `capterra.com`, `reddit.com`, `facebook.com`) at ~100–200 relevant pages so they don't dominate storage or distort site-wide metrics.
-2. **Domain Cluster Nodes:** Aggregated host/domain records carrying web-wide authority (Common Crawl Web Graph PageRank + Harmonic Centrality + cached DataForSEO Backlinks), topical focus (`site_focus`, `site_radius`), and domain archetype (`vendor`, `directory`, `forum`, `editorial`).
-3. **Query / SERP Nodes:** Every tracked query connected to its real Google top-10 URLs, with position, snapshot date, and rank movement delta.
+### Nodes (Scoped Strictly to the 3 Target Niches — Never SmartCrew)
+1. **Page Nodes:** Full sitemaps and crawled pages for the real competing domains observed in our **5,000-search niche universes** (`plumbing`, `roofing`, `hvac`) and live `forecast read-round` clean readings.
+   - *Per-host caps:* Crawl real niche service/business/publisher sites deeply (`sitemap.xml` + BFS, up to 500–1,500 pages/host). Cap mega-directories/aggregators (`yelp.com`, `angi.com`, `thumbtack.com`, `homeadvisor.com`, `bbb.org`, `reddit.com`, `youtube.com`) at ~50–100 SERP-observed URLs so they never blow up storage or distort site-wide metrics.
+2. **Domain Cluster Nodes:** Aggregated host/domain records carrying dated `as-of` authority from `forecast strength sync` (Common Crawl Web Graph PageRank + Harmonic Centrality, CrUX popularity buckets, Tranco ranks), topical focus (`site_focus`, `site_radius`), and domain archetype (`local_service`, `national_brand`, `directory`, `forum`, `editorial`).
+3. **Query / SERP Nodes:** Every tracked search in the 3 niche universes linked to its real Google top-50/top-10 positions (timestamped, difficulty tercile `easy`/`medium`/`hard`, and rank movement delta).
 
 ### Four Connected Edge Layers
 | Layer | Edge Type | Signals Unlocked |
 | --- | --- | --- |
-| **1. Internal Site Links** | `page A -> page B` (same host, tagged `nav` vs `body`, with anchor text) | True internal PageRank, click depth from homepage, orphan detection, hub/spoke structure, internal anchor BM25 |
-| **2. Cross-Domain Links** | `page A -> page B` (different hosts, with anchor text) | Real in-category citation structure, partner/integration networks, who links to whom |
-| **3. SERP Competition Edges** | `query <-> page @ position` (timestamped) | Co-ranking neighborhoods, head-to-head rivals, domain share of voice, cannibalization detection |
-| **4. Semantic Similarity Edges** | Top-*k* nearest neighbors by page embedding cosine | Topical clusters, white-space content gaps, exact cluster coverage (`how completely does this domain cover the category?`) |
+| **1. Internal Site Links** | `page A -> page B` (same host, split `internal_body` vs `internal_nav`, with anchor text) | True internal PageRank, click depth from homepage, orphan detection, service/location hub structure, internal anchor BM25 |
+| **2. Cross-Domain Links** | `page A -> page B` (different hosts, with anchor text) | Real in-category citation structure, local/trade association links, who links to whom |
+| **3. SERP Competition Edges** | `search <-> url @ position` (timestamped clean readings) | Co-ranking neighborhoods, head-to-head rivals, domain share of voice, same-site cannibalization |
+| **4. Semantic Similarity Edges** | Top-*k* nearest neighbors by local dense embedding cosine | Topical clusters, white-space category gaps, exact cluster coverage (`category_cluster_coverage`) |
 
 ### Making the Category Web Visible (`/web`)
-Building the graph is only half the value — **people need to see it**.
-
-Upgrade the minimal `_map_svg` in [demo.py](../src/aeo/ranksim/demo.py) into an interactive **Category Web Explorer** served at `/web` (backed by `/api/web.json`):
-- **Clustered visual web:** Pages grouped/colored by domain (our site highlighted against competitors and directories), sized by PageRank or top-10 SERP visibility.
-- **Interactive layer toggles:** Toggle Internal Links, Cross-Domain Links, SERP Competition, Semantic Clusters, Orphan Pages, and Winning/Losing Historical Edits.
-- **Click-to-inspect side panel:** Click any page node to view its real vs. predicted ranks, incoming/outgoing anchors, content/edit timeline, and simulated rank delta if you add an internal link or ship a draft edit.
-- **Category Gap View:** Instantly see clusters where competitors have dense, interlinked page hubs and our site has thin coverage or orphan pages.
+Add an interactive **Category Web Explorer** at `GET /web` (backed by `GET /api/web.json`) right alongside the existing preindex workspace UI in `serve.py` / `workspace_ui.py`:
+- **Clustered visual web:** Pages grouped/colored by domain & archetype, sized by authority/SERP visibility, with dashed rings on orphan pages and green/red halos on recent rank climbers/droppers.
+- **Interactive layer toggles:** Toggle Internal Body Links, Internal Nav Links, Cross-Domain Links, SERP Competition, Semantic Topic Clusters, Orphan Pages, and Historical Winning/Losing Edits.
+- **Click-to-inspect drawer:** Inspect any node's live vs. predicted positions, incoming/outgoing anchors, historical edit timeline, and simulated impact of adding an internal link or shipping a page edit.
 
 ---
 
-## 2. Solving Data Rot: The \$0–\$300 Data Architecture
+## 2. Anti-Rot Data & Fast Edit-Outcome Mining (Layered on `BUILD_PLAN_ROAD_TO_90.md`)
 
-Buying a single static SERP scrape from Serper or similar credit packs leads to **data rot**:
-1. **Single-pull noise:** One snapshot cannot separate real rank signal from Google's daily volatility or geo/cache drift.
-2. **SERP-to-HTML time skew:** Joining a SERP from today with HTML crawled months ago (or vice versa) poisons training features.
-3. **Algorithm & credit rot:** Static snapshots decay after every Google Core Update (and prepaid credit packs like Serper expire after 6 months).
+Static one-off Serper scrapes rot quickly (single-pull altered-page spells — up to 28–30% altered pages since Sept 2026 per `PLAN_AUDIT.md` E3 — SERP-to-HTML time skew, and Core Update drift). `feature/preindex-site-board` already solves live SERP cleanliness with **DataForSEO Standard Queue + 5 rounds/day + `resolve_poisoned_results` + pinned city (`1026201` Austin, TX) + dated `as-of` strength lists**.
 
-### Anti-Rot Principles
-- **Free, slow-rotting foundation (\$0):** Get web-wide domain authority and baseline archives from open monthly datasets rather than paying enterprise SEO vendors.
-- **Pay-as-you-go, never-expiring rolling stream (\$300 over 12 months):** Use **DataForSEO** (no subscription, \$50 minimum deposit, balance never expires, exact US/desktop/language pinned) for small, repeatable sweeps instead of a one-time dump.
-- **Atomic same-day capture:** Every SERP snapshot is locked to HTML fetched the **same day** under one `snapshot_id`.
-- **Content-hash versioning (`content_sha256`):** Never overwrite old HTML in `rs_pages`. Store immutable page versions so every edit is diffable.
-- **Recency decay & consensus filtering:** Train LambdaMART with exponential recency weights (60–90 day half-life) and filter/down-weight volatile pairs that flip between adjacent sweeps.
+To capture **real edit-to-rank causal data FAST** (days, not months) **without paying twice for SERPs**:
 
----
+### Track A — Fast Historical Edit Miner (`$0` Extra SERP Cost!)
+`forecast pull past-pages` in `BUILD_PLAN_ROAD_TO_90.md` ALREADY pulls **5,000 searches × 30 months** of DataForSEO Labs Historical SERPs (`$18.00` total, `$0.00012`/monthly SERP)! We mine real edit outcomes directly out of that exact pull:
 
-## 3. How to Get Real Edit-Outcome Data FAST (Without Burning Money)
+1. **Detect page-specific movers + 1:1 matched flat controls:**
+   - Across consecutive clean months `(M, M+1)` in `data/forecast/cache/panel_labs/`, identify URLs moving `|pos(M+1) - pos(M)| >= 3` (or entering/exiting top 10), paired 1:1 with flat controls (`|delta| <= 1`) on the exact same `(search, M -> M+1)`.
+   - Filter confounders using the repo's Google update calendar (`src/aeo/ranksim/forecast/sources/data/google_updates.json` + `data/google_updates.json`, including verified 2025–2026 Core/Spam Updates and the Dec 2026 Core Update) and `domain_median_delta` (separating page edits from site-wide domain hits).
+2. **Pull historical HTML diffs ONLY for movers & controls (FREE via Grok Bot's network):**
+   - *Note:* `PUBLIC_DATA_CATALOG.md` noted that the earlier sandbox could not reach Wayback Machine; **Grok Bot's persistent cloud computer CAN.**
+   - Query Wayback Machine CDX (`https://web.archive.org/cdx/search/cdx?filter=statuscode:200&collapse=digest`, `<= 20 req/min`) first — `collapse=digest` reveals **only captures where HTML actually changed** before downloading any HTML.
+   - Fallback to Common Crawl monthly CDX (`index.commoncrawl.org`) + WARC byte ranges.
+   - **Always fetch raw Wayback HTML with the `id_` suffix** (`/web/{timestamp}id_/{url}`) so no Wayback toolbar pollutes extraction.
+   - **Strict temporal causality:** Keep only pairs where `ts_before <= M < ts_edit <= M+1` (edit strictly precedes rank move; never leak future HTML!).
+3. **Quarantine & extract structured edit diffs:**
+   - Discard soft-404s, Cloudflare/WAF block pages, login walls, and empty JS shells (`hygiene.py`).
+   - Compute deterministic structural/relevance diffs (`delta_word_count`, `title_changed`, `delta_bm25_*`, `delta_h2_count`, `delta_table_count`, `added_faq`, `added_schema`, `delta_internal_links`, `delta_embedding_cosine`) + cheap hash-cached edit classification via OpenRouter **`deepseek/deepseek-v4.1-flash-1017`** (`~$0.09–$0.15`/1M in, `$0.18–$0.60`/1M out).
 
-To train `Ranksim` on **what edits actually move Google up vs. down** (closing Section 4 of [ACCURACY_PLAN.md](../ACCURACY_PLAN.md)), run a **two-track system**:
-
-### Track A — Fast Historical Edit Miner (Results in 2–5 days, ~\$15–\$50 total)
-Instead of waiting 6 months to observe competitor edits, mine the last 12 months of real edits that *already happened*:
-
-1. **Pull 12 months of historical SERPs cheaply:**
-   - Use DataForSEO Labs `POST /v3/dataforseo_labs/google/historical_serps/live` (**\$0.00012 per monthly SERP snapshot**).
-   - 500–1,000 category queries × 12 months = 6,000–12,000 monthly SERPs ≈ **\$1–\$5** in raw item cost (well under \$25 even with multi-niche expansion).
-2. **Detect rank movers + matched flat controls:**
-   - Flag URLs where Google rank moved by `|rank(M+1) - rank(M)| >= 3` positions (or entered/exited top 10).
-   - Sample **1:1 matched controls** (URLs on the exact same query & month that moved `<= 1` position) so the model learns from *both* edits that worked and edits that did nothing.
-3. **Pull historical HTML diffs ONLY for movers & controls (FREE):**
-   - Query the **Wayback Machine CDX API** (`https://web.archive.org/cdx/search/cdx`) with `filter=statuscode:200&collapse=digest`. `collapse=digest` drops duplicate captures and returns **only the dates when the page HTML actually changed**.
-   - Fallback to **Common Crawl monthly CDX indexes** (`index.commoncrawl.org`) for URLs missing in Wayback.
-   - Fetch raw archived HTML using Wayback's `id_` suffix (`/web/{timestamp}id_/{url}`) so no Wayback toolbar HTML pollutes extraction.
-   - **Strict causal date check:** Keep an edit event only when `ts_before <= month_t1 < ts_edit <= month_t2` (the edit happened *before* the measured rank move, never after).
-4. **Control for confounders:**
-   - Compute `domain_median_delta` across all tracked queries for that domain in `M -> M+1`, and tag Google Core Update windows. Separate genuine **page-level edit wins** from site-wide algorithm hits.
-5. **Merge first-party Google Search Console data (FREE, zero noise):**
-   - For SmartCrew (and any owned/partner sites), join 16 months of free GSC daily query/URL/position history against real Git/CMS publish dates for exact before/after validation.
-
-### Track B — Live Rolling Capture Engine (Runs automatically forever, ~\$3–\$8/month)
-Starting Day 1 in parallel with Track A, run a lightweight biweekly sweep so the dataset **never rots**:
-
-1. **SERP Sweep:** Submit the 500–1,000 query panel to DataForSEO **Standard Queue** (**\$0.60 / 1,000 top-10 SERPs**, uncached real-time Google crawl, ~45 min turnaround).
-2. **Same-Day HTML + Sitemap Diff:** As soon as SERPs land, fetch the top-10 URLs (and incremental competitor sitemap updates via `ETag` / `If-Modified-Since`) the same day.
-3. **Automatic Edit Event Detection:** Whenever `main_text_sha256` changes between sweep `T-1` and sweep `T`, record an `rs_edit_events` row with the full structural diff and measure rank at `T`, `T+14d`, and `T+28d`.
-4. **Noise Ceiling Calibration:** Run Day 1 + Day 7 sweeps immediately and execute `python -m aeo.ranksim noise` to measure Google's true week-to-week agreement ceiling.
+### Track B — Live Rolling Edit Capture (Zero Extra SERP Cost!)
+Every scheduled `forecast read-round` + `assemble` sweep on the tracked niche & seed searches automatically triggers same-day polite HTML fetches (`ETag` / `If-Modified-Since`) stored as **immutable `rs_page_versions`** (`main_text_sha256`). Whenever a ranking URL's main text hash changes between sweeps, an `rs_edit_events` row is logged automatically and graded at `T+14d` and `T+28d` — guaranteeing **zero SERP-to-HTML skew and zero data rot** permanently.
 
 ---
 
-## 4. Free Foundation + Exact Budget Breakdown (`$125` Upfront / `$250` 12-Month Cap)
+## 3. Exact Verified Budget & Authorization Summary (Aligned with `BUILD_PLAN_ROAD_TO_90.md` + `PLAN_AUDIT.md`)
 
-> **Verified Dec 2026 Pricing Notes:**
-> - **DataForSEO** removed its `$100/mo` Backlinks API commitment on July 1, 2026 — all APIs (SERP Standard Queue, Labs Historical SERPs, and Backlinks Summary) share **one pay-as-you-go balance** (`$50` minimum top-up, balance **never expires**).
-> - **OpenRouter** serves **`deepseek/deepseek-v4.1-flash-1017`** (1M context) at roughly `$0.09–$0.15` / 1M input and `$0.18–$0.60` / 1M output tokens.
-> - **Cloudflare R2** includes **10 GB/month free storage** (~60–80 GB raw HTML compressed with `zstd`), 1M writes, 10M reads, and `$0` egress (`$0.015`/GB-mo beyond 10 GB).
-
-| Component | Source / Endpoint | Upfront Auth | 12-Month Cap | Refresh Cadence |
-| --- | --- | --- | --- | --- |
-| **Web-Wide Authority Graph** | Common Crawl Web Graph (`cc-main-2026-sep-oct-nov`, 145.6M domains, PageRank + Harmonic Centrality) | **`$0`** | **`$0`** | Monthly (free) |
-| **First-Party Edit & Click Data** | Google Search Console CSV/API (optional bonus — pipeline does not block on it) | **`$0`** | **`$0`** | Daily if connected |
-| **Historical HTML Diffs** | Wayback Machine CDX (`collapse=digest`, `id_`) + Common Crawl CDX | **`$0`** | **`$0`** | On-demand (`<= 20 req/min`) |
-| **Category Sitemap Crawls & Local Embeddings** | Polite async `httpx` crawler + local `all-MiniLM-L6-v2` embeddings | **`$0`** | **`$0`** | Biweekly incremental |
-| **DataForSEO Balance** *(SERPs + Historical SERPs + Backlinks)* | • Labs Historical SERPs (`$0.00012`/SERP, 800 queries × 12 mo ≈ `$1.50–$5`)<br>• Standard Queue Rolling Panel (`$0.60`/1k SERPs, 800 queries × 27 sweeps ≈ `$13/yr`)<br>• Backlinks Summary (`$0.024`/unique domain, ~1,500–2,000 domains cached 90d ≈ `$72–$96`) | **`$100`** | **`$150`** | Historical bootstrap + biweekly SERPs + quarterly backlinks |
-| **OpenRouter Balance** *(DeepSeek V4.1 Flash)* | `deepseek/deepseek-v4.1-flash-1017` for `judge.py` + edit-diff taxonomy, cached by `(query, main_text_sha256)` | **`$25`** | **`$50`** | Only on new/changed page hashes |
-| **Cloudflare R2 Archive Storage** | Free tier covers first 10 GB compressed (~60–80 GB raw HTML); 100 GB compressed = `$1.35/mo` | **`$0`** | **`$25`** | Continuous (`$0` egress) |
-| **Buffer / Reserve** | Headroom for adding extra niches or post-Core-Update re-sweeps | **`$0`** | **`$25`** | Only if needed |
-| **TOTAL AUTHORIZATION** | **Full living, non-rotting Category Web + Edit Engine** | **`$125`** | **`$250`** | Continuous (12 months) |
+| Budget Line | Cash Needed Now | Hard Ceiling | Notes |
+| --- | --- | --- | --- |
+| **DataForSEO Balance** *(pay-as-you-go, `$50` steps, never expires; `$100/mo` Backlinks minimum removed Jul 2026)* | **`$200`** *(or `$150` API-first before seed sites)* | **`$250`** | Covers `$3` samples + `$10.80` Marker 1 + `$18.00` 5,000 searches × 30 mo Historical SERPs + `$26.40` 20k traffic curves + `$48.00` 2k ranked positions + `$68–$82` clean readings (`resolve_poisoned_results` ON) |
+| **OpenRouter Balance** (`deepseek/deepseek-v4.1-flash-1017`) | **`$25`** | **`$50`** | Hash-cached edit-diff taxonomy + semantic relevance scoring (`~$0.09–$0.15`/1M in, `$0.18–$0.60`/1M out) |
+| **Cloudflare R2** (`ranksim-archive`) | **`$0`** | **`$25`** | Free tier: 10 GB/mo (`~60–80 GB` `zstd`-compressed raw HTML), `$0` egress; `$0.015`/GB-mo beyond 10 GB |
+| **Common Crawl Web Graph, CrUX, Tranco, Kaggle Keywords, Wayback CDX** | **`$0`** | **`$0`** | 100% free open datasets |
+| **10 Seed-Site Domains** *(Step 3 of `BUILD_PLAN_ROAD_TO_90.md`, needed for Marker 4 & Marker 5 day-90 real grading)* | **`$120`** *(optional in Wave 1 if running API/Category Web/Edit Miner first)* | **`$180`** | 10 domains @ `~$12` across `plumbing`, `roofing`, `hvac` (reserve covers +5 fallback domains if needed) |
+| **TOTAL AUTHORIZATION** | **`$345` (`$350` full plan)** or **`$175` API-first** | **`$500`** | Matches `PLAN_AUDIT.md` E8 (`~$350` cash-out, `$500` ceiling with all fallbacks) |
 
 ---
 
-## 5. Data Hygiene Rules (Non-Negotiable)
+## 4. Execution Playbook
 
-1. **Quarantine garbage fetches:** Detect soft-404s, Cloudflare/WAF block pages, login walls, and empty client-side JS shells (`<div id="root">`) before feature extraction. Mark them `quarantined` — never train on them as real pages.
-2. **Separate main body from site chrome:** Use clean main-content extraction (`trafilatura`) for BM25, word count, `originality`, and `site_focus`, while keeping full raw DOM `<a href>` parsing for the Category Web link graph.
-3. **Canonicalize & deduplicate:** Normalize URLs, resolve redirect chains, follow `<link rel="canonical">`, and detect near-duplicates (`simhash`) before computing internal PageRank.
-4. **Honest evaluation only:** Always report held-out **query-grouped AND domain-grouped** metrics plus **temporal edit-outcome accuracy** (train on earlier months, evaluate on recent months). Never fill missing HTML or scores with invented defaults.
-
----
-
-## 6. Execution Playbook
-
-For the complete, step-by-step autonomous engineering instructions designed for **Grok Bot**, see [GROK_BOT_INSTRUCTIONS.md](../GROK_BOT_INSTRUCTIONS.md).
+For the complete step-by-step autonomous instructions for **Grok Bot** (starting directly on `feature/preindex-site-board`), see [GROK_BOT_INSTRUCTIONS.md](../GROK_BOT_INSTRUCTIONS.md).
